@@ -1,5 +1,5 @@
 ---
-import Section from '../ui/Section.astro';
+import Container from '../ui/Container.astro';
 
 interface Props {
 	heading: string;
@@ -9,15 +9,17 @@ interface Props {
 const { heading, figures } = Astro.props;
 ---
 
-<Section aria-labelledby="key-figures-title" class="border-t-2 border-accent bg-primary text-surface">
-	<h2 id="key-figures-title" class="text-heading font-extrabold tracking-tight">{heading}</h2>
-	<ul class="mt-block grid grid-cols-2 gap-x-grid gap-y-block md:grid-cols-4" role="list">
-		{figures.map(({ value, label, detail }) => (
-			<li class="min-w-0 border-t border-surface/35 pt-4">
-				<strong class="block text-page font-extrabold tabular-nums">{value}</strong>
-				<span class="mt-2 block text-body font-bold wrap-anywhere">{label}</span>
-				{detail && <span class="mt-1 block text-sm text-surface/90">{detail}</span>}
-			</li>
-		))}
-	</ul>
-</Section>
+<section aria-labelledby="key-figures-title" class="border-y border-divider bg-tint">
+	<Container class="editorial-grid items-center py-5 lg:py-7">
+		<h2 id="key-figures-title" class="max-w-[20ch] font-editorial text-2xl tracking-tight md:col-span-3">{heading}</h2>
+		<ul class="grid grid-cols-2 gap-x-grid gap-y-4 sm:grid-cols-4 md:col-span-9" role="list">
+			{figures.map(({ value, label, detail }) => (
+				<li class="min-w-0 border-s border-accent/35 ps-3 lg:ps-5">
+					<strong class="block font-editorial text-4xl leading-none font-normal lg:text-5xl">{value}</strong>
+					<span class="mt-2 block text-sm font-semibold wrap-anywhere">{label}</span>
+					{detail && <span class="block text-xs text-muted">{detail}</span>}
+				</li>
+			))}
+		</ul>
+	</Container>
+</section>

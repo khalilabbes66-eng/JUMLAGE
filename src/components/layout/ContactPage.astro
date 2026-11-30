@@ -12,11 +12,12 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = institutionalText[locale];
 const contacts = contactInformation.filter(isPublic);
-const contents = [
+const contactSections = [
 	{ id: 'general-contact', heading: text.generalContact, records: contacts.filter((item) => !item.institution) },
 	{ id: 'institutional-contacts', heading: text.institutionalContact, records: contacts.filter((item) => item.institution) },
-	{ id: 'partner-websites', heading: text.partnerLinks },
 ];
+const partnerWebsites = { id: 'partner-websites', heading: text.partnerLinks, records: undefined };
+const contents = contacts.length ? [...contactSections, partnerWebsites] : [partnerWebsites, ...contactSections];
 ---
 
 <InstitutionalPage {locale} title={contact[locale].label} description={text.contactIntro} {contents}>

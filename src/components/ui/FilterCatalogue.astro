@@ -19,9 +19,12 @@ const text = institutionalText[locale];
 const inputClass = 'tap-target w-full min-w-0 rounded-panel border border-muted bg-surface px-3 py-2 text-sm text-ink';
 ---
 
+{itemCount === 0 ? (
+	<EmptyState message={emptyMessage} />
+) : (
 <div data-catalogue data-page-size={pageSize} data-locale={locale} data-matches={text.matches} data-page-label={text.page} data-of={text.of}>
 	<div data-enhanced hidden>
-		<form class="mb-block border border-divider bg-canvas p-4" aria-controls={id}>
+		<form class="mb-5 border-y border-divider bg-canvas p-4 sm:p-5" aria-controls={id}>
 			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 				{search && (
 					<label class="block min-w-0 sm:col-span-2 lg:col-span-4">
@@ -29,7 +32,7 @@ const inputClass = 'tap-target w-full min-w-0 rounded-panel border border-muted 
 						<input type="search" name="search" class={inputClass} />
 					</label>
 				)}
-				{fields.map(({ name, label, options }) => (
+				{fields.filter(({ options }) => options.length > 0).map(({ name, label, options }) => (
 					<label class="block min-w-0">
 						<span class="mb-1 block text-sm font-bold text-primary">{label}</span>
 						<select {name} class={inputClass}>
@@ -47,7 +50,7 @@ const inputClass = 'tap-target w-full min-w-0 rounded-panel border border-muted 
 		<p data-status role="status" class="mb-4 text-sm font-bold text-primary"></p>
 	</div>
 	<div {id} tabindex="-1">
-		{itemCount ? <slot /> : <EmptyState message={emptyMessage} />}
+		<slot />
 		<div data-no-matches hidden><EmptyState message={text.noMatches} /></div>
 	</div>
 	<div data-pagination hidden class="mt-block">
@@ -58,6 +61,7 @@ const inputClass = 'tap-target w-full min-w-0 rounded-panel border border-muted 
 		</nav>
 	</div>
 </div>
+)}
 
 <script>
 	const normalize = (value: string, locale?: string) => value.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{Diacritic}/gu, '').trim();

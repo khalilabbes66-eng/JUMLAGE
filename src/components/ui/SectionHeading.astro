@@ -11,9 +11,9 @@ type Props = HTMLAttributes<'div'> & {
 
 const { heading, headingId, as: Heading = 'h2', description, size = 'section', class: className, ...attributes } = Astro.props;
 const sizes = {
-	display: 'text-display font-extrabold -tracking-[0.06em]',
-	page: 'text-page font-bold -tracking-[0.05em]',
-	section: 'text-heading font-bold -tracking-[0.035em]',
+	display: 'font-editorial text-display font-normal -tracking-[0.055em]',
+	page: 'font-editorial text-page font-normal -tracking-[0.045em]',
+	section: 'font-editorial text-heading font-normal -tracking-[0.035em]',
 };
 ---
 

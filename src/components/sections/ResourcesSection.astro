@@ -1,34 +1,23 @@
 ---
-import Badge from '../ui/Badge.astro';
-import Button from '../ui/Button.astro';
-import Card from '../ui/Card.astro';
-import Section from '../ui/Section.astro';
+import EditorialLink from '../ui/EditorialLink.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 interface Props {
 	heading: string;
-	placeholderLabel: string;
-	emptyMessage: string;
+	emptyMessage?: string;
 	href: string;
 	linkLabel: string;
+	library?: { href: string; label: string };
 }
 
-const { heading, placeholderLabel, emptyMessage, href, linkLabel } = Astro.props;
+const { heading, emptyMessage, href, linkLabel, library } = Astro.props;
 ---
 
-<Section aria-labelledby="resources-title" class="border-t border-divider">
-	<div class="editorial-grid">
-		<div class="min-w-0 md:col-span-4">
-			<SectionHeading headingId="resources-title" {heading} />
-			<Button {href} variant="secondary" class="mt-5">{linkLabel}</Button>
-		</div>
-		<div class="min-w-0 md:col-span-8">
-			<slot>
-				<Card as="div">
-					<Badge>{placeholderLabel}</Badge>
-					<p class="mt-3 text-muted">{emptyMessage}</p>
-				</Card>
-			</slot>
-		</div>
+<section aria-labelledby="resources-title" class="min-w-0 border-t border-divider pt-5 md:col-span-5 md:border-t-0 md:border-s md:ps-grid md:pt-0 lg:ps-10">
+	<SectionHeading headingId="resources-title" {heading} />
+	{emptyMessage && <p class="mt-4 max-w-prose text-muted">{emptyMessage}</p>}
+	<div class="mt-2 flex flex-col items-start">
+		{library && <EditorialLink href={library.href}>{library.label}</EditorialLink>}
+		<EditorialLink {href}>{linkLabel}</EditorialLink>
 	</div>
-</Section>
+</section>

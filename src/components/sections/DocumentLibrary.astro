@@ -20,7 +20,7 @@ const fields = [
 ---
 
 <FilterCatalogue {locale} id="document-results" {fields} itemCount={resources.length} emptyMessage={text.libraryEmpty} search>
-	<ul class="grid gap-grid md:grid-cols-2" role="list">
+	<ul class="divide-y divide-divider border-y border-divider" role="list">
 		{resources.map((resource) => (
 			<li data-catalogue-entry data-search={[resource.title, resource.summary, ...resource.authors].join(' ')} data-category={resource.category} data-year={resource.date?.slice(0, 4)} data-workpackage={resource.workPackage} data-language={resource.language} class="min-w-0">
 				<ResourceCard {locale} {resource} />

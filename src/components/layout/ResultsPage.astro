@@ -30,17 +30,15 @@ const library = resultTopics.find((item) => item.id === 'library')!;
 	alternatePath={topic ? topicPath(alternateLocale(locale), topic) : undefined}
 >
 	{!topic && (
-		<ol class="grid gap-x-grid md:grid-cols-2" role="list">
-			{resultTopics.map((item, index) => (
-				<li class="min-w-0 border-y border-divider py-2">
-					<EditorialLink href={topicPath(locale, item)} class="w-full gap-3">
-						<span aria-hidden="true" class="text-muted tabular-nums">{String(index + 1).padStart(2, '0')}</span>
-						<span>{item[locale].title}</span>
-						<span aria-hidden="true" class="ms-auto">→</span>
+		<ul class="grid gap-x-grid border-b border-divider md:grid-cols-2" role="list">
+			{resultTopics.map((item) => (
+				<li class="min-w-0 border-t border-divider py-2">
+					<EditorialLink href={topicPath(locale, item)} class="w-full">
+						{item[locale].title}
 					</EditorialLink>
 				</li>
 			))}
-		</ol>
+		</ul>
 	)}
 	{topic?.id === 'competencies' && <CompetencyFramework {locale} />}
 	{topic?.id === 'curriculum' && <CurriculumMatrix {locale} />}

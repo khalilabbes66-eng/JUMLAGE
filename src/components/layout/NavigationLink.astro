@@ -19,9 +19,9 @@ const active = current || (slug !== '' && pathname.startsWith(href));
 	{href}
 	aria-current={current ? 'page' : active ? 'location' : undefined}
 	class:list={[
-		'tap-target interactive-color flex items-center py-2 text-sm leading-snug font-semibold wrap-anywhere underline-offset-4 hover:bg-canvas hover:underline active:bg-primary/10',
-		compact ? 'border-b-2 px-2' : 'border-s-2 px-3',
-		active ? 'border-accent text-accent active:text-accent-hover forced-colors:underline' : 'border-transparent text-primary',
+		'tap-target interactive-color flex items-center py-2 text-sm leading-snug font-semibold wrap-anywhere underline-offset-4 hover:text-accent hover:underline active:text-accent-hover',
+		compact ? 'px-2' : 'px-3',
+		active ? 'text-accent underline decoration-2' : 'text-primary',
 	]}
 >
 	{label}

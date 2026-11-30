@@ -3,20 +3,13 @@ import { institutionalText } from '../../i18n/institutional';
 import type { Locale } from '../../i18n/navigation';
 import { packagePath } from '../../lib/institutional';
 import type { WorkPackage } from '../../types/institutional';
-import Badge from '../ui/Badge.astro';
-import Card from '../ui/Card.astro';
-import EditorialLink from '../ui/EditorialLink.astro';
 
-interface Props { locale: Locale; item: WorkPackage }
-const { locale, item } = Astro.props;
+interface Props { locale: Locale; item: WorkPackage; headingLevel?: 'h2' | 'h3' }
+const { locale, item, headingLevel: Heading = 'h2' } = Astro.props;
 ---
 
-<Card class="flex h-full flex-col">
-	<Badge variant="accent" class="self-start">{item.code}</Badge>
-	<h2 class="mt-3 text-heading font-extrabold wrap-anywhere text-primary">{item.title[locale]}</h2>
-	<div class="mt-auto pt-3">
-		<EditorialLink href={packagePath(locale, item.id)} aria-label={institutionalText[locale].seeActivities + ' — ' + item.code + ' ' + item.title[locale]}>
-			{institutionalText[locale].seeActivities} <span aria-hidden="true" class="ms-2">→</span>
-		</EditorialLink>
-	</div>
-</Card>
+<a href={packagePath(locale, item.id)} class="group tap-target interactive-color flex h-full flex-col border-t border-accent/55 px-1 py-4 hover:bg-tint md:px-3 md:py-5">
+	<p class="editorial-label text-accent">{item.code}</p>
+	<Heading class="mt-2 font-editorial text-2xl leading-tight tracking-tight wrap-anywhere text-primary lg:text-3xl">{item.title[locale]}</Heading>
+	<span class="mt-auto pt-3 text-sm font-semibold text-accent underline underline-offset-4 group-hover:decoration-2">{institutionalText[locale].seeActivities}</span>
+</a>

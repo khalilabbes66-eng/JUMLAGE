@@ -1,31 +1,30 @@
 ---
-import Badge from '../ui/Badge.astro';
-import Button from '../ui/Button.astro';
-import Card from '../ui/Card.astro';
+import type { Locale } from '../../i18n/navigation';
+import type { WorkPackage } from '../../types/institutional';
+import EditorialLink from '../ui/EditorialLink.astro';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import WorkPackageCard from './WorkPackageCard.astro';
 
 interface Props {
 	heading: string;
-	packages: ReadonlyArray<{ code: string; title: string }>;
+	locale: Locale;
+	packages: readonly WorkPackage[];
 	href: string;
 	linkLabel: string;
 }
 
-const { heading, packages, href, linkLabel } = Astro.props;
+const { heading, locale, packages, href, linkLabel } = Astro.props;
 ---
 
-<Section aria-labelledby="work-packages-title" class="border-t border-divider">
-	<SectionHeading headingId="work-packages-title" {heading} />
-	<ol class="mt-block grid gap-grid md:grid-cols-3" role="list">
-		{packages.map(({ code, title }) => (
-			<li class="min-w-0">
-				<Card as="div" class="h-full">
-					<Badge variant="accent">{code}</Badge>
-					<h3 class="mt-4 text-heading font-extrabold wrap-break-word text-primary">{title}</h3>
-				</Card>
-			</li>
+<Section aria-labelledby="work-packages-title" class="border-y border-divider bg-canvas">
+	<div class="flex flex-wrap items-end justify-between gap-x-grid gap-y-2">
+		<SectionHeading headingId="work-packages-title" {heading} />
+		<EditorialLink {href}>{linkLabel}</EditorialLink>
+	</div>
+	<ul class="mt-3 grid gap-x-grid md:mt-block md:grid-cols-3" role="list">
+		{packages.map((item) => (
+			<li class="min-w-0"><WorkPackageCard {locale} {item} headingLevel="h3" /></li>
 		))}
-	</ol>
-	<Button {href} variant="secondary" class="mt-block">{linkLabel}</Button>
+	</ul>
 </Section>

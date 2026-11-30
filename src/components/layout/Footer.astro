@@ -1,5 +1,5 @@
 ---
-import { layoutText, type Locale } from '../../i18n/navigation';
+import { contact, layoutText, localizedPath, type Locale } from '../../i18n/navigation';
 import Container from '../ui/Container.astro';
 
 interface Props {
@@ -18,9 +18,12 @@ const institutionalLinks = [
 ];
 ---
 
-<footer class="bg-primary text-surface">
-	<Container class="editorial-grid py-block">
-		<p class="min-w-0 max-w-52 text-xl leading-snug font-extrabold text-balance md:col-span-4">{text.siteName}</p>
+<footer class="bg-primary text-surface [&_a:focus-visible]:outline-surface [&_a:focus-visible]:shadow-none">
+	<Container class="editorial-grid py-block lg:py-10">
+		<div class="min-w-0 md:col-span-4">
+			<a href={localizedPath(locale)} class="tap-target inline-flex items-center font-editorial text-3xl tracking-tight underline-offset-4 hover:underline">ENMV–ENVF</a>
+			<p class="text-sm text-tint">{text.projectType}</p>
+		</div>
 		<nav aria-labelledby="institutional-links-heading" class="min-w-0 md:col-span-5">
 			<h2 id="institutional-links-heading" class="editorial-label">{text.institutionalLinks}</h2>
 			<ul class="mt-1 flex flex-wrap gap-x-grid" role="list">
@@ -33,9 +36,10 @@ const institutionalLinks = [
 				))}
 			</ul>
 		</nav>
-		<div class="border-t border-surface/30 pt-4 md:col-span-3 md:justify-self-end md:border-t-0 md:pt-0">
+		<div class="border-t border-surface/30 pt-4 md:col-span-3 md:border-t-0 md:pt-0">
 			<h2 class="editorial-label">{text.legalNotice}</h2>
-			<p class="mt-2 text-sm text-surface/90">{text.legalPlaceholder}</p>
+			<p class="mt-2 text-sm text-tint">{text.legalPlaceholder}</p>
+			<a href={localizedPath(locale, contact[locale].slug)} class="tap-target inline-flex items-center text-sm underline underline-offset-4 hover:decoration-2">{contact[locale].label}</a>
 		</div>
 	</Container>
 </footer>

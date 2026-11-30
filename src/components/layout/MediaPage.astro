@@ -39,8 +39,18 @@ const entries = media
 const sections = (['gallery', 'video', 'press', 'communication'] as const).map((id) => ({ id, heading: text.mediaKinds[id], entries: entries.filter(({ item }) => item.kind === id) }));
 ---
 
-<InstitutionalPage {locale} title={communicationAndMedia[locale].label} description={text.mediaIntro} contents={sections}>
-	{sections.map(({ id, heading, entries: items }) => (
+<InstitutionalPage {locale} title={communicationAndMedia[locale].label} description={text.mediaIntro} contents={entries.length ? sections : undefined}>
+	{entries.length === 0 && (
+		<div>
+			<EmptyState message={text.mediaEmpty} />
+			<ul class="mt-4 grid gap-x-grid sm:grid-cols-2" role="list">
+				{sections.map(({ id, heading }) => (
+					<li {id} class="border-b border-divider py-3 text-sm font-semibold text-primary">{heading}</li>
+				))}
+			</ul>
+		</div>
+	)}
+	{entries.length > 0 && sections.map(({ id, heading, entries: items }) => (
 		<EditorialPanel {id} {heading}>
 			{items.length > 0 ? (
 				<ul class="grid gap-grid lg:grid-cols-2" role="list">

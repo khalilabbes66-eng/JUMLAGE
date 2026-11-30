@@ -21,13 +21,13 @@ const institutions: Institution[] = [
 ];
 ---
 
-<ul class="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1 sm:gap-x-3" aria-label={layoutText[locale].institutions} role="list">
+<ul class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-6" aria-label={layoutText[locale].institutions} role="list">
 	{institutions.map(({ label, logo }) => (
-		<li class="border-e border-divider pe-1 last:border-0 sm:pe-3">
+		<li>
 			{logo ? (
 				<img {...logo} alt={label} decoding="async" class="h-auto max-h-10 w-auto max-w-24 object-contain" />
 			) : (
-				<span class="editorial-label inline-flex min-h-8 min-w-10 items-center justify-center text-primary sm:min-w-12">
+				<span class="inline-flex min-h-8 items-center text-xs font-bold tracking-wide text-muted">
 					{label}
 				</span>
 			)}

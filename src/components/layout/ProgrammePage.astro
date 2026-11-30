@@ -48,7 +48,7 @@ const related = item && relatedEntries(locale, { workPackage: item.id, articleId
 			</EditorialPanel>
 		</>
 	) : (
-		<ul class="grid gap-grid md:grid-cols-3" role="list">
+		<ul class="grid gap-x-grid md:grid-cols-3" role="list">
 			{programme.map((workPackage) => <li class="min-w-0"><WorkPackageCard {locale} item={workPackage} /></li>)}
 		</ul>
 	)}
