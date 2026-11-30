@@ -1,4 +1,3 @@
-import { articles, resources } from '../content/institutional';
 import { localizedPath, newsAndEvents, resultsAndResources, workProgramme, type Locale } from '../i18n/navigation';
 import type { Article, Media, Publication, Resource, ResultsTopic, WorkPackageId } from '../types/institutional';
 
@@ -27,13 +26,13 @@ export function publicHref(value: string): string | undefined {
 	}
 }
 
-export function publicArticles(locale: Locale) {
+export function publicArticles(locale: Locale, articles: readonly Article[]) {
 	return articles
 		.filter((article) => article.language === locale && isPublic(article) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug))
 		.sort((a, b) => b.publicationDate.localeCompare(a.publicationDate));
 }
 
-export function publicResources() {
+export function publicResources(resources: readonly Resource[]) {
 	return resources.filter((resource) => isPublic(resource) && Boolean(publicHref(resource.access.href)));
 }
 
@@ -55,6 +54,7 @@ export function alternateLocale(locale: Locale): Locale {
 
 export function videoLinks(video: Extract<Media, { kind: 'video' }>) {
 	const { provider, videoId } = video;
+	if (!videoId) return;
 	if (provider === 'youtube' && /^[A-Za-z0-9_-]{11}$/.test(videoId)) {
 		return { embed: 'https://www.youtube-nocookie.com/embed/' + videoId, watch: 'https://www.youtube.com/watch?v=' + videoId };
 	}
@@ -72,6 +72,7 @@ export function formatDate(date: string, locale: Locale) {
 
 export function relatedEntries(
 	locale: Locale,
+	{ articles, resources }: { articles: readonly Article[]; resources: readonly Resource[] },
 	{ workPackage, activity, articleIds = [], resourceIds = [] }: {
 		workPackage?: WorkPackageId;
 		activity?: string;
@@ -83,7 +84,8 @@ export function relatedEntries(
 		activity ? item.activity === activity : Boolean(workPackage && item.workPackage === workPackage);
 
 	return {
-		articles: publicArticles(locale).filter((item) => articleIds.includes(item.id) || matches(item)),
-		resources: publicResources().filter((item) => resourceIds.includes(item.id) || matches(item)),
+		articles: publicArticles(locale, articles).filter((item) => articleIds.includes(item.id) || matches(item)),
+		resources: publicResources(resources).filter((item) =>
+			(item.language === locale || item.language === 'multilingual') && (resourceIds.includes(item.id) || matches(item))),
 	};
 }

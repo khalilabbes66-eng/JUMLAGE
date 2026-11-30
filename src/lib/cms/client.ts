@@ -1,0 +1,44 @@
+import { getSecret } from 'astro:env/server';
+import { createDirectus, customEndpoint, rest } from '@directus/sdk';
+import type { CmsPayload } from './content';
+
+export function cmsConfig() {
+  const urlValue = getSecret('JUMLAGE_CMS_URL');
+  const token = getSecret('JUMLAGE_DELIVERY_TOKEN');
+  // A hosted deployment always fails closed if the CMS settings are missing.
+  const enabled = !import.meta.env.DEV || Boolean(urlValue || token || getSecret('JUMLAGE_CMS_REQUIRED') === 'true');
+  const url = URL.canParse(urlValue ?? '') ? new URL(urlValue!) : undefined;
+  if (url && (url.username || url.password || url.search || url.hash || url.pathname !== '/' ||
+    (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname))))) {
+    return { enabled };
+  }
+  return { enabled, url: url?.origin, token: token && token.length >= 32 ? token : undefined };
+}
+
+export async function readCms() {
+  const { url, token } = cmsConfig();
+  if (!url || !token) throw new Error('CMS delivery is unavailable.');
+  const sdk = createDirectus(url, {
+    globals: {
+      fetch: (input, init) => fetch(input, {
+        ...init,
+        headers: new Headers([...(new Headers(init?.headers)).entries(), ['X-JUMLAGE-Delivery', token]]),
+        redirect: 'error',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      }),
+    },
+  }).with(rest());
+  return sdk.request(customEndpoint<CmsPayload>({ path: '/jumlage-delivery/content', method: 'GET' }));
+}
+
+export async function readCmsFile(locale: 'fr' | 'en', id: string) {
+  const { url, token } = cmsConfig();
+  if (!url || !token) return undefined;
+  return fetch(url + '/jumlage-delivery/files/' + locale + '/' + id, {
+    headers: { 'X-JUMLAGE-Delivery': token },
+    redirect: 'error',
+    cache: 'no-store',
+    signal: AbortSignal.timeout(12000),
+  });
+}

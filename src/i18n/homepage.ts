@@ -17,7 +17,10 @@ export const workPackages = [
 
 export const homepageText = {
 	fr: {
-		photoPlaceholder: 'Photographie à venir',
+		heroDescription: 'Une coopération entre la Tunisie et la France dans le domaine de la formation vétérinaire.',
+		heroPhotoAlt: 'Sculpture à tête de cheval devant la façade blanche d’un bâtiment.',
+		theme: 'Formation vétérinaire',
+		countries: 'Tunisie · France',
 		exploreProject: 'Découvrir le projet',
 		figures: 'Le projet en chiffres',
 		figureLabels: { years: 'ans', countries: 'pays', schools: 'écoles vétérinaires', packages: 'volets de travail' },
@@ -32,11 +35,13 @@ export const homepageText = {
 		resources: 'Ressources',
 		resourcesEmpty: 'Aucune ressource n’a encore été publiée en français.',
 		resourcesLink: 'Voir les résultats et ressources',
-		placeholder: 'À venir',
 		exploreSite: 'Explorer le site',
 	},
 	en: {
-		photoPlaceholder: 'Photo forthcoming',
+		heroDescription: 'A partnership between Tunisia and France in veterinary education.',
+		heroPhotoAlt: 'Horse-head sculpture in front of a white building.',
+		theme: 'Veterinary education',
+		countries: 'Tunisia · France',
 		exploreProject: 'Explore the project',
 		figures: 'The project in figures',
 		figureLabels: { years: 'years', countries: 'countries', schools: 'veterinary schools', packages: 'work packages' },
@@ -51,7 +56,6 @@ export const homepageText = {
 		resources: 'Resources',
 		resourcesEmpty: 'No resources have been published in English yet.',
 		resourcesLink: 'See results and resources',
-		placeholder: 'Forthcoming',
 		exploreSite: 'Explore the site',
 	},
 };

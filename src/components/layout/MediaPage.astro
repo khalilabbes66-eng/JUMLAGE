@@ -1,5 +1,5 @@
 ---
-import { media } from '../../content/institutional';
+import { contentFor } from '../../lib/cms/content';
 import { institutionalText } from '../../i18n/institutional';
 import { communicationAndMedia, type Locale } from '../../i18n/navigation';
 import { articlePath, isPublic, publicArticles, publicHref, publicResources, videoLinks } from '../../lib/institutional';
@@ -13,11 +13,13 @@ import InstitutionalPage from './InstitutionalPage.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = institutionalText[locale];
-const articles = publicArticles(locale);
-const resources = publicResources();
+const data = contentFor(Astro.locals, locale);
+const articles = publicArticles(locale, data.articles);
+const resources = publicResources(data.resources).filter(item => item.language === locale || item.language === 'multilingual');
 
 function sourceLink(item: Extract<Media, { kind: 'press' | 'communication' }>) {
 	const source = item.source;
+	if (!source) return;
 	if (source.type === 'external') return publicHref(source.href);
 	if (source.type === 'article') {
 		const article = articles.find(({ id }) => id === source.id);
@@ -26,21 +28,31 @@ function sourceLink(item: Extract<Media, { kind: 'press' | 'communication' }>) {
 	return resources.find(({ id }) => id === source.id)?.access.href;
 }
 
-const entries = media
+const entries = data.media
 	.filter((item) => item.language === locale && isPublic(item))
 	.flatMap((item): { item: Media; href?: string }[] => {
 		if (item.kind === 'press' || item.kind === 'communication') {
 			const href = sourceLink(item);
-			return href ? [{ item, href }] : [];
+			return href || (item.kind === 'communication' && item.summary) ? [{ item, href }] : [];
 		}
 		if (item.kind === 'gallery') return item.photos.some((photo) => isPublic(photo) && publicHref(photo.src)) ? [{ item }] : [];
-		return videoLinks(item) ? [{ item }] : [];
+		return videoLinks(item) || publicHref(item.externalHref ?? '') ? [{ item }] : [];
 	});
 const sections = (['gallery', 'video', 'press', 'communication'] as const).map((id) => ({ id, heading: text.mediaKinds[id], entries: entries.filter(({ item }) => item.kind === id) }));
 ---
 
-<InstitutionalPage {locale} title={communicationAndMedia[locale].label} description={text.mediaIntro} contents={sections}>
-	{sections.map(({ id, heading, entries: items }) => (
+<InstitutionalPage {locale} title={communicationAndMedia[locale].label} description={text.mediaIntro} contents={entries.length ? sections : undefined}>
+	{entries.length === 0 && (
+		<div>
+			<EmptyState message={text.mediaEmpty} />
+			<ul class="mt-4 grid gap-x-grid sm:grid-cols-2" role="list">
+				{sections.map(({ id, heading }) => (
+					<li {id} class="border-b border-divider py-3 text-sm font-semibold text-primary">{heading}</li>
+				))}
+			</ul>
+		</div>
+	)}
+	{entries.length > 0 && sections.map(({ id, heading, entries: items }) => (
 		<EditorialPanel {id} {heading}>
 			{items.length > 0 ? (
 				<ul class="grid gap-grid lg:grid-cols-2" role="list">

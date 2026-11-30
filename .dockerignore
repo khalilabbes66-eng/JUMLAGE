@@ -1,0 +1,10 @@
+**
+!infrastructure/
+!infrastructure/directus/
+!infrastructure/directus/Dockerfile
+!infrastructure/directus/patch-s3-endpoint.mjs
+!infrastructure/directus/extensions/
+!infrastructure/directus/extensions/jumlage-delivery/
+!infrastructure/directus/extensions/jumlage-delivery/**
+!infrastructure/directus/extensions/jumlage-editor/
+!infrastructure/directus/extensions/jumlage-editor/**

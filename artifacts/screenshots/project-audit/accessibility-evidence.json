@@ -1,0 +1,43 @@
+{
+  "axe": "4.14.1",
+  "results": [
+    {
+      "width": 320,
+      "routeCount": 34,
+      "axeScanCount": 0,
+      "violations": [],
+      "incomplete": [],
+      "overflow": [],
+      "tests": []
+    },
+    {
+      "width": 390,
+      "routeCount": 34,
+      "axeScanCount": 34,
+      "violations": [],
+      "incomplete": [],
+      "overflow": [],
+      "tests": [
+        {
+          "locale": "fr",
+          "contact": "/fr/contact/",
+          "switched": "/en/contact/"
+        },
+        {
+          "locale": "en",
+          "contact": "/en/contact/",
+          "switched": "/fr/contact/"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "routeCount": 34,
+      "axeScanCount": 34,
+      "violations": [],
+      "incomplete": [],
+      "overflow": [],
+      "tests": []
+    }
+  ]
+}

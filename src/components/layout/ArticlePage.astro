@@ -1,4 +1,5 @@
 ---
+import { contentFor } from '../../lib/cms/content';
 import { articleCategories, institutionalText } from '../../i18n/institutional';
 import { localizedPath, newsAndEvents } from '../../i18n/navigation';
 import { alternateLocale, articlePath, formatDate, isPublic, packagePath, publicArticles, publicHref, relatedEntries } from '../../lib/institutional';
@@ -15,21 +16,22 @@ const { article } = Astro.props;
 const locale = article.language;
 const text = institutionalText[locale];
 const parent = newsAndEvents[locale];
-const translation = publicArticles(alternateLocale(locale)).find((item) => item.translationKey === article.translationKey);
+const data = contentFor(Astro.locals, locale);
+const translation = publicArticles(alternateLocale(locale), data.articles).find((item) => item.translationKey === article.translationKey);
 const paragraphs = (['context', 'participants', 'workCompleted', 'outcomes', 'perspectives'] as const)
 	.flatMap((id) => {
 		const value = article[id];
 		return value?.length ? [{ id, heading: text.articleSections[id], value }] : [];
 	});
 const photos = article.gallery?.filter((photo) => isPublic(photo) && Boolean(publicHref(photo.src))) ?? [];
-const related = relatedEntries(locale, { workPackage: article.workPackage, articleIds: article.relatedArticleIds, resourceIds: article.relatedResourceIds });
+const related = relatedEntries(locale, data, { workPackage: article.workPackage, articleIds: article.relatedArticleIds, resourceIds: article.relatedResourceIds });
 const relatedArticles = related.articles.filter((item) => item.id !== article.id).slice(0, 3);
 ---
 
 <InstitutionalPage {locale} title={article.title} description={article.summary} ancestors={[{ label: parent.label, href: localizedPath(locale, parent.slug) }]} alternatePath={translation ? articlePath(translation) : null}>
 	<article class="max-w-4xl space-y-block">
 		<dl class="grid gap-4 border-y border-divider py-4 text-sm wrap-anywhere sm:grid-cols-2 lg:grid-cols-3">
-			<div><dt class="font-bold text-primary">{text.category}</dt><dd>{articleCategories[locale][article.category]}</dd></div>
+			<div><dt class="font-bold text-primary">{text.category}</dt><dd>{article.categoryLabel ?? articleCategories[locale][article.category]}</dd></div>
 			<div><dt class="font-bold text-primary">{text.publicationDate}</dt><dd><time datetime={article.publicationDate}>{formatDate(article.publicationDate, locale)}</time></dd></div>
 			{article.eventDate && <div><dt class="font-bold text-primary">{text.eventDate}</dt><dd><time datetime={article.eventDate}>{formatDate(article.eventDate, locale)}</time></dd></div>}
 			{article.location && <div><dt class="font-bold text-primary">{text.location}</dt><dd>{article.location}</dd></div>}

@@ -1,5 +1,5 @@
 ---
-import { institutions } from '../../content/institutional';
+import { contentFor } from '../../lib/cms/content';
 import { institutionalText } from '../../i18n/institutional';
 import type { Locale } from '../../i18n/navigation';
 import { isPublic, publicHref } from '../../lib/institutional';
@@ -10,6 +10,7 @@ import EditorialImage from '../ui/EditorialImage.astro';
 interface Props { locale: Locale; person: Person }
 const { locale, person } = Astro.props;
 const text = institutionalText[locale];
+const { institutions, committees } = contentFor(Astro.locals, locale);
 const portrait = person.portrait?.[locale];
 const fields = [
 	{ label: text.academicTitle, value: person.academicTitle?.[locale] },
@@ -18,7 +19,8 @@ const fields = [
 	{ label: text.institution, value: institutions.find((item) => item.id === person.institution)?.name },
 	{ label: text.workPackage, value: person.workPackages.map((id) => id.toUpperCase()).join(', ') },
 	{ label: text.role, value: person.institutionalRole?.[locale] },
-	{ label: text.committees, value: person.committees.map((committee) => text[committee]).join(', ') },
+	{ label: text.committees, value: person.committees.map((committee) => committees.find((item) => item.id === committee)?.title ??
+		(committee === 'restricted' || committee === 'extended' ? text[committee] : '')).filter(Boolean).join(', ') },
 ];
 ---
 

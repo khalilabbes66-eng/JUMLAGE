@@ -1,5 +1,5 @@
 ---
-import { programme } from '../../content/institutional';
+import { contentFor } from '../../lib/cms/content';
 import { institutionalText } from '../../i18n/institutional';
 import { localizedPath, workProgramme, type Locale } from '../../i18n/navigation';
 import { alternateLocale, packagePath, relatedEntries } from '../../lib/institutional';
@@ -14,19 +14,22 @@ interface Props { locale: Locale; item?: WorkPackage }
 const { locale, item } = Astro.props;
 const text = institutionalText[locale];
 const parent = workProgramme[locale];
-const related = item && relatedEntries(locale, { workPackage: item.id, articleIds: item.relatedArticleIds, resourceIds: item.relatedResourceIds });
+const data = contentFor(Astro.locals, locale);
+const programme = data.programme;
+const related = item && relatedEntries(locale, data, { workPackage: item.id, articleIds: item.relatedArticleIds, resourceIds: item.relatedResourceIds });
 ---
 
 <InstitutionalPage
 	{locale}
 	title={item ? item.code + ' — ' + item.title[locale] : parent.label}
-	description={text.programmeIntro}
+	description={item?.description ?? text.programmeIntro}
 	ancestors={item ? [{ label: parent.label, href: localizedPath(locale, parent.slug) }] : undefined}
-	alternatePath={item ? packagePath(alternateLocale(locale), item.id) : undefined}
+	alternatePath={item ? (contentFor(Astro.locals, alternateLocale(locale)).programme.some(other => other.id === item.id)
+		? packagePath(alternateLocale(locale), item.id) : null) : undefined}
 >
 	{item ? (
 		<>
-			{item.id === 'wp2' && (
+			{!data.fromCms && item.id === 'wp2' && (
 				<aside aria-labelledby="funding-scope" class="border-s-2 border-accent bg-canvas p-4">
 					<h2 id="funding-scope" class="font-extrabold text-primary">{text.fundingTitle}</h2>
 					<p class="mt-2">{text.fundingText}</p>
@@ -48,7 +51,7 @@ const related = item && relatedEntries(locale, { workPackage: item.id, articleId
 			</EditorialPanel>
 		</>
 	) : (
-		<ul class="grid gap-grid md:grid-cols-3" role="list">
+		<ul class="grid gap-x-grid md:grid-cols-3" role="list">
 			{programme.map((workPackage) => <li class="min-w-0"><WorkPackageCard {locale} item={workPackage} /></li>)}
 		</ul>
 	)}

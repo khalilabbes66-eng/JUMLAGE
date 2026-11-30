@@ -12,10 +12,21 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "@astrojs/node": "11.1.14",
+    "@astrojs/vercel": "11.0.22",
+    "@directus/sdk": "27.2.0",
+    "astro": "^7.4.13",
+    "html-to-text": "10.0.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/html-to-text": "9.0.4",
+    "@types/node": "22.20.7",
     "tailwindcss": "^4.3.5"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    }
   }
 }

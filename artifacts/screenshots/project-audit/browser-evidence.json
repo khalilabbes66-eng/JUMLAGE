@@ -1,0 +1,1435 @@
+{
+  "base": "http://127.0.0.1:4321",
+  "browser": "159.0.8154.6",
+  "routes": 34,
+  "viewports": [
+    [
+      390,
+      "/en/"
+    ],
+    [
+      768,
+      "/en/"
+    ],
+    [
+      1024,
+      "/en/"
+    ],
+    [
+      1440,
+      "/en/"
+    ],
+    [
+      1920,
+      "/en/"
+    ],
+    [
+      390,
+      "/en/communication-and-media/"
+    ],
+    [
+      1024,
+      "/en/communication-and-media/"
+    ],
+    [
+      768,
+      "/en/communication-and-media/"
+    ],
+    [
+      768,
+      "/en/contact/"
+    ],
+    [
+      768,
+      "/en/news-and-events/"
+    ],
+    [
+      1024,
+      "/en/contact/"
+    ],
+    [
+      768,
+      "/en/partners-and-governance/"
+    ],
+    [
+      1024,
+      "/en/news-and-events/"
+    ],
+    [
+      1920,
+      "/en/communication-and-media/"
+    ],
+    [
+      1440,
+      "/en/communication-and-media/"
+    ],
+    [
+      390,
+      "/en/contact/"
+    ],
+    [
+      1920,
+      "/en/contact/"
+    ],
+    [
+      1024,
+      "/en/partners-and-governance/"
+    ],
+    [
+      1920,
+      "/en/news-and-events/"
+    ],
+    [
+      1920,
+      "/en/partners-and-governance/"
+    ],
+    [
+      1440,
+      "/en/contact/"
+    ],
+    [
+      390,
+      "/en/news-and-events/"
+    ],
+    [
+      768,
+      "/en/project/"
+    ],
+    [
+      1024,
+      "/en/project/"
+    ],
+    [
+      1920,
+      "/en/project/"
+    ],
+    [
+      768,
+      "/en/results-and-resources/"
+    ],
+    [
+      390,
+      "/en/partners-and-governance/"
+    ],
+    [
+      1440,
+      "/en/news-and-events/"
+    ],
+    [
+      1024,
+      "/en/results-and-resources/"
+    ],
+    [
+      768,
+      "/en/results-and-resources/clinical-modernisation/"
+    ],
+    [
+      1024,
+      "/en/results-and-resources/clinical-modernisation/"
+    ],
+    [
+      768,
+      "/en/results-and-resources/competency-framework/"
+    ],
+    [
+      1024,
+      "/en/results-and-resources/competency-framework/"
+    ],
+    [
+      768,
+      "/en/results-and-resources/curriculum-analysis/"
+    ],
+    [
+      768,
+      "/en/results-and-resources/curriculum-and-internship-development/"
+    ],
+    [
+      1024,
+      "/en/results-and-resources/curriculum-analysis/"
+    ],
+    [
+      1440,
+      "/en/partners-and-governance/"
+    ],
+    [
+      768,
+      "/en/results-and-resources/document-library/"
+    ],
+    [
+      1920,
+      "/en/results-and-resources/"
+    ],
+    [
+      1024,
+      "/en/results-and-resources/curriculum-and-internship-development/"
+    ],
+    [
+      768,
+      "/en/results-and-resources/teaching-innovation/"
+    ],
+    [
+      1920,
+      "/en/results-and-resources/clinical-modernisation/"
+    ],
+    [
+      1024,
+      "/en/results-and-resources/document-library/"
+    ],
+    [
+      768,
+      "/en/work-programme/"
+    ],
+    [
+      1920,
+      "/en/results-and-resources/competency-framework/"
+    ],
+    [
+      1024,
+      "/en/results-and-resources/teaching-innovation/"
+    ],
+    [
+      768,
+      "/en/work-programme/wp1/"
+    ],
+    [
+      1920,
+      "/en/results-and-resources/curriculum-analysis/"
+    ],
+    [
+      1024,
+      "/en/work-programme/"
+    ],
+    [
+      768,
+      "/en/work-programme/wp2/"
+    ],
+    [
+      1920,
+      "/en/results-and-resources/curriculum-and-internship-development/"
+    ],
+    [
+      390,
+      "/en/project/"
+    ],
+    [
+      1024,
+      "/en/work-programme/wp1/"
+    ],
+    [
+      768,
+      "/en/work-programme/wp3/"
+    ],
+    [
+      1920,
+      "/en/results-and-resources/document-library/"
+    ],
+    [
+      1024,
+      "/en/work-programme/wp2/"
+    ],
+    [
+      1920,
+      "/en/results-and-resources/teaching-innovation/"
+    ],
+    [
+      1024,
+      "/en/work-programme/wp3/"
+    ],
+    [
+      1440,
+      "/en/project/"
+    ],
+    [
+      1920,
+      "/en/work-programme/"
+    ],
+    [
+      390,
+      "/en/results-and-resources/"
+    ],
+    [
+      1920,
+      "/en/work-programme/wp1/"
+    ],
+    [
+      768,
+      "/fr/"
+    ],
+    [
+      1920,
+      "/en/work-programme/wp2/"
+    ],
+    [
+      1920,
+      "/en/work-programme/wp3/"
+    ],
+    [
+      1024,
+      "/fr/"
+    ],
+    [
+      390,
+      "/en/results-and-resources/clinical-modernisation/"
+    ],
+    [
+      768,
+      "/fr/actualites-et-evenements/"
+    ],
+    [
+      1440,
+      "/en/results-and-resources/"
+    ],
+    [
+      768,
+      "/fr/communication-et-medias/"
+    ],
+    [
+      1920,
+      "/fr/"
+    ],
+    [
+      768,
+      "/fr/contact/"
+    ],
+    [
+      390,
+      "/en/results-and-resources/competency-framework/"
+    ],
+    [
+      768,
+      "/fr/partenaires-et-gouvernance/"
+    ],
+    [
+      1024,
+      "/fr/actualites-et-evenements/"
+    ],
+    [
+      390,
+      "/en/results-and-resources/curriculum-analysis/"
+    ],
+    [
+      768,
+      "/fr/programme-de-travail/"
+    ],
+    [
+      1024,
+      "/fr/communication-et-medias/"
+    ],
+    [
+      390,
+      "/en/results-and-resources/curriculum-and-internship-development/"
+    ],
+    [
+      1920,
+      "/fr/actualites-et-evenements/"
+    ],
+    [
+      390,
+      "/en/results-and-resources/document-library/"
+    ],
+    [
+      1024,
+      "/fr/contact/"
+    ],
+    [
+      768,
+      "/fr/programme-de-travail/wp1/"
+    ],
+    [
+      1920,
+      "/fr/communication-et-medias/"
+    ],
+    [
+      1024,
+      "/fr/partenaires-et-gouvernance/"
+    ],
+    [
+      1440,
+      "/en/results-and-resources/clinical-modernisation/"
+    ],
+    [
+      1920,
+      "/fr/contact/"
+    ],
+    [
+      1024,
+      "/fr/programme-de-travail/"
+    ],
+    [
+      768,
+      "/fr/programme-de-travail/wp2/"
+    ],
+    [
+      1440,
+      "/en/results-and-resources/competency-framework/"
+    ],
+    [
+      390,
+      "/en/results-and-resources/teaching-innovation/"
+    ],
+    [
+      1920,
+      "/fr/partenaires-et-gouvernance/"
+    ],
+    [
+      1024,
+      "/fr/programme-de-travail/wp1/"
+    ],
+    [
+      768,
+      "/fr/programme-de-travail/wp3/"
+    ],
+    [
+      1440,
+      "/en/results-and-resources/curriculum-analysis/"
+    ],
+    [
+      390,
+      "/en/work-programme/"
+    ],
+    [
+      1024,
+      "/fr/programme-de-travail/wp2/"
+    ],
+    [
+      1920,
+      "/fr/programme-de-travail/"
+    ],
+    [
+      1440,
+      "/en/results-and-resources/curriculum-and-internship-development/"
+    ],
+    [
+      1920,
+      "/fr/programme-de-travail/wp1/"
+    ],
+    [
+      1024,
+      "/fr/programme-de-travail/wp3/"
+    ],
+    [
+      1440,
+      "/en/results-and-resources/document-library/"
+    ],
+    [
+      1920,
+      "/fr/programme-de-travail/wp2/"
+    ],
+    [
+      1920,
+      "/fr/programme-de-travail/wp3/"
+    ],
+    [
+      768,
+      "/fr/projet/"
+    ],
+    [
+      390,
+      "/en/work-programme/wp1/"
+    ],
+    [
+      390,
+      "/en/work-programme/wp2/"
+    ],
+    [
+      1440,
+      "/en/results-and-resources/teaching-innovation/"
+    ],
+    [
+      1024,
+      "/fr/projet/"
+    ],
+    [
+      1440,
+      "/en/work-programme/"
+    ],
+    [
+      768,
+      "/fr/resultats-et-ressources/"
+    ],
+    [
+      1920,
+      "/fr/projet/"
+    ],
+    [
+      768,
+      "/fr/resultats-et-ressources/analyse-curriculaire/"
+    ],
+    [
+      390,
+      "/en/work-programme/wp3/"
+    ],
+    [
+      768,
+      "/fr/resultats-et-ressources/bibliotheque-documentaire/"
+    ],
+    [
+      768,
+      "/fr/resultats-et-ressources/evolution-du-cursus-et-de-l-internat/"
+    ],
+    [
+      1440,
+      "/en/work-programme/wp1/"
+    ],
+    [
+      1024,
+      "/fr/resultats-et-ressources/"
+    ],
+    [
+      768,
+      "/fr/resultats-et-ressources/innovation-pedagogique/"
+    ],
+    [
+      1440,
+      "/en/work-programme/wp2/"
+    ],
+    [
+      1024,
+      "/fr/resultats-et-ressources/analyse-curriculaire/"
+    ],
+    [
+      768,
+      "/fr/resultats-et-ressources/modernisation-clinique/"
+    ],
+    [
+      1920,
+      "/fr/resultats-et-ressources/"
+    ],
+    [
+      1024,
+      "/fr/resultats-et-ressources/bibliotheque-documentaire/"
+    ],
+    [
+      390,
+      "/fr/"
+    ],
+    [
+      768,
+      "/fr/resultats-et-ressources/referentiel-de-competences/"
+    ],
+    [
+      1920,
+      "/fr/resultats-et-ressources/analyse-curriculaire/"
+    ],
+    [
+      1024,
+      "/fr/resultats-et-ressources/evolution-du-cursus-et-de-l-internat/"
+    ],
+    [
+      1920,
+      "/fr/resultats-et-ressources/bibliotheque-documentaire/"
+    ],
+    [
+      1024,
+      "/fr/resultats-et-ressources/innovation-pedagogique/"
+    ],
+    [
+      1920,
+      "/fr/resultats-et-ressources/evolution-du-cursus-et-de-l-internat/"
+    ],
+    [
+      1440,
+      "/en/work-programme/wp3/"
+    ],
+    [
+      1024,
+      "/fr/resultats-et-ressources/modernisation-clinique/"
+    ],
+    [
+      390,
+      "/fr/actualites-et-evenements/"
+    ],
+    [
+      1920,
+      "/fr/resultats-et-ressources/innovation-pedagogique/"
+    ],
+    [
+      1024,
+      "/fr/resultats-et-ressources/referentiel-de-competences/"
+    ],
+    [
+      1920,
+      "/fr/resultats-et-ressources/modernisation-clinique/"
+    ],
+    [
+      1920,
+      "/fr/resultats-et-ressources/referentiel-de-competences/"
+    ],
+    [
+      390,
+      "/fr/communication-et-medias/"
+    ],
+    [
+      1440,
+      "/fr/"
+    ],
+    [
+      390,
+      "/fr/contact/"
+    ],
+    [
+      1440,
+      "/fr/actualites-et-evenements/"
+    ],
+    [
+      1440,
+      "/fr/communication-et-medias/"
+    ],
+    [
+      390,
+      "/fr/partenaires-et-gouvernance/"
+    ],
+    [
+      1440,
+      "/fr/contact/"
+    ],
+    [
+      390,
+      "/fr/programme-de-travail/"
+    ],
+    [
+      390,
+      "/fr/programme-de-travail/wp1/"
+    ],
+    [
+      1440,
+      "/fr/partenaires-et-gouvernance/"
+    ],
+    [
+      390,
+      "/fr/programme-de-travail/wp2/"
+    ],
+    [
+      390,
+      "/fr/programme-de-travail/wp3/"
+    ],
+    [
+      1440,
+      "/fr/programme-de-travail/"
+    ],
+    [
+      1440,
+      "/fr/programme-de-travail/wp1/"
+    ],
+    [
+      390,
+      "/fr/projet/"
+    ],
+    [
+      1440,
+      "/fr/programme-de-travail/wp2/"
+    ],
+    [
+      1440,
+      "/fr/programme-de-travail/wp3/"
+    ],
+    [
+      390,
+      "/fr/resultats-et-ressources/"
+    ],
+    [
+      390,
+      "/fr/resultats-et-ressources/analyse-curriculaire/"
+    ],
+    [
+      390,
+      "/fr/resultats-et-ressources/bibliotheque-documentaire/"
+    ],
+    [
+      1440,
+      "/fr/projet/"
+    ],
+    [
+      390,
+      "/fr/resultats-et-ressources/evolution-du-cursus-et-de-l-internat/"
+    ],
+    [
+      1440,
+      "/fr/resultats-et-ressources/"
+    ],
+    [
+      390,
+      "/fr/resultats-et-ressources/innovation-pedagogique/"
+    ],
+    [
+      390,
+      "/fr/resultats-et-ressources/modernisation-clinique/"
+    ],
+    [
+      390,
+      "/fr/resultats-et-ressources/referentiel-de-competences/"
+    ],
+    [
+      1440,
+      "/fr/resultats-et-ressources/analyse-curriculaire/"
+    ],
+    [
+      1440,
+      "/fr/resultats-et-ressources/bibliotheque-documentaire/"
+    ],
+    [
+      1440,
+      "/fr/resultats-et-ressources/evolution-du-cursus-et-de-l-internat/"
+    ],
+    [
+      1440,
+      "/fr/resultats-et-ressources/innovation-pedagogique/"
+    ],
+    [
+      1440,
+      "/fr/resultats-et-ressources/modernisation-clinique/"
+    ],
+    [
+      1440,
+      "/fr/resultats-et-ressources/referentiel-de-competences/"
+    ]
+  ],
+  "markup": [],
+  "assets": [
+    {
+      "width": 390,
+      "route": "/en/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_NUPLc.webp",
+          "decoded": true,
+          "width": 351,
+          "natural": 366,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Horse-head sculpture in front of a white building.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/en/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_ZeaLnV.webp",
+          "decoded": true,
+          "width": 344,
+          "natural": 337,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Horse-head sculpture in front of a white building.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/en/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_26GjEw.webp",
+          "decoded": true,
+          "width": 534,
+          "natural": 532,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Horse-head sculpture in front of a white building.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/en/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_1gaOwz.webp",
+          "decoded": true,
+          "width": 736,
+          "natural": 719,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Horse-head sculpture in front of a white building.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "route": "/en/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_1gaOwz.webp",
+          "decoded": true,
+          "width": 736,
+          "natural": 719,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Horse-head sculpture in front of a white building.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/en/project/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_1VkKYT.webp",
+          "decoded": true,
+          "width": 224,
+          "natural": 224,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Red brick tower displaying the ENVT logo.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/en/project/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_fWlWy.webp",
+          "decoded": true,
+          "width": 272,
+          "natural": 272,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Red brick tower displaying the ENVT logo.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "route": "/en/project/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_fWlWy.webp",
+          "decoded": true,
+          "width": 272,
+          "natural": 272,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Red brick tower displaying the ENVT logo.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/en/project/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_fWlWy.webp",
+          "decoded": true,
+          "width": 272,
+          "natural": 272,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Red brick tower displaying the ENVT logo.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/en/project/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_fWlWy.webp",
+          "decoded": true,
+          "width": 272,
+          "natural": 272,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Red brick tower displaying the ENVT logo.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/fr/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_ZeaLnV.webp",
+          "decoded": true,
+          "width": 344,
+          "natural": 337,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Sculpture à tête de cheval devant la façade blanche d’un bâtiment.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/fr/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_26GjEw.webp",
+          "decoded": true,
+          "width": 534,
+          "natural": 532,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Sculpture à tête de cheval devant la façade blanche d’un bâtiment.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "route": "/fr/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_1gaOwz.webp",
+          "decoded": true,
+          "width": 736,
+          "natural": 719,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Sculpture à tête de cheval devant la façade blanche d’un bâtiment.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/fr/projet/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_1VkKYT.webp",
+          "decoded": true,
+          "width": 224,
+          "natural": 224,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Tour en brique rouge portant le logo de l’ENVT.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/fr/projet/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_fWlWy.webp",
+          "decoded": true,
+          "width": 272,
+          "natural": 272,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Tour en brique rouge portant le logo de l’ENVT.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "route": "/fr/projet/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_fWlWy.webp",
+          "decoded": true,
+          "width": 272,
+          "natural": 272,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Tour en brique rouge portant le logo de l’ENVT.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/fr/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_NUPLc.webp",
+          "decoded": true,
+          "width": 351,
+          "natural": 366,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Sculpture à tête de cheval devant la façade blanche d’un bâtiment.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/fr/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.14.23.BQdy_TWf_1gaOwz.webp",
+          "decoded": true,
+          "width": 736,
+          "natural": 719,
+          "intrinsic": [
+            "1280",
+            "471"
+          ],
+          "alt": "Sculpture à tête de cheval devant la façade blanche d’un bâtiment.",
+          "sourceCount": 6,
+          "loading": "eager",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/fr/projet/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_fWlWy.webp",
+          "decoded": true,
+          "width": 272,
+          "natural": 272,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Tour en brique rouge portant le logo de l’ENVT.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/fr/projet/",
+      "images": [
+        {
+          "src": "/_astro/WhatsApp%20Image%202026-11-25%20at%2015.16.03.DONXmWUO_fWlWy.webp",
+          "decoded": true,
+          "width": 272,
+          "natural": 272,
+          "intrinsic": [
+            "366",
+            "488"
+          ],
+          "alt": "Tour en brique rouge portant le logo de l’ENVT.",
+          "sourceCount": 3,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "navigation": [
+    {
+      "width": 768,
+      "locale": "fr",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 8,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "locale": "fr",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        },
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "locale": "en",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 8,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "locale": "fr",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        },
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "locale": "en",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        },
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "locale": "en",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        },
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "locale": "fr",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 8,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 8,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "locale": "fr",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        },
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "skipFocus": true,
+      "mainFocus": true,
+      "panels": [
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        },
+        {
+          "opened": true,
+          "links": 3,
+          "fits": true,
+          "tabInto": true,
+          "closedEscape": true,
+          "space": true,
+          "outside": true
+        }
+      ]
+    }
+  ],
+  "headers": {
+    "content-security-policy": null,
+    "strict-transport-security": null,
+    "x-content-type-options": null,
+    "x-frame-options": null,
+    "referrer-policy": null,
+    "permissions-policy": null
+  },
+  "external": [
+    {
+      "url": "https://envf.fr/",
+      "status": 200,
+      "final": "https://envf.fr/"
+    },
+    {
+      "url": "https://envt.fr/",
+      "status": 200,
+      "final": "https://envt.fr/"
+    },
+    {
+      "url": "https://www.vet-alfort.fr/",
+      "status": 200,
+      "final": "https://www.vet-alfort.fr/"
+    },
+    {
+      "url": "https://www.vetagro-sup.fr/",
+      "status": 200,
+      "final": "https://www.vetagro-sup.fr/"
+    },
+    {
+      "url": "https://www.woah.org/en/home/",
+      "status": 200,
+      "final": "https://www.woah.org/en/home/"
+    },
+    {
+      "url": "https://uma.rnu.tn/fr/university-establishments",
+      "status": 200,
+      "final": "https://uma.rnu.tn/fr/university-establishments"
+    },
+    {
+      "url": "https://www.oniris-nantes.fr/",
+      "status": 200,
+      "final": "https://www.oniris-nantes.fr/"
+    },
+    {
+      "url": "https://www.woah.org/fr/accueil/",
+      "status": 200,
+      "final": "https://www.woah.org/fr/accueil/"
+    }
+  ],
+  "root": {
+    "status": 200,
+    "location": null,
+    "refresh": "<meta http-equiv=\"refresh\" content=\"0;url=/fr/\">"
+  },
+  "unknown": 404,
+  "sameOriginAnchors": 854,
+  "reciprocalAlternates": 34,
+  "screenshots": [
+    "en-1024.png",
+    "en-1440.png",
+    "en-1920.png",
+    "en-390.png",
+    "en-768.png",
+    "en-communication-and-media-1440.png",
+    "en-communication-and-media-390.png",
+    "en-contact-1440.png",
+    "en-contact-390.png",
+    "en-nav-desktop-0-1440.png",
+    "en-nav-desktop-1-1440.png",
+    "en-nav-mobile-0-390.png",
+    "en-news-and-events-1440.png",
+    "en-news-and-events-390.png",
+    "en-partners-and-governance-1440.png",
+    "en-partners-and-governance-390.png",
+    "en-project-1024.png",
+    "en-project-1440.png",
+    "en-project-1920.png",
+    "en-project-390.png",
+    "en-project-768.png",
+    "en-results-and-resources-1440.png",
+    "en-results-and-resources-390.png",
+    "en-results-and-resources-document-library-1440.png",
+    "en-results-and-resources-document-library-390.png",
+    "en-work-programme-1440.png",
+    "en-work-programme-390.png",
+    "en-work-programme-wp2-1440.png",
+    "en-work-programme-wp2-390.png",
+    "fr-1024.png",
+    "fr-1440.png",
+    "fr-1920.png",
+    "fr-390.png",
+    "fr-768.png",
+    "fr-actualites-et-evenements-1440.png",
+    "fr-actualites-et-evenements-390.png",
+    "fr-communication-et-medias-1440.png",
+    "fr-communication-et-medias-390.png",
+    "fr-contact-1440.png",
+    "fr-contact-390.png",
+    "fr-nav-desktop-0-1440.png",
+    "fr-nav-desktop-1-1440.png",
+    "fr-nav-mobile-0-390.png",
+    "fr-partenaires-et-gouvernance-1440.png",
+    "fr-partenaires-et-gouvernance-390.png",
+    "fr-programme-de-travail-1440.png",
+    "fr-programme-de-travail-390.png",
+    "fr-programme-de-travail-wp2-1440.png",
+    "fr-programme-de-travail-wp2-390.png",
+    "fr-projet-1024.png",
+    "fr-projet-1440.png",
+    "fr-projet-1920.png",
+    "fr-projet-390.png",
+    "fr-projet-768.png",
+    "fr-resultats-et-ressources-1440.png",
+    "fr-resultats-et-ressources-390.png",
+    "fr-resultats-et-ressources-bibliotheque-documentaire-1440.png",
+    "fr-resultats-et-ressources-bibliotheque-documentaire-390.png"
+  ]
+}

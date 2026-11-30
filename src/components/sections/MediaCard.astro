@@ -14,7 +14,7 @@ const text = institutionalText[locale];
 
 <Card class="h-full">
 	<h3 class="text-xl font-extrabold wrap-anywhere text-primary">{item.title}</h3>
-	{item.summary && item.kind !== 'communication' && <p class="mt-2 text-sm wrap-anywhere text-muted">{item.summary}</p>}
+	{item.summary && <p class="mt-2 text-sm wrap-anywhere text-muted">{item.summary}</p>}
 	<div class="mt-4">
 		{item.kind === 'gallery' && <PhotoGallery {locale} id={'gallery-' + item.id} label={item.title} photos={item.photos} />}
 		{item.kind === 'video' && <VideoEmbed {locale} video={item} />}

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { contentFor } from '../lib/cms/content';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import { layoutText, localizedPath, navigation, withTrailingSlash, type Locale } from '../i18n/navigation';
@@ -14,6 +15,7 @@ interface Props {
 
 const { locale, title, description, alternatePath } = Astro.props;
 const text = layoutText[locale];
+const siteName = contentFor(Astro.locals, locale).settings?.title ?? text.siteName;
 const otherLocale = locale === 'fr' ? 'en' : 'fr';
 const pathname = withTrailingSlash(Astro.url.pathname);
 const section = navigation.find((item) => localizedPath(locale, item[locale].slug) === pathname);
@@ -28,7 +30,7 @@ const equivalentPath = alternatePath === undefined && section
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="preload" href="/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-		<title>{title} | {text.siteName}</title>
+		<title>{title} | {siteName}</title>
 		{description && <meta name="description" content={description} />}
 		{equivalentPath && <link rel="alternate" hreflang={otherLocale} href={equivalentPath} />}
 	</head>

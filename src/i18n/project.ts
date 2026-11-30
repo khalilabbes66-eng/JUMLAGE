@@ -17,6 +17,7 @@ interface ProjectPageCopy {
 	breadcrumbLabel: string;
 	contentsLabel: string;
 	pendingLabel: string;
+	overviewPhotoAlt: string;
 	facts: ReadonlyArray<{ label: string; value: string }>;
 	sections: Record<ProjectSectionId, ProjectSectionCopy>;
 }
@@ -30,6 +31,7 @@ export const projectPageCopy: Record<Locale, ProjectPageCopy> = {
 		breadcrumbLabel: 'Fil d’Ariane',
 		contentsLabel: 'Sur cette page',
 		pendingLabel: 'Contenu en attente de validation',
+		overviewPhotoAlt: 'Tour en brique rouge portant le logo de l’ENVT.',
 		facts: [
 			{ label: 'Période', value: projectPeriod },
 			{ label: 'Pays', value: 'Tunisie et France' },
@@ -71,6 +73,7 @@ export const projectPageCopy: Record<Locale, ProjectPageCopy> = {
 		breadcrumbLabel: 'Breadcrumb',
 		contentsLabel: 'On this page',
 		pendingLabel: 'Content pending approval',
+		overviewPhotoAlt: 'Red brick tower displaying the ENVT logo.',
 		facts: [
 			{ label: 'Project period', value: projectPeriod },
 			{ label: 'Countries', value: 'Tunisia and France' },

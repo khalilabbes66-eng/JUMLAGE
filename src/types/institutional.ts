@@ -1,9 +1,9 @@
 import type { Locale } from '../i18n/navigation';
 
 export type Localized<T> = Record<Locale, T>;
-export type WorkPackageId = 'wp1' | 'wp2' | 'wp3';
-export type InstitutionId = 'enmv' | 'envt' | 'enva' | 'oniris' | 'vetagro';
-export type Committee = 'restricted' | 'extended';
+export type WorkPackageId = string;
+export type InstitutionId = string;
+export type Committee = string;
 export type ResultsTopic = 'competencies' | 'curriculum' | 'programme' | 'pedagogy' | 'clinical' | 'library';
 
 export interface Publication {
@@ -45,6 +45,7 @@ export interface Person extends Publication {
 export interface Activity {
 	id: string;
 	title: Localized<string>;
+	description?: string;
 	relatedArticleIds?: readonly string[];
 	relatedResourceIds?: readonly string[];
 }
@@ -53,6 +54,7 @@ export interface WorkPackage {
 	id: WorkPackageId;
 	code: string;
 	title: Localized<string>;
+	description?: string;
 	activities: readonly Activity[];
 	focus?: readonly Localized<string>[];
 	relatedArticleIds?: readonly string[];
@@ -70,6 +72,7 @@ export interface Article extends Publication {
 	publicationDate: string;
 	location?: string;
 	category: 'news' | 'event' | 'workshop';
+	categoryLabel?: string;
 	workPackage?: WorkPackageId;
 	activity?: string;
 	featuredImage?: ImageAsset;
@@ -93,6 +96,7 @@ export interface Resource extends Publication {
 	date?: string;
 	version?: string;
 	category: ResourceCategory;
+	categoryLabel?: string;
 	workPackage?: WorkPackageId;
 	activity?: string;
 	topic?: ResultsTopic;
@@ -110,9 +114,9 @@ export type Media = Publication & {
 	summary?: string;
 } & (
 	| { kind: 'gallery'; photos: readonly ImageAsset[] }
-	| { kind: 'video'; provider: 'youtube' | 'vimeo'; videoId: string; transcriptHref?: string }
+	| { kind: 'video'; provider?: 'youtube' | 'vimeo'; videoId?: string; externalHref?: string; transcriptHref?: string }
 	| { kind: 'press'; outlet: string; date?: string; source: ContentReference | { type: 'external'; href: string } }
-	| { kind: 'communication'; source: ContentReference }
+	| { kind: 'communication'; source?: ContentReference | { type: 'external'; href: string } }
 );
 
 export interface ContactInformation extends Publication {

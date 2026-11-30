@@ -1,0 +1,70 @@
+services:
+  - type: web
+    name: jumlage-cms
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    dockerfilePath: ./infrastructure/directus/Dockerfile
+    dockerContext: .
+    healthCheckPath: /server/ping
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "10000"
+      - key: PUBLIC_URL
+        sync: false
+      - key: SECRET
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: JUMLAGE_DELIVERY_TOKEN
+        sync: false
+      - key: DB_CLIENT
+        value: pg
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_DATABASE
+        value: postgres
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL__REJECT_UNAUTHORIZED
+        value: "true"
+      - key: DB_SSL__CA
+        sync: false
+      - key: DB_POOL__MIN
+        value: "0"
+      - key: DB_POOL__MAX
+        value: "4"
+      - key: STORAGE_LOCATIONS
+        value: local
+      - key: STORAGE_LOCAL_DRIVER
+        value: s3
+      - key: STORAGE_LOCAL_KEY
+        sync: false
+      - key: STORAGE_LOCAL_SECRET
+        sync: false
+      - key: STORAGE_LOCAL_BUCKET
+        value: jumlage-private
+      - key: STORAGE_LOCAL_REGION
+        sync: false
+      - key: STORAGE_LOCAL_ENDPOINT
+        sync: false
+      - key: STORAGE_LOCAL_FORCE_PATH_STYLE
+        value: "true"
+      - key: CORS_ENABLED
+        value: "false"
+      - key: REFRESH_TOKEN_COOKIE_SECURE
+        value: "true"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: RATE_LIMITER_ENABLED
+        value: "true"
+      - key: FILES_MAX_UPLOAD_SIZE
+        value: "4000000"

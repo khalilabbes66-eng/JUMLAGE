@@ -1,4 +1,5 @@
 ---
+import { contentFor } from '../../lib/cms/content';
 import { institutionalText } from '../../i18n/institutional';
 import { localizedPath, resultsAndResources, type Locale } from '../../i18n/navigation';
 import { alternateLocale, publicResources, resultTopics, topicPath } from '../../lib/institutional';
@@ -18,29 +19,28 @@ const intro = topic?.id === 'competencies' ? text.frameworkIntro
 	: topic?.id === 'curriculum' ? text.curriculumIntro
 	: topic?.id === 'library' ? text.libraryIntro
 	: topic ? text.topicIntroductions[topic.id] : text.resultsIntro;
-const resources = topic && publicResources().filter((item) => item.topic === topic.id);
+const resources = topic && publicResources(contentFor(Astro.locals, locale).resources).filter((item) => item.topic === topic.id);
 const library = resultTopics.find((item) => item.id === 'library')!;
 ---
 
 <InstitutionalPage
 	{locale}
+	pageKey={topic ? 'result-' + topic.id : undefined}
 	title={topic?.[locale].title ?? parent.label}
 	description={intro}
 	ancestors={topic ? [{ label: parent.label, href: localizedPath(locale, parent.slug) }] : undefined}
 	alternatePath={topic ? topicPath(alternateLocale(locale), topic) : undefined}
 >
 	{!topic && (
-		<ol class="grid gap-x-grid md:grid-cols-2" role="list">
-			{resultTopics.map((item, index) => (
-				<li class="min-w-0 border-y border-divider py-2">
-					<EditorialLink href={topicPath(locale, item)} class="w-full gap-3">
-						<span aria-hidden="true" class="text-muted tabular-nums">{String(index + 1).padStart(2, '0')}</span>
-						<span>{item[locale].title}</span>
-						<span aria-hidden="true" class="ms-auto">→</span>
+		<ul class="grid gap-x-grid border-b border-divider md:grid-cols-2" role="list">
+			{resultTopics.map((item) => (
+				<li class="min-w-0 border-t border-divider py-2">
+					<EditorialLink href={topicPath(locale, item)} class="w-full">
+						{item[locale].title}
 					</EditorialLink>
 				</li>
 			))}
-		</ol>
+		</ul>
 	)}
 	{topic?.id === 'competencies' && <CompetencyFramework {locale} />}
 	{topic?.id === 'curriculum' && <CurriculumMatrix {locale} />}

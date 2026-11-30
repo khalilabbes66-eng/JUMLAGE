@@ -23,7 +23,7 @@ const groups = [
 	{variant === 'mobile' ? (
 		<ul class="grid md:grid-cols-2 md:gap-x-grid" role="list">
 			{navigation.map((section) => (
-				<li class="min-w-0 border-b border-divider"><NavigationLink {locale} {pathname} {...section[locale]} /></li>
+				<li class="min-w-0"><NavigationLink {locale} {pathname} {...section[locale]} /></li>
 			))}
 		</ul>
 	) : (
@@ -35,13 +35,13 @@ const groups = [
 					<li>
 						<details data-nav-disclosure="desktop" class="group relative">
 							<summary class:list={[
-								'tap-target interactive-color flex cursor-pointer list-none items-center gap-2 border-b-2 px-2 py-2 text-sm font-semibold hover:bg-canvas [&::-webkit-details-marker]:hidden',
-								active ? 'border-accent text-accent underline-offset-4 forced-colors:underline' : 'border-transparent text-primary',
+							'tap-target interactive-color flex cursor-pointer list-none items-center gap-2 px-2 py-2 text-sm font-semibold underline-offset-4 hover:text-accent hover:underline group-open:text-accent [&::-webkit-details-marker]:hidden',
+								active ? 'text-accent underline decoration-2' : 'text-primary',
 							]}>
 								{label}
 								<span aria-hidden="true" class="-mt-1 size-1.5 rotate-45 border-e border-b group-open:mt-1 group-open:rotate-225"></span>
 							</summary>
-							<ul class="absolute end-0 top-full z-20 mt-2 min-w-64 rounded-panel border border-divider bg-surface p-2" role="list">
+							<ul class="absolute end-0 top-full z-20 mt-2 min-w-68 bg-surface p-2 shadow-lg" role="list">
 								{sections.map((section) => (
 									<li><NavigationLink {locale} {pathname} {...section[locale]} /></li>
 								))}

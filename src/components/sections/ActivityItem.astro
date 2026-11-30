@@ -1,4 +1,5 @@
 ---
+import { contentFor } from '../../lib/cms/content';
 import type { Locale } from '../../i18n/navigation';
 import { relatedEntries } from '../../lib/institutional';
 import type { Activity } from '../../types/institutional';
@@ -6,7 +7,7 @@ import RelatedEntries from './RelatedEntries.astro';
 
 interface Props { locale: Locale; activity: Activity }
 const { locale, activity } = Astro.props;
-const related = relatedEntries(locale, { activity: activity.id, articleIds: activity.relatedArticleIds, resourceIds: activity.relatedResourceIds });
+const related = relatedEntries(locale, contentFor(Astro.locals, locale), { activity: activity.id, articleIds: activity.relatedArticleIds, resourceIds: activity.relatedResourceIds });
 ---
 
 <li id={'activity-' + activity.id} tabindex="-1" class="min-w-0 scroll-mt-4 border-b border-divider py-4">
@@ -14,5 +15,6 @@ const related = relatedEntries(locale, { activity: activity.id, articleIds: acti
 		<span class="editorial-label text-muted tabular-nums">{activity.id}</span>
 		<span class="wrap-anywhere">{activity.title[locale]}</span>
 	</h3>
+	{activity.description && <p class="mt-2 whitespace-pre-line text-muted">{activity.description}</p>}
 	<RelatedEntries {locale} {...related} />
 </li>

@@ -1,5 +1,4 @@
 ---
-import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import ContactPage from '../../components/layout/ContactPage.astro';
 import MediaPage from '../../components/layout/MediaPage.astro';
 import NewsPage from '../../components/layout/NewsPage.astro';
@@ -15,15 +14,9 @@ import {
 } from '../../i18n/navigation';
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
 
-export const getStaticPaths = (() => locales.flatMap((locale) =>
-	sections.map((section) => ({
-		params: { locale, section: section[locale].slug },
-		props: { locale, label: section[locale].label },
-	})),
-)) satisfies GetStaticPaths;
-
-type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { locale, label } = Astro.props;
+const locale = locales.find(value => value === Astro.params.locale);
+if (!locale) return new Response(null, { status: 404 });
+const label = sections.find(item => item[locale].slug === Astro.params.section)?.[locale].label ?? layoutText[locale].siteName;
 const text = layoutText[locale];
 const pages = new Map([
 	[project[locale].slug, ProjectPage],
@@ -35,6 +28,7 @@ const pages = new Map([
 	[contact[locale].slug, ContactPage],
 ]);
 const Page = pages.get(Astro.params.section ?? '');
+if (!Page) Astro.response.status = 404;
 ---
 
 {Page ? (

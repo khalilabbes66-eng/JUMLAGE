@@ -22,23 +22,19 @@ responsive, accessible, secure and maintainable.
 
 ## Design System
 
-Follow the 60-30-10 color distribution:
-
-- 60% Cloud white: #F5F5F7
-- 30% Carbon black: #18181B
-- 10% Royal blue: #2563EB
-
-Carbon black is also the body ink. Supporting colors are muted text #52525B,
-dividers #D4D4D8, white surfaces #FFFFFF, and blue interaction states #1D4ED8.
-
-Use Plus Jakarta Sans Variable, self-hosted under the SIL Open Font License.
-Use large fluid headings, generous whitespace, solid surfaces, and thin borders.
-Reserve royal blue for priority actions, current states, and keyboard focus.
+Use the editorial design tokens in `src/styles/global.css` and the patterns
+in `docs/DESIGN_SYSTEM.md`. Forest ink (#132E28), sage canvas (#F1F4F0),
+white surfaces and green accent (#23674F) provide the interface colors.
+Pair Georgia editorial titles with self-hosted Plus Jakarta Sans body copy.
+Use fluid type and spacing, thin rules, and a clear reading width.
+Reserve filled accent buttons for priority actions.
 
 Use restrained transitions and honor reduced-motion preferences.
 Use authentic, rights-cleared photography with accurate captions and credits.
 Preserve official institutional logos and their colors.
 Maintain accessible color contrast.
+Check French and English at 390, 768, 1024, 1440 and 1920 px when changing
+shared layouts. Inspect captured screenshots before recording visual QA results.
 
 ## Development Rules
 

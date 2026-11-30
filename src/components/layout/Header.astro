@@ -14,25 +14,21 @@ interface Props {
 const { locale, alternatePath } = Astro.props;
 ---
 
-<header class="border-b border-divider bg-surface">
-	<div class="border-b border-divider bg-canvas">
-		<Container class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-1">
+<header class="border-t-4 border-t-primary border-b border-b-divider bg-surface">
+	<div class="bg-canvas">
+		<Container class="flex flex-wrap items-center justify-between gap-x-3">
 			<InstitutionalBanner locale={locale} />
 			<LanguageSwitcher locale={locale} alternatePath={alternatePath} />
 		</Container>
 	</div>
-	<Container class="flex items-center justify-between gap-grid py-4 lg:py-5">
+	<Container class="relative flex items-center justify-between gap-3 py-3 lg:py-5">
 		<a href={localizedPath(locale)} class="tap-target inline-flex max-w-full flex-col justify-center text-primary underline-offset-4 hover:underline">
-			<span class="text-masthead font-extrabold tracking-tight">ENMV–ENVF</span>
+			<span class="font-editorial text-masthead tracking-tight">ENMV–ENVF</span>
 			<span class="editorial-label mt-1 text-muted">{layoutText[locale].projectType}</span>
 		</a>
 		<Navigation locale={locale} class="hidden lg:block" />
+		<MobileMenu locale={locale} />
 	</Container>
-	<div class="border-t border-divider lg:hidden">
-		<Container>
-			<MobileMenu locale={locale} />
-		</Container>
-	</div>
 </header>
 
 <script>
@@ -46,17 +42,15 @@ const { locale, alternatePath } = Astro.props;
 				menu.querySelector('summary')?.focus();
 			}
 		});
-		if (menu.dataset.navDisclosure === 'desktop') {
-			menu.addEventListener('focusout', (event) => {
-				if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false;
-			});
-		}
+		menu.addEventListener('focusout', (event) => {
+			if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false;
+		});
 	}
 
 	document.addEventListener('click', (event) => {
 		if (!(event.target instanceof Node)) return;
 		for (const menu of menus) {
-			if (menu.dataset.navDisclosure === 'desktop' && !menu.contains(event.target)) menu.open = false;
+			if (!menu.contains(event.target)) menu.open = false;
 		}
 	});
 </script>

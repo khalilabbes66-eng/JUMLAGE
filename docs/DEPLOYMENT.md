@@ -1,0 +1,69 @@
+# JUMLAGE deployment
+
+The prepared target uses Astro SSR on Vercel, a Directus Docker image on Render, and one dedicated Supabase project for PostgreSQL and a private Storage bucket. The repository contains provider configuration only. A production deployment requires explicit approval and access to the accounts below.
+
+## Free-tier eligibility and availability
+
+- Render Free web services can sleep and have ephemeral local storage. Render advises against using free instances for production. Directus stores its records and uploads outside Render. [Render Free](https://render.com/docs/free)
+- Supabase Free projects can pause after one week of inactivity. Current free quotas include 500 MB of database storage and 1 GB of file storage. Retain independent backups. [Supabase plans](https://supabase.com/pricing)
+- Confirm that this institutional use qualifies for Vercel Hobby under the account and terms before importing the repository. If it does not qualify, the requested combination cannot be delivered as a compliant zero-cost production service. [Vercel Hobby](https://vercel.com/docs/plans/hobby)
+- Directus Core has 25 collection slots and three seats. JUMLAGE uses all 25 table-backed slots. Use one real account per administrator or editor. [Directus plans](https://directus.com/pricing)
+
+These conditions allow a zero-cost pilot where eligible. They provide neither uninterrupted service nor a production availability guarantee.
+
+## 1. Provision Supabase
+
+1. Create a **dedicated Free project** in the chosen region and retain its database credentials privately. In **Settings → Data API** or the project's API integration settings, disable the Data API. Directus owns its application tables in `public`. The public schema must stay off PostgREST and GraphQL exposure.
+2. Use an application-specific login that owns the JUMLAGE tables. In a TLS-verified `psql` session as the project database administrator, create `jumlage_cms` with login, set a long password through `\password jumlage_cms`, and grant `CONNECT, CREATE` on database `postgres` and `USAGE, CREATE` on schema `public`. It needs DDL for Directus bootstrap and the private delivery schema, but no superuser or platform role. Use the Supabase **Connect → Session pooler** host on port 5432 for an IPv4-compatible connection. Use the application role as the pooler username with the required `.PROJECT_REF` suffix. Download the provider database CA from the connection settings. [Supabase database connections](https://supabase.com/docs/guides/database/connecting-to-postgres)
+3. In **Storage → Buckets**, create `jumlage-private` with public access off. In Storage's S3 settings enable S3 and generate a dedicated access key. Record the region and complete S3 API URL, including `/storage/v1/s3`. Keep the access key and secret strictly on the CMS server. The long-lived S3 credential is privileged within the dedicated project's storage. [Supabase S3 authentication](https://supabase.com/docs/guides/storage/s3/authentication)
+4. Verify the project and deployment region and the institution's data-processing approval before uploading contact information or files.
+
+## 2. Provision Render
+
+Once a reviewed commit is available on the authorized GitHub branch, import [render.yaml](../render.yaml) as a Blueprint or use its settings to create a **Free Docker Web Service**. Use the repository root as Docker context, `infrastructure/directus/Dockerfile` as the Dockerfile, and `/server/ping` as the health route. Autodeploy is off. Use the generated HTTPS Render origin in `PUBLIC_URL` without any path.
+
+Set every `sync: false` variable in Render's private Environment panel using [the sanitized production template](../infrastructure/.env.production.example):
+
+| Variables | Value to supply |
+| --- | --- |
+| `SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Directus session secret and initial administrator credentials. Generate a separate random session secret. |
+| `DB_HOST`, `DB_USER`, `DB_PASSWORD` | Supabase session pooler host, application role plus project suffix, and its password. |
+| `DB_SSL__CA` | Provider trust certificate as PEM. Keep certificate and hostname checks enabled. |
+| `STORAGE_LOCAL_KEY`, `STORAGE_LOCAL_SECRET`, `STORAGE_LOCAL_REGION`, `STORAGE_LOCAL_ENDPOINT` | Private Supabase S3 credentials, region and complete endpoint. Match the bucket to `STORAGE_LOCAL_BUCKET`. |
+| `JUMLAGE_DELIVERY_TOKEN` | A distinct random value of at least 32 bytes. Use the same value in the Astro server environment. |
+
+The image includes both Directus extensions and a pinned S3 compatibility adjustment. The upstream Directus 12.7 driver treats the full endpoint as a hostname and loses the path. The image passes the full endpoint URL to the AWS SDK so the correct path is signed. The patch fails the build if the pinned driver changes. Browser CORS is disabled, and Studio uses same-origin HTTPS. Directus's `local` logical storage location uses S3 on Render, which preserves file metadata when restoring a local backup.
+
+## 3. Install the schema and permissions
+
+1. After launching the reviewed image, verify the Render HTTPS ping and sign in to Studio with the administrator.
+2. Create a temporary Directus administrator token in the account profile. In a private terminal session with PostgreSQL client tools installed, set `JUMLAGE_DIRECTUS_URL` to the Render HTTPS origin and provide the token as `JUMLAGE_DIRECTUS_TOKEN`. Provide the same delivery token as `JUMLAGE_DELIVERY_TOKEN`.
+3. Set the standard `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`, `PGSSLMODE=verify-full`, and `PGSSLROOTCERT` values for the same Supabase project. Supply passwords outside shell history. Verify the CA and hostname before proceeding.
+4. Run these commands in order from the repository root, after verifying both origins target the intended project:
+
+```sh
+node infrastructure/directus/schema.mjs install
+psql -X -v ON_ERROR_STOP=1 -f infrastructure/directus/supabase-acl.sql
+node infrastructure/directus/editor.mjs
+node infrastructure/directus/seed-pages.mjs
+node infrastructure/directus/schema.mjs verify
+```
+
+5. Revoke the temporary administrator token and clear the terminal environment. Disable public registration and confirm the Public policy has no rules. Invite the approved editor by individual account after verifying posture. Do not reuse the delivery token as an administrator token.
+6. For data-bearing migration use [backup and restore](BACKUP_RESTORE.md) instead of applying a snapshot over an unrelated or populated target. Test asset upload and download against the hosted private bucket before opening editorial access.
+
+## 4. Configure Vercel
+
+If the account is eligible and deployment is approved, import the reviewed GitHub branch as an Astro project. The build command is `npm run build`. Vercel selects the server adapter through the platform environment. Leave the output directory at the framework default and select a supported Node version that satisfies the project engine. Set these variables as **server-side environment variables for Production**:
+
+- `JUMLAGE_CMS_URL` with the Render HTTPS origin.
+- `JUMLAGE_DELIVERY_TOKEN` with the identical delivery credential used at Render.
+- `JUMLAGE_CMS_REQUIRED=true`.
+
+Do not prefix any of them with `PUBLIC_`. Enable Vercel deployment protection for previews. Give preview builds no production CMS credentials. Use a dedicated protected staging data source if the project requires staging.
+
+Astro reads eligible content on requests. Publishing, archiving and withdrawing file rights take effect on the next request without a deployment. Pages respond with safe empty content and a temporary 503 when the CMS is unavailable. Cold starts can require a later retry. File responses are streamed through the Astro route with a conservative 4 MB limit.
+
+## 5. Hosted acceptance checks
+
+Check the Render health endpoint, admin login, scratch editor login, S3 upload and deletion, the raw bucket URL and Directus asset URL returning a denial, the live frontend after publishing and withdrawing a test translation, and the Supabase Data API staying disabled. Verify PostgreSQL and Storage persistence across a Render restart. Avoid using actual institutional documents until these tests pass.

@@ -1,0 +1,6 @@
+services:
+  directus:
+    ports: !override
+      - "127.0.0.1:${JUMLAGE_VERIFY_PORT:-8056}:8055"
+    environment:
+      PUBLIC_URL: http://127.0.0.1:${JUMLAGE_VERIFY_PORT:-8056}
