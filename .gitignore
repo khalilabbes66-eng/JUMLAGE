@@ -18,6 +18,7 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+!/infrastructure/.env.production.example
 
 # macOS-specific files
 .DS_Store

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
-import { anonymous, ApiError, postgres, withAdmin } from './client.mjs';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { anonymous, ApiError, apiClient, directusOrigin, postgres, withAdmin } from './client.mjs';
 
 const name = 'phase1-smoke-' + randomUUID().slice(0, 8);
 const post = (api, route, body) => api(route, { method: 'POST', body });
@@ -17,6 +17,60 @@ const fixtureFile = () => {
 
 async function denied(action) {
   await assert.rejects(action, error => error instanceof ApiError && [401, 403].includes(error.status));
+}
+
+async function editorialSmoke(admin) {
+  const token = process.env.JUMLAGE_DELIVERY_TOKEN;
+  assert.ok(token && token.length >= 32, 'Supply the active delivery token.');
+  const health = await fetch(directusOrigin + '/jumlage-delivery/editor-ready', {
+    headers: { 'X-JUMLAGE-Delivery': token }, redirect: 'error', signal: AbortSignal.timeout(12000),
+  });
+  assert.ok(health.ok && (await health.json()).data?.ready === true, 'The editor guard is unavailable.');
+  const roles = await admin('/roles?fields=id&filter[name][_eq]=JUMLAGE%20Editor');
+  assert.equal(roles.length, 1, 'Provision the JUMLAGE Editor role first.');
+
+  const key = 'editorial-smoke-' + randomUUID();
+  const email = key + '@example.com';
+  const password = randomBytes(32).toString('hex');
+  let session;
+  try {
+    await post(admin, '/users', { email, password, role: roles[0].id, status: 'active' });
+    session = await post(anonymous, '/auth/login', { email, password, mode: 'json' });
+    const editor = apiClient(session.access_token);
+    await denied(() => editor('/permissions'));
+    const article = await post(editor, '/items/articles', { key });
+    const translation = await post(editor, '/items/articles_translations', {
+      article_id: article.id, language_code: 'fr', title: key, slug: key,
+    });
+    const route = '/items/articles_translations/' + translation.id;
+    assert.equal((await editor(route)).publication_status, 'draft');
+    await patch(editor, route, { description: 'Updated temporary editorial draft' });
+    assert.equal((await editor(route)).description, 'Updated temporary editorial draft');
+    await denied(() => patch(editor, route, { authorization_status: 'granted' }));
+    await denied(() => patch(editor, route, { publication_status: 'published' }));
+    await denied(() => editor(route, { method: 'DELETE' }));
+    await denied(() => anonymous(route));
+  } finally {
+    const recover = async (collection, field, value) => {
+      const rows = await admin(collection + '?fields=id&filter[' + field + '][_eq]=' + encodeURIComponent(value));
+      for (const { id } of rows) await admin(collection + '/' + id, { method: 'DELETE' });
+    };
+    const cleanup = [
+      ['session', () => session && post(anonymous, '/auth/logout', { refresh_token: session.refresh_token, mode: 'json' })],
+      ['draft article', () => recover('/items/articles', 'key', key)],
+      ['editor account', () => recover('/users', 'email', email)],
+    ];
+    const failures = [];
+    for (const [label, remove] of cleanup) {
+      try {
+        await remove();
+      } catch {
+        failures.push(label);
+      }
+    }
+    if (failures.length) throw new Error('Temporary fixture cleanup failed for ' + failures.join(', ') + ' (' + key + ').');
+  }
+  console.log('Verified editor draft create, read and update, editor approval, publication and deletion denials, anonymous denial, and administrator cleanup.');
 }
 
 async function smoke(api) {
@@ -136,7 +190,9 @@ async function smoke(api) {
 }
 
 try {
-  await withAdmin(smoke);
+  const mode = process.argv[2];
+  assert.ok(mode === undefined || mode === '--editorial-only', 'Use smoke.mjs [--editorial-only].');
+  await withAdmin(mode === '--editorial-only' ? editorialSmoke : smoke);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

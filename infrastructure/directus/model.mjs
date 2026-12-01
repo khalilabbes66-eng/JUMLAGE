@@ -18,7 +18,7 @@ function field(name, en, fr, note, options = {}) {
     meta: {
       translations: labels(en, fr),
       note,
-      required: options.required ?? false,
+      required: options.studioRequired ?? options.required ?? false,
       hidden: options.hidden ?? false,
       interface: options.interface ?? 'input',
       ...(options.interfaceOptions && { options: options.interfaceOptions }),
@@ -31,7 +31,7 @@ function field(name, en, fr, note, options = {}) {
 }
 
 const id = () => field('id', 'ID', 'Identifiant', 'Identifiant technique généré automatiquement.', {
-  type: 'uuid', primary: true, required: true, hidden: true, special: ['uuid'],
+  type: 'uuid', primary: true, required: true, studioRequired: false, hidden: true, special: ['uuid'],
 });
 const format = (name, en, fr, note, regex, options = {}) =>
   field(name, en, fr, note, { ...options, validation: regex, rule: { regex } });
@@ -76,6 +76,7 @@ function reference(name, en, fr, note, target, options = {}) {
     type: isLanguage ? 'string' : 'uuid',
     length: isLanguage ? 2 : undefined,
     required: options.required,
+    studioRequired: options.studioRequired,
     unique: options.unique,
     hidden: options.hidden,
     interface: isFile ? 'file' : 'select-dropdown-m2o',
@@ -169,7 +170,7 @@ const definitions = [
       url('transcript_url', 'Transcript URL', 'Lien de transcription', 'Lien HTTPS vers la transcription de la vidéo.')] },
   { name: 'site_settings', parent: 'setting_id', en: 'Site settings', fr: 'Paramètres du site', group: 'editorial', icon: 'settings', singleton: true,
     fields: [field('key', 'Singleton key', 'Clé unique', 'Identifiant fixe des paramètres du site.', {
-      length: 4, required: true, unique: true, hidden: true, default: 'site', rule: { values: ['site'] },
+      length: 4, required: true, studioRequired: false, unique: true, hidden: true, default: 'site', rule: { values: ['site'] },
     })],
     local: [text('footer_text', 'Footer text', 'Texte du pied de page', 'Texte institutionnel autorisé.'), body(), asset()] },
   { name: 'contact_information', parent: 'contact_id', en: 'Contact information', fr: 'Coordonnées', group: 'governance', icon: 'contact_mail',
@@ -253,9 +254,9 @@ function localizedTable(defs) {
   }
   const fields = [
     id(), ...defs.map(def => reference(def.parent, def.en, def.fr, 'Fiche commune à toutes les traductions.', def.name,
-      { required: !shared, hidden: true, onDelete: 'CASCADE', reverse: 'translations', junction: shared ? undefined : 'language_code' })),
+      { required: !shared, studioRequired: false, hidden: true, onDelete: 'CASCADE', reverse: 'translations', junction: shared ? undefined : 'language_code' })),
     reference('language_code', 'Language', 'Langue', 'Langue de cette version du contenu.', 'languages',
-      { required: true, hidden: !shared, junction: shared ? undefined : first.parent, template: '{{name}}' }),
+      { required: true, studioRequired: shared, hidden: !shared, junction: shared ? undefined : first.parent, template: '{{name}}' }),
     shortText('title', 'Title', 'Titre', 'Titre dans la langue sélectionnée.', { required: true }),
     text('description', 'Description', 'Description', 'Résumé dans la langue sélectionnée.'),
     ...(defs.some(def => def.slug) ? [format('slug', 'URL slug', 'Segment URL', shared ?
@@ -299,7 +300,7 @@ const gallery = table('media_gallery_entries', 'Gallery entries', 'Éléments de
   group: 'library', icon: 'collections', hidden: true, sort: true, display: 'alt_text', note: 'Éléments propres à une traduction de galerie.',
 }, [
   id(), reference('media_translation_id', 'Media translation', 'Version du média', 'Traduction qui possède cette galerie.',
-    'media_translations', { required: true, hidden: true, onDelete: 'CASCADE', reverse: 'gallery_entries', sort: 'position' }),
+    'media_translations', { required: true, studioRequired: false, hidden: true, onDelete: 'CASCADE', reverse: 'gallery_entries', sort: 'position' }),
   reference('asset_id', 'Private file record', 'Fiche du fichier', 'Fiche d’autorisation du fichier.', 'file_assets',
     { required: true, template: '{{label}}' }),
   shortText('alt_text', 'Alternative text', 'Texte alternatif', 'Décrire le contenu utile de cette photo.', { required: true }),

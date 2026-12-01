@@ -18,7 +18,7 @@ for (const entry of model.tables) {
     if (rule?.values) check(name, field.field + '_enum', c + ' IN (' + rule.values.map(value).join(', ') + ')');
     if (rule?.min !== undefined) check(name, field.field + '_min', c + ' >= ' + rule.min);
     if (rule?.regex) check(name, field.field + '_format', c + ' ~ ' + value(rule.regex));
-    if (field.type === 'string' && field.meta.required && !rule) {
+    if (field.type === 'string' && field.schema.is_nullable === false && !rule) {
       check(name, field.field + '_present', 'btrim(' + c + ") <> ''");
     }
     if (field.relation && !field.schema.is_unique) indexes.push([name, [field.field]]);

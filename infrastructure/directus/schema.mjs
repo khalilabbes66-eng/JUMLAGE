@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { isDeepStrictEqual } from 'node:util';
 import { anonymous, ApiError, postgres, withAdmin } from './client.mjs';
 import { constraints, migrationSql } from './constraints.mjs';
 import { languages, model } from './model.mjs';
@@ -99,12 +100,60 @@ function differences(result) {
     }))));
 }
 
-async function compare(api, snapshot) {
-  const current = await api('/schema/snapshot');
+async function compare(api, snapshot, baseline) {
+  const current = baseline ?? await api('/schema/snapshot');
   if (snapshot.directus !== current.directus || snapshot.vendor !== current.vendor || snapshot.version !== current.version) {
     throw new Error('Snapshot and running Directus version or database vendor differ. Use the pinned stack.');
   }
   return post(api, '/schema/diff', mergeSnapshot(current, snapshot));
+}
+
+async function migrateStudioValidation(api, snapshot, dryRun) {
+  const current = await api('/schema/snapshot');
+  const versioned = new Map(snapshot.fields.map(field => [fieldKey(field), field]));
+  const live = new Map(current.fields.map(field => [fieldKey(field), field]));
+  const fields = [];
+  const pending = new Set();
+  for (const { collection, fields: declared } of model.tables) {
+    for (const field of declared) {
+      if (!field.meta?.hidden || field.meta.required !== false || field.schema?.is_nullable !== false) continue;
+      const key = collection + '/' + field.field;
+      const existing = live.get(key);
+      const expected = versioned.get(key);
+      if (expected?.meta?.required !== false || !existing?.meta?.hidden ||
+          existing.type !== expected.type || !isDeepStrictEqual(existing.schema, expected.schema) ||
+          !isDeepStrictEqual(existing.meta.special, expected.meta.special) ||
+          typeof existing.meta.required !== 'boolean') {
+        throw new Error('Unexpected field definition for the Studio validation migration: ' + key);
+      }
+      fields.push({ ...existing, meta: { ...existing.meta, required: false } });
+      if (existing.meta.required) pending.add(key);
+    }
+  }
+  const diff = await compare(api, { ...snapshot, collections: [], fields, relations: [] }, current);
+  const changes = differences(diff);
+  if (changes.length !== pending.size || changes.some(change =>
+    change.section !== 'fields' || change.kind !== 'E' ||
+    !isDeepStrictEqual(change.path, ['meta', 'required']) || !pending.delete(fieldKey(change)))) {
+    throw new Error('Unexpected diff. The Studio validation migration only changes approved required flags.');
+  }
+  if (dryRun || !changes.length) {
+    console.log((dryRun ? 'Planned ' : 'Found ') + changes.length + ' Studio validation flag changes.');
+    return;
+  }
+  await post(api, '/schema/apply', diff);
+  const updated = await api('/schema/snapshot');
+  const updatedFields = new Map(updated.fields.map(field => [fieldKey(field), field]));
+  for (const field of fields) {
+    const actual = updatedFields.get(fieldKey(field));
+    if (!isDeepStrictEqual(actual, field)) throw new Error('Unexpected field change after migration: ' + fieldKey(field));
+  }
+  const updatedRelations = new Map(updated.relations.map(relation => [relationKey(relation), relation]));
+  if (updatedRelations.size !== current.relations.length ||
+      current.relations.some(relation => !isDeepStrictEqual(updatedRelations.get(relationKey(relation)), relation))) {
+    throw new Error('Unexpected relation change after Studio validation migration.');
+  }
+  console.log('Updated ' + changes.length + ' Studio required flags. Column definitions and relationships matched the pre-migration state.');
 }
 
 async function seedLanguages(api) {
@@ -124,7 +173,7 @@ async function verify(api, snapshot) {
   const drift = differences(result);
   if (drift.length) throw new Error('Schema snapshot has unexpected differences: ' + JSON.stringify(drift.slice(0, 6)));
 
-  const present = new Set(postgres("SELECT conname FROM pg_constraint WHERE contype IN ('c','u') AND convalidated AND conname LIKE 'j1_%';").split('\n'));
+  const present = new Set(postgres("SELECT conname FROM pg_constraint WHERE contype IN ('c','u') AND convalidated AND conname LIKE 'j1_%';").split(/\r?\n/));
   if (constraints.some(name => !present.has(name))) throw new Error('A Phase 1 database constraint is missing.');
   const locales = await api('/items/languages?fields=code&filter[code][_in]=fr,en');
   if (locales.length !== languages.length) throw new Error('French and English language records are required.');
@@ -166,9 +215,16 @@ async function main(api) {
     await verify(api, snapshot);
     return;
   }
-  if (!['install', 'verify', 'apply-model'].includes(command)) throw new Error('Use install, verify, build-model, or apply-model.');
+  if (!['install', 'verify', 'apply-model', 'migrate-studio-validation'].includes(command)) {
+    throw new Error('Use install, verify, build-model, apply-model, or migrate-studio-validation.');
+  }
 
   const snapshot = JSON.parse(await readFile(snapshotLocation, 'utf8'));
+  if (command === 'migrate-studio-validation') {
+    const option = process.argv[3];
+    if (option !== undefined && option !== '--dry-run') throw new Error('Use migrate-studio-validation [--dry-run].');
+    return migrateStudioValidation(api, snapshot, option === '--dry-run');
+  }
   if (command === 'apply-model') await createModel(api);
   if (command === 'install') {
     const result = await compare(api, snapshot);
