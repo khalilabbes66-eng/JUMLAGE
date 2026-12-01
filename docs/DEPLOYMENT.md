@@ -37,8 +37,8 @@ The image includes both Directus extensions and a pinned S3 compatibility adjust
 ## 3. Install the schema and permissions
 
 1. After launching the reviewed image, verify the Render HTTPS ping and sign in to Studio with the administrator.
-2. Create a temporary Directus administrator token in the account profile. In a private terminal session with PostgreSQL client tools installed, set `JUMLAGE_DIRECTUS_URL` to the Render HTTPS origin and provide the token as `JUMLAGE_DIRECTUS_TOKEN`. Provide the same delivery token as `JUMLAGE_DELIVERY_TOKEN`.
-3. Set the standard `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`, `PGSSLMODE=verify-full`, and `PGSSLROOTCERT` values for the same Supabase project. Supply passwords outside shell history. Verify the CA and hostname before proceeding.
+2. Create a temporary Directus administrator token in the account profile. In a private terminal session with `psql` on `PATH`, set `JUMLAGE_DIRECTUS_URL` to the Render HTTPS origin and provide the token as `JUMLAGE_DIRECTUS_TOKEN`. Set `JUMLAGE_DELIVERY_TOKEN` to the value already active on Render. For IDE-based operations, enter secrets in the Git-ignored `infrastructure/.env.production-ops/connection.env`. Existing local environment files are for local development.
+3. Set `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`, `PGSSLMODE=verify-full`, and `PGSSLROOTCERT` for the same Supabase project. Use the session pooler hostname and the CA PEM downloaded from the provider. Supply passwords outside shell history. Before running the installer, confirm an authenticated `psql` query succeeds and use the authenticated Directus `/schema/snapshot` to inventory existing project collections and confirm the Directus version matches the versioned snapshot. Check in the Supabase dashboard that the Data API is disabled.
 4. Run these commands in order from the repository root, after verifying both origins target the intended project:
 
 ```sh
@@ -47,10 +47,12 @@ psql -X -v ON_ERROR_STOP=1 -f infrastructure/directus/supabase-acl.sql
 node infrastructure/directus/editor.mjs
 node infrastructure/directus/seed-pages.mjs
 node infrastructure/directus/schema.mjs verify
+node infrastructure/directus/smoke.mjs --editorial-only
 ```
 
-5. Revoke the temporary administrator token and clear the terminal environment. Disable public registration and confirm the Public policy has no rules. Invite the approved editor by individual account after verifying posture. Do not reuse the delivery token as an administrator token.
-6. For data-bearing migration use [backup and restore](BACKUP_RESTORE.md) instead of applying a snapshot over an unrelated or populated target. Test asset upload and download against the hosted private bucket before opening editorial access.
+5. Confirm the seed produced eight parent pages and sixteen translations, one per language per parent. Each new translation should have `publication_status=draft` and `authorization_status=not_requested`. The seed skips existing parents, so inspect any missing translations on existing pages separately.
+6. Confirm the Public policy has no rules and registration is disabled. The editorial-only smoke test checks editor create, read and update on uniquely named temporary drafts, then checks that editor deletion, approval and publication are denied. It uses the administrator to delete the temporary draft and test account. Revoke the temporary administrator token, clear the terminal environment and remove the private operations file when finished. Invite approved editors by individual account after acceptance.
+7. For a data-bearing migration, follow [backup and restore](BACKUP_RESTORE.md). Complete the hosted asset acceptance checks before opening editorial file workflows.
 
 ## 4. Configure Vercel
 
@@ -67,3 +69,15 @@ Astro reads eligible content on requests. Publishing, archiving and withdrawing 
 ## 5. Hosted acceptance checks
 
 Check the Render health endpoint, admin login, scratch editor login, S3 upload and deletion, the raw bucket URL and Directus asset URL returning a denial, the live frontend after publishing and withdrawing a test translation, and the Supabase Data API staying disabled. Verify PostgreSQL and Storage persistence across a Render restart. Avoid using actual institutional documents until these tests pass.
+
+See the [production audit](PRODUCTION_AUDIT.md) for current hosted verification and blockers.
+
+### Production CMS initialization on 1 December 2026
+
+- Render returned HTTP 200 with `pong` at `/server/ping`. Directus reported that public registration was disabled. Anonymous reads of the collection inventory, schema snapshot, pages, translations, resources, file metadata and a synthetic asset URL returned HTTP 403. The protected editor readiness URL returned HTTP 404 without a delivery token.
+- The dedicated CMS role authenticated to Supabase with `sslmode=verify-full`. The authenticated Directus administrator account matched the account in that database. The initial Directus inventory showed zero JUMLAGE collections.
+- The schema API request timed out after the changes committed. A fresh inventory found all 25 collections. The additive installer then completed and the hosted verifier matched the versioned snapshot, including 5 Studio folders, 42 relationships, 97 custom constraints, and both languages.
+- The Supabase ACL script committed. Checks found no grants for PostgreSQL `PUBLIC` or the Supabase `anon`, `authenticated`, and `service_role` roles on 62 project and Directus relations, including the four delivery views. The platform roles also lacked delivery schema usage. The Supabase Data API toggle remains unverified in the dashboard.
+- The page seed created eight page records and 16 unpublished translations, eight per language. No page translations were eligible for delivery. Directus anonymous requests were denied.
+- The protected editor readiness endpoint returned HTTP 404 with the supplied delivery value. Editor role provisioning and the production editorial smoke test are pending readiness verification with the active Render token.
+- Storage issue #001 (`403 SignatureDoesNotMatch`) is deferred. This phase uses draft-only editorial checks without file uploads.

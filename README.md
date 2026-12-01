@@ -36,20 +36,22 @@ All commands are run from the root of the project, from a terminal:
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npx astro check`         | Check Astro and TypeScript files                  |
 
-## Content and future CMS integration
+## Content and CMS integration
 
-The TypeScript models live in `src/types/institutional.ts`. Replace the local
-sources with server-side CMS reads when approved. Apply publication and authorization
-filters before handing records or file links to a renderer. Article slugs must be
-unique within each language. `translationKey` pairs published translations, and
-the homepage selects the latest three approved articles for its own locale.
+The TypeScript models live in `src/types/institutional.ts`. Deployed Astro
+routes read the private Directus delivery endpoint on each request. PostgreSQL
+applies publication and authorization rules before Astro receives records or
+file links. Article slugs are unique within each language. `translationKey`
+pairs published translations, and the homepage selects the latest three
+approved articles for its own locale. See [deployment](docs/DEPLOYMENT.md) for
+server-only configuration and [the production audit](docs/PRODUCTION_AUDIT.md)
+for the latest verification.
 Person records use one ID across directories. Work Package and activity links use
 stable IDs. Media can reference an existing article or document record.
 
-Use stable public URLs for authorized downloads and a separate authenticated
-delivery flow for restricted files when that capability is available. Keep private
-files out of `public/` and filter them out of any future static build input. The
-document library displays approved documents and supports filtering by language.
+Approved downloads use the Astro asset proxy, which checks the current locale
+and authorization in Directus. Keep private files out of `public/`. The document
+library displays approved documents and supports filtering by language.
 The competency and curriculum views require approved data per locale.
 
 Approval is still needed for team profiles, contact details, news, resources, media,
