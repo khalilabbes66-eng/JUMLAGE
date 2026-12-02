@@ -10,13 +10,15 @@
 
 ## Directus roles
 
-The built-in Administrator can approve, publish, withdraw, manage rights and users, and maintain shared metadata. Strong separate passwords and MFA are appropriate for its two critical uses. Use administrator access for schema or review work only.
+The built-in Administrator manages the schema, infrastructure, user accounts and policy. Assign each person a separate account and enable MFA.
 
-The **JUMLAGE Editor** role uses action-level Core grants, with a Directus write hook enforcing ownership, state, and nested mutation rules. Editors can create shared records, upload files, and create or update draft translations and file-approval records. They can submit translations for review. Provisioning checks that the hook is loaded before granting writes.
+The **JUMLAGE Editor** role manages editorial records, translations, files and associations. The coordinator records institutional approval in Directus and publishes or withdraws each language directly. Provisioning checks readiness version 19 before updating grants.
 
-The hook denies non-admin approval, publication, deletion, changes to an existing shared parent outside translation operations, updates to approved or archived revisions, changes to a translation's parent or language, and nested writes through foreign-key selectors. Junction maintenance, language availability and site settings remain administrator functions. Editors can read shared private records and the private file library for their editorial work. Grant the role only to trusted institutional editors.
+The hook guards stable identifiers, translation ownership and foreign-key selectors. Editors can remove junction rows and archive content. System settings, schema, policies, credentials and language availability are reserved for the technical administrator.
 
-The database makes content bearing a grant or a published status immutable except for workflow-state changes. An administrator withdraws the approval before modifying that revision. The database also requires the `published` and `granted` pair. The delivery extension fails closed when the editor guard is absent. Keep both extensions enabled and repeat the permission and file-access tests after upgrades.
+The database makes granted or published translations immutable except for workflow-state changes. Withdraw the approval before changing the revision, including the entries of an approved gallery. Delivery requires both `published` and `granted`. The delivery extension fails closed when the editor guard is absent.
+
+The isolated draft preview uses separate browser and service credentials. Astro checks HTTP Basic authentication on loopback before requesting draft data, and Directus serves it only with an explicitly enabled preview mode and separate token. Review responses are private and uncached. Keep the mode and both preview secrets out of hosted environments.
 
 ## Credentials and operations
 

@@ -82,13 +82,30 @@ The smoke test uses uniquely prefixed temporary records and one synthetic file. 
 - Playwright checked the shared translation drawer, the native article translation form with French selected by default, both workflow controls, and the private file selector in Studio.
 - `npx astro check` reported zero diagnostics and `npm run build` generated 34 localized pages. The SHA-256 fingerprints of all 87 frontend files matched their pre-install values.
 
-## Current backend workflow
+## Pre-V1.9 backend workflow
 
 The local stack has a **JUMLAGE Editor** role with a write guard and 60 action-level rules. The existing Administrator reviews, grants authorization and publishes. Public access and public registration remain disabled in Directus. The Astro server and its public file proxy read the token-protected delivery endpoint.
 
 The CMS reads are live and use no shared publication cache. Local Astro will render the installed CMS draft state until an administrator approves real content. The seeded page records are editable shells, and they are unpublished in both languages.
 
 See the [administrator guide](ADMIN_GUIDE.md), [deployment](DEPLOYMENT.md), [security model](SECURITY.md) and [backup and restore](BACKUP_RESTORE.md).
+
+## V1.9 isolated rehearsal
+
+Use a separate ignored environment file with independent test credentials. Set `JUMLAGE_DIRECTUS_ENV_FILE` to that file, `JUMLAGE_DIRECTUS_URL` to `http://127.0.0.1:8056`, `JUMLAGE_COMPOSE_PROJECT` to `jumlage-v19-check`, and `JUMLAGE_COMPOSE_OVERRIDE` to the absolute path of `infrastructure/directus/compose.verify.yaml`.
+
+```powershell
+docker compose -p jumlage-v19-check -f infrastructure/compose.yaml -f infrastructure/directus/compose.verify.yaml --env-file infrastructure/.env.v19 up -d --wait
+node infrastructure/directus/schema.mjs install
+node infrastructure/directus/editor.mjs
+npm run build
+$env:JUMLAGE_BROWSER_CHECK = '1'
+node infrastructure/directus/verify-integration.mjs
+```
+
+For an existing pre-V1.9 schema, first rehearse `node infrastructure/directus/schema.mjs migrate-studio-validation --dry-run` and then run it without the flag. This migration changes Studio required flags for generated keys, UUIDs and slugs. PostgreSQL still enforces nullability. Install then applies the additive snapshot and transactional constraints and views. The committee representation constraint replaces the previous pair constraint after the new unique constraint succeeds.
+
+Run the synthetic suite before loading private drafts. The suite creates and cleans up fixture records at the real route keys. To open the private draft preview, start the Node build on loopback with `JUMLAGE_PREVIEW_MODE=local`, the isolated CMS URL, and separate `JUMLAGE_PREVIEW_TOKEN` and `JUMLAGE_PREVIEW_PASSWORD` values. The browser username is `editor`. The verification Compose overlay enables the Directus half of this feature.
 
 ## Implementation verification
 

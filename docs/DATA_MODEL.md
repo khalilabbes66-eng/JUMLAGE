@@ -79,6 +79,12 @@ A row in `content_translations` has exactly one owner among its nine optional fo
 4. To withdraw published content or a file, set publication to `archived` and authorization to `refused` together when rights have been withdrawn. The data and its relationships are retained.
 5. The delivery eligibility views require a live locale, `published`, and `granted`. They also check attachments. An article-resource link requires eligible versions of both records in the same language. Withdrawing a file immediately removes dependent resources and galleries from eligibility.
 
-Directus delivery stays private. Astro reads the approved projection server-side. The administrator approves content and editors prepare drafts. See [security](SECURITY.md) for the role boundaries.
+Directus delivery stays private. Astro reads the approved projection server-side. The editorial manager records institutional approval and publishes each translation. See [security](SECURITY.md) for the role boundaries.
+
+## V1.9 governance and programme
+
+People reuse the same profile, shared portrait approval and primary institution across directories. Committee associations carry a represented institution, a French or English role, and an independent visibility switch. The `team` and `coordination` records use the same association model as the restricted and extended committees. Work Package membership records distinguish leads from members.
+
+Articles and resources select multiple programme associations through the existing Categories picker. The database creates a reference category for each Work Package or activity. That record points to its source and supplies an association without creating another editorial content record. An activity association also resolves its parent Work Package in the delivery projection.
 
 See [database schema](DATABASE_SCHEMA.md) for field definitions and [backend operations](BACKEND.md) for installation and tests.

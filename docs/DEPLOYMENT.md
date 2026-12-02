@@ -2,6 +2,8 @@
 
 The prepared target uses Astro SSR on Vercel, a Directus Docker image on Render, and one dedicated Supabase project for PostgreSQL and a private Storage bucket. The repository contains provider configuration only. A production deployment requires explicit approval and access to the accounts below.
 
+V1.9 has a separate isolated rehearsal. The production instructions and acceptance history below describe the earlier baseline. Use the [V1.9 migration and rehearsal instructions](BACKEND.md#v19-isolated-rehearsal) during the approved stabilization phase. Production issues are tracked separately. [Known issues](KNOWN_ISSUES.md)
+
 ## Free-tier eligibility and availability
 
 - Render Free web services can sleep and have ephemeral local storage. Render advises against using free instances for production. Directus stores its records and uploads outside Render. [Render Free](https://render.com/docs/free)

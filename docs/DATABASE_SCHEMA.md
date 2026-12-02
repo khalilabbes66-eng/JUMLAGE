@@ -58,6 +58,12 @@ All junctions have `id*`, the two required foreign keys and `position*`. The dat
 - `jumlage_delivery.eligible_files` identifies approved file records. `eligible_translations` emits locale and translation IDs for eligible rows, including attachment and media-kind prerequisites. Image media need a file and alternative text. A gallery needs at least one item and approval for every file. External and text media follow their respective content prerequisites.
 - `eligible_links` contains eligible same-language pairs from the six content junctions. `eligible_gallery_entries` contains eligible files for eligible galleries. These PostgreSQL views live in a separate schema with no privileges granted to PostgreSQL `PUBLIC`. The Directus delivery extension reads these views through a server-only token, and the default Public policy grants no Directus API access.
 
-A PostgreSQL trigger freezes the non-workflow fields of an approved or published revision. The administrator first withdraws the workflow state before editing those fields. The Supabase ACL script further removes platform API access to the CMS tables.
+A PostgreSQL trigger freezes the non-workflow fields of an approved or published translation. The editor withdraws the workflow state before editing those fields. The Supabase ACL script further removes platform API access to the CMS tables.
 
 Read the [editorial workflow](DATA_MODEL.md) and [installation and restoration instructions](BACKEND.md) before changing schema or eligibility rules. [Directus schema API](https://directus.com/docs/api/schema)
+
+## V1.9 additions
+
+The schema retains 25 collections. The snapshot includes shared profile portraits and active status, profile fields, institution classification, resource authors and document language, funding scope, media programme references and programme category foreign keys.
+
+The committee membership uniqueness constraint covers committee, person and represented institution, with equal treatment of null representation values. The delivery views apply the existing translation and file gates and filter hidden governance associations and inactive profiles. The migration generates reusable programme reference categories and guards gallery entries while the owning translation is approved.

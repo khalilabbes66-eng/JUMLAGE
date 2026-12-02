@@ -2,6 +2,8 @@
 
 A complete backup contains the PostgreSQL database and the contents of the corresponding file store. The Directus schema snapshot alone can rebuild the schema. It contains no records or files. Keep private backups encrypted with restricted access and verify a restore before relying on one.
 
+For a V1.9 rehearsal, verify the restored relationships, representation uniqueness, private delivery views, and the editorial policy on a separate stack. Use synthetic fixtures to verify publication and withdrawal after restoration. Keep private source material and imported drafts out of version control. [V1.9 isolated rehearsal](BACKEND.md#v19-isolated-rehearsal)
+
 ## Local backup
 
 Pause editorial writes for the duration of the database and uploads capture. From the repository root, on the running Docker stack:
