@@ -1,9 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
 import { parseEnv } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
-const envFile = fileURLToPath(new URL('../.env', import.meta.url));
+export const directusEnvFile = process.env.JUMLAGE_DIRECTUS_ENV_FILE
+  ? resolve(process.env.JUMLAGE_DIRECTUS_ENV_FILE) : fileURLToPath(new URL('../.env', import.meta.url));
 const composeFile = fileURLToPath(new URL('../compose.yaml', import.meta.url));
 const base = new URL(process.env.JUMLAGE_DIRECTUS_URL ?? 'http://127.0.0.1:8055');
 const loopback = base.hostname === '127.0.0.1' && base.protocol === 'http:';
@@ -50,7 +52,7 @@ export async function withAdmin(run) {
   let session;
   if (!token) {
     if (!loopback) throw new Error('Hosted administration requires an explicitly supplied JUMLAGE_DIRECTUS_TOKEN.');
-    const env = parseEnv(await readFile(envFile, 'utf8'));
+    const env = parseEnv(await readFile(directusEnvFile, 'utf8'));
     const email = process.env.DIRECTUS_ADMIN_EMAIL ?? env.DIRECTUS_ADMIN_EMAIL;
     const password = process.env.DIRECTUS_ADMIN_PASSWORD ?? env.DIRECTUS_ADMIN_PASSWORD;
     if (!email || !password) throw new Error('Live Directus administrator credentials are required.');
@@ -83,7 +85,7 @@ export function postgres(sql) {
   const args = ['compose', '-f', composeFile];
   if (process.env.JUMLAGE_COMPOSE_OVERRIDE) args.push('-f', process.env.JUMLAGE_COMPOSE_OVERRIDE);
   if (process.env.JUMLAGE_COMPOSE_PROJECT) args.push('-p', process.env.JUMLAGE_COMPOSE_PROJECT);
-  args.push('--env-file', envFile, 'exec', '-T', 'database', 'sh', '-c',
+  args.push('--env-file', directusEnvFile, 'exec', '-T', 'database', 'sh', '-c',
     'exec psql -X -qAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"');
   const result = spawnSync('docker', args, { input: sql, encoding: 'utf8', timeout: 60_000 });
   if (result.error) throw new Error('PostgreSQL Docker command failed: ' + result.error.code);

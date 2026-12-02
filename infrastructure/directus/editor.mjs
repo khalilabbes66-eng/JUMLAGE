@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { parseEnv } from 'node:util';
-import { withAdmin, directusOrigin } from './client.mjs';
+import { withAdmin, directusEnvFile, directusOrigin } from './client.mjs';
 import { model } from './model.mjs';
+import { provisionDashboard } from './editor-dashboard.mjs';
 
 const roleName = 'JUMLAGE Editor';
 const policyName = 'JUMLAGE Editorial';
@@ -15,14 +16,17 @@ function permissions() {
   for (const table of model.tables) {
     const collection = table.collection;
     entries.push({ collection, action: 'read', fields: ['*'] });
-    if (junctions.has(collection) || collection === 'languages' || collection === 'site_settings') continue;
+    if (collection === 'languages') continue;
     // Directus Core supports action-level access. The installed hook validates writes.
     entries.push({ collection, action: 'create', fields: ['*'] }, { collection, action: 'update', fields: ['*'] });
+    if (junctions.has(collection)) entries.push({ collection, action: 'delete', fields: ['*'] });
   }
   entries.push(
     { collection: 'directus_files', action: 'read', fields: ['*'] },
     { collection: 'directus_files', action: 'create', fields: ['*'] },
     { collection: 'directus_folders', action: 'read', fields: ['*'] },
+    { collection: 'directus_dashboards', action: 'read', fields: ['*'] },
+    { collection: 'directus_panels', action: 'read', fields: ['*'] },
   );
   return entries;
 }
@@ -43,6 +47,7 @@ async function provision(api) {
   if (!assigned.length) await api('/access', data('POST', { role: role.id, policy: policy.id }));
 
   const installed = await api('/permissions?filter[policy][_eq]=' + policy.id + '&limit=-1');
+  await provisionDashboard(api);
   const desired = permissions();
   const same = (left, right) => left.collection === right.collection && left.action === right.action;
   assert.ok(installed.every(item => desired.some(expected => same(item, expected))), 'Unexpected permissions on the managed editor policy.');
@@ -60,12 +65,15 @@ async function provision(api) {
 
 try {
   const token = process.env.JUMLAGE_DELIVERY_TOKEN ?? (directusOrigin.startsWith('http:') ?
-    parseEnv(await readFile(new URL('../.env', import.meta.url), 'utf8')).JUMLAGE_DELIVERY_TOKEN : undefined);
+    parseEnv(await readFile(directusEnvFile, 'utf8')).JUMLAGE_DELIVERY_TOKEN : undefined);
   if (!token || token.length < 32) throw new Error('Configure the delivery token before granting editor access.');
   const health = await fetch(directusOrigin + '/jumlage-delivery/editor-ready', {
     headers: { 'X-JUMLAGE-Delivery': token }, redirect: 'error', signal: AbortSignal.timeout(12000),
   });
-  if (!health.ok || (await health.json()).data?.ready !== true) throw new Error('The editor guard is unavailable. Editor grants were left unchanged.');
+  const readiness = health.ok ? (await health.json()).data : undefined;
+  if (readiness?.ready !== true || readiness.editorVersion !== 19) {
+    throw new Error('The V1.9 editor guard is unavailable. Editor grants were left unchanged.');
+  }
   await withAdmin(provision);
 } catch (error) {
   console.error(error.message);

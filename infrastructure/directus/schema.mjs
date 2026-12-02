@@ -116,11 +116,13 @@ async function migrateStudioValidation(api, snapshot, dryRun) {
   const pending = new Set();
   for (const { collection, fields: declared } of model.tables) {
     for (const field of declared) {
-      if (!field.meta?.hidden || field.meta.required !== false || field.schema?.is_nullable !== false) continue;
+      const generated = field.meta?.hidden || field.field === 'key' ||
+        (field.field === 'slug' && ['articles_translations','resources_translations','media_translations'].includes(collection));
+      if (!generated || field.meta?.required !== false || field.schema?.is_nullable !== false) continue;
       const key = collection + '/' + field.field;
       const existing = live.get(key);
       const expected = versioned.get(key);
-      if (expected?.meta?.required !== false || !existing?.meta?.hidden ||
+      if (expected?.meta?.required !== false || existing?.meta?.hidden !== expected.meta.hidden ||
           existing.type !== expected.type || !isDeepStrictEqual(existing.schema, expected.schema) ||
           !isDeepStrictEqual(existing.meta.special, expected.meta.special) ||
           typeof existing.meta.required !== 'boolean') {
@@ -153,7 +155,7 @@ async function migrateStudioValidation(api, snapshot, dryRun) {
       current.relations.some(relation => !isDeepStrictEqual(updatedRelations.get(relationKey(relation)), relation))) {
     throw new Error('Unexpected relation change after Studio validation migration.');
   }
-  console.log('Updated ' + changes.length + ' Studio required flags. Column definitions and relationships matched the pre-migration state.');
+  console.log('Updated ' + changes.length + ' generated-field Studio flags. Column definitions and relationships matched the pre-migration state.');
 }
 
 async function seedLanguages(api) {

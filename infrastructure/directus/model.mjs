@@ -36,7 +36,7 @@ const id = () => field('id', 'ID', 'Identifiant', 'Identifiant technique génér
 const format = (name, en, fr, note, regex, options = {}) =>
   field(name, en, fr, note, { ...options, validation: regex, rule: { regex } });
 const stableKey = (note = 'Clé technique stable. Format en minuscules, séparé par des tirets.') =>
-  format('key', 'Stable key', 'Clé stable', note, '^[a-z0-9]+(-[a-z0-9]+)*$', { required: true, unique: true, length: 100 });
+  format('key', 'Stable key', 'Clé stable', note, '^[a-z0-9]+(-[a-z0-9]+)*$', { required: true, studioRequired: false, unique: true, length: 100 });
 const text = (name, en, fr, note, options = {}) =>
   field(name, en, fr, note, { type: 'text', interface: 'input-multiline', ...options });
 const shortText = (name, en, fr, note, options = {}) =>
@@ -128,18 +128,26 @@ const definitions = [
   { name: 'institutions', parent: 'institution_id', en: 'Institutions', fr: 'Institutions', group: 'governance', icon: 'account_balance',
     fields: [stableKey(), shortText('acronym', 'Acronym', 'Sigle', 'Sigle institutionnel officiel.'),
       format('country_code', 'Country code', 'Code pays', 'Code ISO à deux lettres en majuscules.', '^[A-Z]{2}$', { length: 2 }),
-      url('website_url', 'Website', 'Site web', 'Adresse HTTPS du site institutionnel.'), position()],
+      url('website_url', 'Website', 'Site web', 'Adresse HTTPS du site institutionnel.'),
+      toggle('is_partner_school', 'Partner school', 'École partenaire', 'Afficher parmi les établissements partenaires.', false), position()],
     local: [shortText('country_name', 'Country name', 'Nom du pays', 'Nom du pays dans cette langue.'), asset()] },
   { name: 'people', parent: 'person_id', en: 'People', fr: 'Personnes', group: 'governance', icon: 'person', display: 'full_name',
     fields: [shortText('full_name', 'Full name', 'Nom complet', 'Nom autorisé pour la fiche institutionnelle.', { required: true }),
+      shortText('first_name', 'Given name', 'Prénom', 'Prénom, selon la fiche validée.'),
+      shortText('last_name', 'Family name', 'Nom', 'Nom de famille, selon la fiche validée.'),
+      text('source_notes', 'Source notes', 'Sources internes', 'Provenance privée et vérifications.', { hidden: true }),
+      toggle('active', 'Active', 'Actif', 'Désactiver pour retirer la fiche de tous les annuaires.', true),
+      reference('portrait_id', 'Portrait', 'Portrait', 'Fiche de droits du portrait commun aux deux langues.', 'file_assets', { template: '{{label}}' }),
       reference('institution_id', 'Institution', 'Institution', 'Établissement principal.', 'institutions', { template: '{{key}}' }), position()],
     local: [shortText('academic_title', 'Academic title', 'Titre académique', 'Titre académique dans cette langue.'),
+      shortText('grade', 'Grade', 'Grade', 'Grade professionnel dans cette langue.'),
+      shortText('professional_email', 'Professional email', 'Adresse professionnelle', 'Adresse autorisée pour cette version.'),
       shortText('discipline', 'Discipline', 'Discipline', 'Discipline ou domaine de spécialité.'),
       text('expertise', 'Expertise', 'Expertise', 'Expertise professionnelle autorisée.'), asset()] },
   { name: 'committees', parent: 'committee_id', en: 'Committees', fr: 'Comités', group: 'governance', icon: 'groups',
     fields: [stableKey(), position()] },
   { name: 'work_packages', parent: 'work_package_id', en: 'Work packages', fr: 'Volets de travail', group: 'programme', icon: 'work', slug: true,
-    fields: [stableKey(), position()], local: [body()] },
+    fields: [stableKey(), position()], local: [body(), text('funding_scope', 'Funding scope', 'Périmètre du financement', 'Texte intégral validé dans cette langue.')] },
   { name: 'activities', parent: 'activity_id', en: 'Activities', fr: 'Activités', group: 'programme', icon: 'event_available', slug: true,
     fields: [stableKey(), reference('work_package_id', 'Work package', 'Volet de travail', 'Volet de rattachement.', 'work_packages',
       { required: true, reverse: 'activities', template: '{{key}}', sort: 'position' }), position()], local: [body()] },
@@ -150,7 +158,11 @@ const definitions = [
     local: [date('publication_date', 'Publication date', 'Date de publication', 'Date affichée pour cette traduction.'),
       shortText('location', 'Location', 'Lieu', 'Lieu dans la langue choisie.'), body(), asset()] },
   { name: 'categories', parent: 'category_id', en: 'Categories', fr: 'Catégories', group: 'reference_data', icon: 'sell', slug: true,
-    fields: [stableKey(), position()] },
+    fields: [stableKey(),
+      reference('programme_package_id', 'Programme association', 'Association à un volet', 'Laisser vide pour une catégorie ordinaire.',
+        'work_packages', { unique: true, template: '{{key}}', onDelete: 'CASCADE' }),
+      reference('programme_activity_id', 'Activity association', 'Association à une activité', 'Sélectionner le volet ou l’activité.',
+        'activities', { unique: true, template: '{{key}}', onDelete: 'CASCADE' }), position()] },
   { name: 'resources', parent: 'resource_id', en: 'Resources', fr: 'Ressources', group: 'library', icon: 'library_books', slug: true,
     fields: [stableKey(), date('document_date', 'Document date', 'Date du document', 'Date du document ou de son édition.'),
       shortText('version_label', 'Version', 'Version', 'Version de la ressource, si connue.'),
@@ -158,11 +170,18 @@ const definitions = [
       reference('activity_id', 'Activity', 'Activité', 'Le volet est déduit de l’activité renseignée.', 'activities', { template: '{{key}}' })],
     local: [choice('access_mode', 'Access mode', 'Mode de consultation', 'Choisir le lien HTTPS ou un fichier autorisé selon le mode.',
       { consultation: 'Consultation', download: 'Téléchargement', external: 'Lien externe' }, 'consultation'),
-    url('external_url', 'External URL', 'Lien externe', 'Lien HTTPS public dans la langue voulue.'), asset()] },
+    url('external_url', 'External URL', 'Lien externe', 'Lien HTTPS public dans la langue voulue.'),
+    text('authors', 'Authors', 'Auteurs', 'Un nom d’auteur par ligne.'),
+    field('document_language', 'Document language', 'Langue du document', 'Langue originale du fichier.', {
+      length: 16, interface: 'select-dropdown', interfaceOptions: { choices: [
+        { value: 'fr', text: 'Français' }, { value: 'en', text: 'English' }, { value: 'multilingual', text: 'Multilingue' },
+      ] }, rule: { values: ['fr', 'en', 'multilingual'] },
+    }), asset()] },
   { name: 'media', parent: 'media_id', en: 'Media', fr: 'Médias', group: 'library', icon: 'perm_media', slug: true,
     fields: [stableKey(), choice('kind', 'Media type', 'Type de média', 'Détermine le format du média.',
       { image: 'Image', gallery: 'Galerie', video: 'Vidéo', press: 'Presse', communication: 'Communication' }, 'image'),
-    date('media_date', 'Media date', 'Date du média', 'Date de création ou de publication du média.')],
+    date('media_date', 'Media date', 'Date du média', 'Date de création ou de publication du média.'),
+    reference('work_package_id', 'Work package', 'Volet de travail', 'Volet directement associé à ce média.', 'work_packages', { template: '{{key}}' })],
     local: [asset(), shortText('alt_text', 'Alternative text', 'Texte alternatif', 'Décrire les informations visuelles utiles.'),
       text('caption', 'Caption', 'Légende', 'Légende éditoriale dans cette langue.'),
       shortText('outlet', 'Outlet', 'Organe de presse', 'Nom de la publication ou du diffuseur.'),
@@ -262,7 +281,7 @@ function localizedTable(defs) {
     ...(defs.some(def => def.slug) ? [format('slug', 'URL slug', 'Segment URL', shared ?
       'Obligatoire pour les pages, volets, activités et catégories. Minuscules ASCII, chiffres et tirets.' :
       'Minuscules ASCII, chiffres et tirets. Unique par langue dans cette collection.',
-      '^[a-z0-9]+(-[a-z0-9]+)*$', { required: !shared, length: 160 })] : []),
+      '^[a-z0-9]+(-[a-z0-9]+)*$', { required: !shared, studioRequired: false, length: 160 })] : []),
     ...Array.from(local.values(), ({ field, collections }) => shared ? {
       ...field, meta: { ...field.meta, note: field.meta.note + ' Fiches concernées — ' + collections.join(', ') + '.' },
     } : field),
@@ -293,6 +312,15 @@ const junctions = links.map(link => table(link.name, link.name.replaceAll('_', '
   }),
   ...(link.name === 'people_work_packages' ? [choice('assignment', 'Assignment', 'Affectation', 'Responsabilité dans ce volet.',
     { member: 'Membre', coordinator: 'Coordination' }, 'member')] : []),
+  ...(['committee_members', 'people_work_packages'].includes(link.name) ? [
+    toggle('visible', 'Approved association', 'Association autorisée', 'Activer après validation institutionnelle.', false),
+  ] : []),
+  ...(link.name === 'committee_members' ? [
+    reference('representation_id', 'Represented institution', 'Institution représentée', 'Laisser vide si aucune représentation distincte.',
+      'institutions', { template: '{{key}}' }),
+    shortText('role_fr', 'Role in French', 'Fonction en français', 'Fonction autorisée pour cette association.'),
+    shortText('role_en', 'Role in English', 'Fonction en anglais', 'Fonction autorisée pour cette association.'),
+  ] : []),
   position(),
 ]));
 
