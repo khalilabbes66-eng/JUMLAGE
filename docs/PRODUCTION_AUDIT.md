@@ -2,6 +2,8 @@
 
 **1 December 2026 · Release status: not ready.**
 
+The [2 December stabilization report](PRODUCTION_STABILIZATION.md) records the fresh probes, feature-branch corrections and separate release gate. The observations below describe the 1 December audit.
+
 Production Directus and Supabase are reachable, and the live CMS schema and publication controls passed verification. The French and English Vercel pages returned HTTP 503. Protected Directus delivery rejected the available delivery credential, and the temporary storage upload failed.
 
 ## Architecture

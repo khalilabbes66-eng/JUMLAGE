@@ -1,13 +1,12 @@
 # Known production issues
 
-Production stabilization is a separate phase. V1.9 used disposable local services. The following entries summarize the existing [production audit](PRODUCTION_AUDIT.md), with production verification **BLOCKED** for this phase.
+Evidence collected on 2 December 2026 is recorded in [Production stabilization](PRODUCTION_STABILIZATION.md).
 
-| ID | Existing finding | V1.9 local evidence |
+| Issue | Status | Verified finding |
 | --- | --- | --- |
-| ISSUE-001 | Supabase S3 upload reported `SignatureDoesNotMatch` and HTTP 503. | The local Directus upload, approval and withdrawal lifecycle uses a private Docker volume. |
-| ISSUE-002 | Studio previously rejected generated UUIDs in nested article translations. | The isolated schema retains required PostgreSQL columns and separates Studio validation from generated fields. |
-| ISSUE-003 | Published articles were absent from the hosted website. | Isolated publication and withdrawal reached Astro without rebuilding it. |
-| ISSUE-004 | Protected Render delivery endpoints returned 404. The public frontend previously returned 503. | Isolated delivery passed token and fail-closed checks, including HTTP 503 when the CMS was unavailable. |
-| ISSUE-005 | The production editorial role and readiness guard were unavailable. | The V1.9 provisioning command verified the versioned guard and installed the isolated editorial policy. |
-
-Hosted storage, delivery configuration, production editor provisioning, production recovery and the public launch have separate acceptance criteria.
+| ISSUE-001 · S3 uploads | FAIL | Authenticated Render health identified `SignatureDoesNotMatch` in its storage check. A private synthetic PNG upload returned 503 `SERVICE_UNAVAILABLE`. The fixture lookup confirmed zero remaining records. |
+| ISSUE-002 · Hidden UUIDs | PASS | The isolated Studio and migration checks cover generated article and translation IDs and required database fields. |
+| ISSUE-003 · Missing approved articles | FAIL | The hosted database reports one eligible article translation. The French and English frontend requests returned 503. |
+| ISSUE-004 · Delivery endpoint | FAIL | Both extension packages are enabled. Both protected routes returned the authentication guard’s plain-text 404 and private cache header with the available token. A nonexistent route returned a JSON 404. |
+| ISSUE-005 · Editorial policy and readiness | FAIL | Hosted PostgreSQL reports zero `JUMLAGE Editor` roles and the pre-V1.9 schema. The isolated V1.9 guard and policy passed. |
+| ISSUE-006 · Frontend HTTP 503 | FAIL | Both frontends returned 503. The French response retained `private, no-store` and `Retry-After: 30`. Runtime diagnostics are included in the feature branch. |

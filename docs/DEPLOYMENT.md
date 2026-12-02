@@ -4,6 +4,8 @@ The prepared target uses Astro SSR on Vercel, a Directus Docker image on Render,
 
 V1.9 has a separate isolated rehearsal. The production instructions and acceptance history below describe the earlier baseline. Use the [V1.9 migration and rehearsal instructions](BACKEND.md#v19-isolated-rehearsal) during the approved stabilization phase. Production issues are tracked separately. [Known issues](KNOWN_ISSUES.md)
 
+Use the [stabilization release sequence](PRODUCTION_STABILIZATION.md#release-sequence) for the V1.9 upgrade. The hosted `smoke.mjs --editorial-only` flow uses draft and review states. The full smoke test requires isolated loopback Directus.
+
 ## Free-tier eligibility and availability
 
 - Render Free web services can sleep and have ephemeral local storage. Render advises against using free instances for production. Directus stores its records and uploads outside Render. [Render Free](https://render.com/docs/free)
@@ -53,7 +55,7 @@ node infrastructure/directus/smoke.mjs --editorial-only
 ```
 
 5. Confirm the seed produced eight parent pages and sixteen translations, one per language per parent. Each new translation should have `publication_status=draft` and `authorization_status=not_requested`. The seed skips existing parents, so inspect any missing translations on existing pages separately.
-6. Confirm the Public policy has no rules and registration is disabled. The editorial-only smoke test checks editor create, read and update on uniquely named temporary drafts, then checks that editor deletion, approval and publication are denied. It uses the administrator to delete the temporary draft and test account. Revoke the temporary administrator token, clear the terminal environment and remove the private operations file when finished. Invite approved editors by individual account after acceptance.
+6. Confirm the Public policy has no rules and registration is disabled. The hosted editorial-only smoke checks draft and review transitions, editor deletion denial and anonymous denial. It uses the administrator to delete the temporary draft and test account. Run authorization, publication and withdrawal checks on the isolated stack. Revoke the temporary administrator token after verification. Invite approved editors by individual account after acceptance.
 7. For a data-bearing migration, follow [backup and restore](BACKUP_RESTORE.md). Complete the hosted asset acceptance checks before opening editorial file workflows.
 
 ## 4. Configure Vercel

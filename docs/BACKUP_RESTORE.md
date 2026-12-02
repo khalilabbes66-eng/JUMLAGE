@@ -4,6 +4,8 @@ A complete backup contains the PostgreSQL database and the contents of the corre
 
 For a V1.9 rehearsal, verify the restored relationships, representation uniqueness, private delivery views, and the editorial policy on a separate stack. Use synthetic fixtures to verify publication and withdrawal after restoration. Keep private source material and imported drafts out of version control. [V1.9 isolated rehearsal](BACKEND.md#v19-isolated-rehearsal)
 
+Set `JUMLAGE_DIRECTUS_ENV_FILE` when a disposable stack uses a different environment file from the default. Reuse the same verified Compose project and overlay values for each backup operation. Follow the [production release sequence](PRODUCTION_STABILIZATION.md#release-sequence) for the database and object-store recovery gate.
+
 ## Local backup
 
 Pause editorial writes for the duration of the database and uploads capture. From the repository root, on the running Docker stack:

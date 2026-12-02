@@ -4,6 +4,8 @@
 
 Ouvrez l’adresse de Directus communiquée par le responsable technique. Connectez-vous avec votre compte personnel et activez la double authentification dans votre profil. Choisissez **Français** comme langue de l’interface.
 
+Les captures illustrent le site de vérification. Le responsable technique vous indiquera quand les fonctions de publication seront disponibles sur le site institutionnel.
+
 Dans **Insights**, ouvrez **Tableau de bord éditorial JUMLAGE**. Il présente les articles publiés, les brouillons, les versions à autoriser, les articles à traduire, les portraits manquants et les dernières publications. La rubrique **Contenu** donne accès aux formulaires.
 
 ![Tableau de bord éditorial dans le Directus de vérification](screenshots/editorial-v19/dashboard.png)
