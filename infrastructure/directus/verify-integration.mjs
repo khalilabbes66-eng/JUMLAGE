@@ -5,10 +5,12 @@ import { readFile } from 'node:fs/promises';
 import { parseEnv } from 'node:util';
 import { anonymous, apiClient, directusEnvFile, directusOrigin, withAdmin } from './client.mjs';
 import { verifyBrowser } from './verify-v19-browser.mjs';
+import { verifyPrivateAssets } from './verify-private-assets.mjs';
 
 const project = process.env.JUMLAGE_COMPOSE_PROJECT;
-assert.ok(['jumlage-delivery-verify','jumlage-v19-check'].includes(project), 'Run this test on a designated disposable stack.');
-assert.equal(directusOrigin, 'http://127.0.0.1:8056');
+const ports = { 'jumlage-delivery-verify': 8056, 'jumlage-v19-check': 8056, 'jumlage-stabilization-verify': 8060 };
+assert.ok(Object.hasOwn(ports, project), 'Run this test on a designated disposable stack.');
+assert.equal(directusOrigin, 'http://127.0.0.1:' + ports[project]);
 const local = parseEnv(await readFile(directusEnvFile, 'utf8'));
 const token = local.JUMLAGE_DELIVERY_TOKEN;
 const headers = { 'X-JUMLAGE-Delivery': token };
@@ -101,15 +103,22 @@ try {
       }
 
       const recent = await create(editor, '/items/articles', { key: 'phase2-latest-news', translations: { create: [
-        translation('fr', 'latest-fr', { publication_date: '2026-11-20', body: '<p>Visible approved text</p><script>PHASE2_HIDDEN_SCRIPT</script>' }),
-        translation('en', 'latest-en', { publication_date: '2026-11-20' }),
+        translation('fr', 'latest-fr', { title: 'Test technique JUMLAGE', publication_date: '2026-11-20', body: '<p>Visible approved text</p><script>PHASE2_HIDDEN_SCRIPT</script>' }),
+        translation('en', 'latest-en', { title: 'JUMLAGE technical test', publication_date: '2026-11-20' }),
       ] } });
       const article = await admin('/items/articles/' + recent.id + '?fields=translations.id,translations.language_code');
       const fr = article.translations.find(item => item.language_code === 'fr').id;
       const en = article.translations.find(item => item.language_code === 'en').id;
+      const news = app + '/fr/actualites-et-evenements/phase2-latest-fr/';
+      const newsEn = app + '/en/news-and-events/phase2-latest-en/';
+      children.push(start(4336, directusOrigin));
+      await waitFor(app + '/fr/');
+      await http(news, 404);
+      await http(newsEn, 404);
       await edit(editor, '/items/articles_translations/' + en, { description: subject + ' edited' });
       await denied(() => edit(editor, '/items/articles/' + recent.id, { key: 'phase2-unapproved-key' }));
       await assert.rejects(() => edit(editor, '/items/articles_translations/' + fr, { publication_status: 'published' }));
+      await http(news, 404);
       await edit(editor, '/items/articles_translations/' + fr, { authorization_status: 'granted' });
       await edit(editor, '/items/articles_translations/' + fr, { publication_status: 'published' });
       await assert.rejects(() => edit(editor, '/items/articles_translations/' + fr, { description: 'Must remain unchanged' }));
@@ -180,8 +189,6 @@ try {
         key: 'privacy-policy', translations: { create: [translation('fr', 'privacy-fr', { body: '<p>PREVIEW_ONLY_V19</p>' })] },
       });
 
-      children.push(start(4336, directusOrigin));
-      await waitFor(app + '/fr/');
       for (const [key, frSlug, enSlug] of views) {
         for (const [locale, slug] of [['fr', frSlug], ['en', enSlug]]) {
           const response = await http(app + '/' + locale + '/' + (slug ? slug + '/' : ''), 200);
@@ -192,10 +199,11 @@ try {
       const home = await (await http(app + '/fr/', 200)).text();
       assert.ok(home.includes('latest-fr') && home.indexOf('latest-fr') < home.indexOf('older-fr'));
       assert.ok(!(await (await http(app + '/en/', 200)).text()).includes('latest-en'));
-      const news = app + '/fr/actualites-et-evenements/phase2-latest-fr/';
       assert.ok(!(await (await http(news, 200)).text()).includes('PHASE2_HIDDEN_SCRIPT'));
-      await http(app + '/en/news-and-events/phase2-latest-en/', 404);
+      assert.ok((await (await http(app + '/fr/actualites-et-evenements/', 200)).text()).includes('phase2-latest-fr'));
+      await http(newsEn, 404);
       await edit(editor, '/items/articles_translations/' + en, published);
+      assert.ok((await (await http(newsEn, 200)).text()).includes('JUMLAGE technical test'));
       assert.ok((await (await http(news, 200)).text()).includes('/en/news-and-events/phase2-latest-en/'));
       const partners = app + '/fr/partenaires-et-gouvernance/';
       const profiles = await (await http(partners, 200)).text();
@@ -229,15 +237,36 @@ try {
       assert.ok(editorProjection.data.links.some(item => item.relation === 'resources_activities'));
       assert.ok(editorProjection.data.links.some(item => item.relation === 'resources_work_packages'));
       if (process.env.JUMLAGE_BROWSER_CHECK === '1') await verifyBrowser({ app, views, news, programme, resourceLabel });
+      const frRoute = '/items/articles_translations/' + fr;
+      const enRoute = '/items/articles_translations/' + en;
+      await verifyPrivateAssets({ app, cms: directusOrigin, editor, create, http, fixture,
+        onAuthorizedImage: async approval => {
+          await edit(editor, frRoute, { publication_status: 'draft', authorization_status: 'not_requested' });
+          await http(news, 404);
+          await http(newsEn, 200);
+          await edit(editor, frRoute, { body: '<p>Stabilization refresh fixture.</p>', asset_id: approval });
+          await edit(editor, frRoute, published);
+          const updated = await (await http(news, 200)).text();
+          assert.ok(updated.includes('Stabilization refresh fixture.') && updated.includes(approval));
+        },
+        afterImageWithdrawal: async () => {
+          await http(news, 404);
+          await http(newsEn, 200);
+          await edit(editor, frRoute, { publication_status: 'draft', authorization_status: 'not_requested' });
+          await edit(editor, frRoute, { asset_id: null });
+        },
+      });
       await edit(editor, '/items/people/' + person.id, { active: false });
       assert.ok(!(await (await http(partners, 200)).text()).includes('Updated Example Profile V19'));
       await edit(editor, '/items/file_assets/' + file.id, { publication_status: 'archived', authorization_status: 'refused' });
       await http(publicFile, 404);
       assert.ok(!(await (await http(app + '/fr/resultats-et-ressources/bibliotheque-documentaire/', 200)).text()).includes(subject + ' ' + resourceLabel));
       await edit(editor, '/items/articles_translations/' + fr, { publication_status: 'archived', authorization_status: 'refused' });
+      await edit(editor, enRoute, { publication_status: 'archived', authorization_status: 'refused' });
       await http(news, 404);
+      await http(newsEn, 404);
 
-      if (local.JUMLAGE_PREVIEW_TOKEN && local.JUMLAGE_PREVIEW_PASSWORD) {
+      if (ports[project] === 8056 && local.JUMLAGE_PREVIEW_TOKEN && local.JUMLAGE_PREVIEW_PASSWORD) {
         const preview = 'http://127.0.0.1:4338';
         children.push(start(4338, directusOrigin, { JUMLAGE_PREVIEW_MODE: 'local',
           JUMLAGE_PREVIEW_TOKEN: local.JUMLAGE_PREVIEW_TOKEN, JUMLAGE_PREVIEW_PASSWORD: local.JUMLAGE_PREVIEW_PASSWORD }));
@@ -269,8 +298,7 @@ try {
       const failures = [];
       for (const path of items.reverse()) {
         try {
-          if (path.startsWith('/users/')) await edit(admin, path, { status: 'suspended' });
-          else await admin(path, { method: 'DELETE' });
+          await admin(path, { method: 'DELETE' });
         } catch { failures.push(path.split('/').slice(0, -1).join('/')); }
       }
       if (failures.length) throw new Error('Fixture cleanup failed for ' + failures.join(', '));

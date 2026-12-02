@@ -2,6 +2,13 @@ import { getSecret } from 'astro:env/server';
 import { createDirectus, customEndpoint, rest } from '@directus/sdk';
 import type { CmsPayload } from './content';
 
+export class CmsDeliveryError extends Error {
+  constructor(readonly reason: 'configuration' | 'upstream-http' | 'timeout' | 'network' | 'invalid-payload',
+    readonly upstreamStatus?: number) {
+    super('CMS delivery failed');
+  }
+}
+
 export function cmsConfig() {
   const urlValue = getSecret('JUMLAGE_CMS_URL');
   const token = getSecret('JUMLAGE_DELIVERY_TOKEN');
@@ -17,19 +24,36 @@ export function cmsConfig() {
 
 export async function readCms() {
   const { url, token } = cmsConfig();
-  if (!url || !token) throw new Error('CMS delivery is unavailable.');
+  if (!url || !token) throw new CmsDeliveryError('configuration');
   const sdk = createDirectus(url, {
     globals: {
-      fetch: (input, init) => fetch(input, {
-        ...init,
-        headers: new Headers([...(new Headers(init?.headers)).entries(), ['X-JUMLAGE-Delivery', token]]),
-        redirect: 'error',
-        cache: 'no-store',
-        signal: AbortSignal.timeout(8000),
-      }),
+      fetch: async (input, init) => {
+        const signal = AbortSignal.timeout(8000);
+        let response: Response;
+        try {
+          response = await fetch(input, {
+            ...init,
+            headers: new Headers([...(new Headers(init?.headers)).entries(), ['X-JUMLAGE-Delivery', token]]),
+            redirect: 'error',
+            cache: 'no-store',
+            signal,
+          });
+        } catch {
+          throw new CmsDeliveryError(signal.aborted ? 'timeout' : 'network');
+        }
+        if (!response.ok) {
+          await response.body?.cancel().catch(() => {});
+          throw new CmsDeliveryError('upstream-http', response.status);
+        }
+        return response;
+      },
     },
   }).with(rest());
-  return sdk.request(customEndpoint<CmsPayload>({ path: '/jumlage-delivery/content', method: 'GET' }));
+  const payload = await sdk.request(customEndpoint<CmsPayload>({ path: '/jumlage-delivery/content', method: 'GET' }));
+  if (!payload || ![payload.rows, payload.links, payload.gallery, payload.files].every(Array.isArray)) {
+    throw new CmsDeliveryError('invalid-payload');
+  }
+  return payload;
 }
 
 export async function readCmsPreview(token: string) {

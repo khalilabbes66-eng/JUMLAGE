@@ -25,6 +25,9 @@
     "tailwindcss": "^4.3.5"
   },
   "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.0.5"
+    },
     "@vercel/routing-utils": {
       "path-to-regexp": "6.3.0"
     }

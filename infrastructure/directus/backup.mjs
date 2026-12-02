@@ -11,7 +11,8 @@ const compose = ['compose', '-f', join(infrastructure, 'compose.yaml')];
 if (process.env.JUMLAGE_COMPOSE_OVERRIDE) compose.push('-f', process.env.JUMLAGE_COMPOSE_OVERRIDE);
 const project = process.env.JUMLAGE_COMPOSE_PROJECT;
 if (project) compose.push('-p', project);
-compose.push('--env-file', join(infrastructure, '.env'));
+compose.push('--env-file', process.env.JUMLAGE_DIRECTUS_ENV_FILE
+  ? resolve(process.env.JUMLAGE_DIRECTUS_ENV_FILE) : join(infrastructure, '.env'));
 
 function run(args, output, input) {
   const child = spawn('docker', [...compose, ...args], {

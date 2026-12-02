@@ -25,7 +25,8 @@ async function editorialSmoke(admin) {
   const health = await fetch(directusOrigin + '/jumlage-delivery/editor-ready', {
     headers: { 'X-JUMLAGE-Delivery': token }, redirect: 'error', signal: AbortSignal.timeout(12000),
   });
-  assert.ok(health.ok && (await health.json()).data?.ready === true, 'The editor guard is unavailable.');
+  const readiness = health.ok ? (await health.json()).data : undefined;
+  assert.ok(readiness?.ready && readiness.editorVersion === 19, 'The V1.9 editor guard is unavailable.');
   const roles = await admin('/roles?fields=id&filter[name][_eq]=JUMLAGE%20Editor');
   assert.equal(roles.length, 1, 'Provision the JUMLAGE Editor role first.');
 
@@ -40,14 +41,23 @@ async function editorialSmoke(admin) {
     await denied(() => editor('/permissions'));
     const article = await post(editor, '/items/articles', { key });
     const translation = await post(editor, '/items/articles_translations', {
-      article_id: article.id, language_code: 'fr', title: key, slug: key,
+      article_id: article.id, language_code: 'fr', title: key, slug: key, publication_date: '2026-12-02',
     });
     const route = '/items/articles_translations/' + translation.id;
     assert.equal((await editor(route)).publication_status, 'draft');
     await patch(editor, route, { description: 'Updated temporary editorial draft' });
     assert.equal((await editor(route)).description, 'Updated temporary editorial draft');
-    await denied(() => patch(editor, route, { authorization_status: 'granted' }));
-    await denied(() => patch(editor, route, { publication_status: 'published' }));
+    if (new URL(directusOrigin).hostname === '127.0.0.1') {
+      await assert.rejects(() => patch(editor, route, { publication_status: 'published' }), ApiError);
+      assert.equal((await editor(route)).publication_status, 'draft');
+      await patch(editor, route, published);
+      assert.equal((await editor(route)).publication_status, 'published');
+      await patch(editor, route, { publication_status: 'archived', authorization_status: 'refused' });
+      assert.equal((await editor(route)).authorization_status, 'refused');
+    } else {
+      await patch(editor, route, { publication_status: 'pending_review', authorization_status: 'pending' });
+      assert.equal((await editor(route)).publication_status, 'pending_review');
+    }
     await denied(() => editor(route, { method: 'DELETE' }));
     await denied(() => anonymous(route));
   } finally {
@@ -70,10 +80,14 @@ async function editorialSmoke(admin) {
     }
     if (failures.length) throw new Error('Temporary fixture cleanup failed for ' + failures.join(', ') + ' (' + key + ').');
   }
-  console.log('Verified editor draft create, read and update, editor approval, publication and deletion denials, anonymous denial, and administrator cleanup.');
+  console.log(new URL(directusOrigin).hostname === '127.0.0.1'
+    ? 'Passed editor draft, approval, publication, withdrawal, deletion denial, anonymous denial and fixture cleanup.'
+    : 'Passed editor draft and review transitions, deletion denial, anonymous denial and fixture cleanup.');
 }
 
 async function smoke(api) {
+  assert.equal(new URL(directusOrigin).hostname, '127.0.0.1', 'Use isolated loopback Directus for the full publication smoke.');
+  let galleryTranslation;
   const created = [];
   async function create(route, body) {
     const item = await post(api, route, body);
@@ -157,11 +171,13 @@ async function smoke(api) {
     assert.equal((await api('/items/articles/' + article.id + '?fields=id,resources.id')).resources[0].id, link.id);
 
     const media = await create('/items/media', { key: name + '-media', kind: 'gallery' });
-    const mediaFr = await create('/items/media_translations', { media_id: media.id, ...locale('fr', 'media'), ...published });
+    const mediaFr = await create('/items/media_translations', { media_id: media.id, ...locale('fr', 'media') });
+    galleryTranslation = '/items/media_translations/' + mediaFr.id;
     assert.ok(!eligible('media', mediaFr.id));
     const image = await create('/items/media_gallery_entries', {
       media_translation_id: mediaFr.id, asset_id: asset.id, alt_text: name,
     });
+    await patch(api, galleryTranslation, published);
     assert.ok(eligible('media', mediaFr.id));
     assert.ok(exists('eligible_gallery_entries', 'gallery_entry_id = ' + identifier(image.id)));
 
@@ -177,6 +193,13 @@ async function smoke(api) {
     console.log('Passed localized nested writes, required fields, translation and slug uniqueness, workflow constraint, resource and gallery eligibility, rights withdrawal, and anonymous denials.');
   } finally {
     const failed = [];
+    if (galleryTranslation) {
+      try {
+        await patch(api, galleryTranslation, { publication_status: 'draft', authorization_status: 'not_requested' });
+      } catch (error) {
+        failed.push(error.message);
+      }
+    }
     for (const route of created.reverse()) {
       try {
         await api(route, { method: 'DELETE' });

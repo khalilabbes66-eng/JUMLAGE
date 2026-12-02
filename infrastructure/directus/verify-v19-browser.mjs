@@ -3,6 +3,11 @@ import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 
+const resultsPaths = {
+  fr: ['referentiel-de-competences','analyse-curriculaire','evolution-du-cursus-et-de-l-internat','innovation-pedagogique','modernisation-clinique','bibliotheque-documentaire'],
+  en: ['competency-framework','curriculum-analysis','curriculum-and-internship-development','teaching-innovation','clinical-modernisation','document-library'],
+};
+
 export async function verifyBrowser({ app, views, news, programme, resourceLabel }) {
   const folder = resolve('private-inputs/v19-browser');
   await mkdir(folder, { recursive: true });
@@ -10,6 +15,8 @@ export async function verifyBrowser({ app, views, news, programme, resourceLabel
   let visits = 0;
   try {
     const page = await browser.newPage();
+    let browserErrors = 0;
+    page.on('pageerror', () => { browserErrors++; });
     async function visit(route, locale, width) {
       await page.setViewportSize({ width, height: 950 });
       const response = await page.goto(route, { waitUntil: 'networkidle' });
@@ -69,6 +76,13 @@ export async function verifyBrowser({ app, views, news, programme, resourceLabel
     await page.screenshot({ path: resolve(folder, 'fr-library-390.png'), fullPage: true });
     await visit(app + '/fr/mentions-legales/', 'fr', 390);
     assert.ok((await page.locator('main').innerText()).includes('Texte légal fictif.'));
+    for (const [locale, programmeSlug, resultsSlug] of [
+      ['fr', 'programme-de-travail', 'resultats-et-ressources'], ['en', 'work-programme', 'results-and-resources'],
+    ]) {
+      for (const wp of ['wp1','wp2','wp3']) await visit(`${app}/${locale}/${programmeSlug}/${wp}/`, locale, 768);
+      for (const slug of resultsPaths[locale]) await visit(`${app}/${locale}/${resultsSlug}/${slug}/`, locale, 768);
+    }
+    assert.equal(browserErrors, 0);
     console.log(`Playwright passed ${visits} route/viewport visits, navigation keyboard toggles, article language switch, activity expansion, resource filtering, and legal rendering.`);
   } finally {
     await browser.close();

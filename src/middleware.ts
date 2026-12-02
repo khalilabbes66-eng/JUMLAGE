@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { getSecret } from 'astro:env/server';
 import { defineMiddleware } from 'astro:middleware';
-import { cmsConfig, readCms, readCmsPreview } from './lib/cms/client';
+import { CmsDeliveryError, cmsConfig, readCms, readCmsPreview } from './lib/cms/client';
 import { mapCms } from './lib/cms/content';
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -29,7 +29,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
     try {
       context.locals.cms = { content: mapCms(await readCms()) };
-    } catch {
+    } catch (error) {
+      console.error('JUMLAGE CMS delivery unavailable', error instanceof CmsDeliveryError
+        ? { reason: error.reason, upstreamStatus: error.upstreamStatus }
+        : { reason: 'invalid-payload' });
       context.locals.cms = { unavailable: true };
     }
   }
