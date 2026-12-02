@@ -18,8 +18,10 @@ const { heading, entries, emptyMessage, href, linkLabel } = Astro.props;
 	<SectionHeading headingId="latest-news-title" {heading} />
 	{entries.length ? (
 		<ul class="mt-4 divide-y divide-divider border-y border-divider" role="list">
-			{entries.map(({ title, href: articleHref, summary, date }) => (
+			{entries.map(({ title, href: articleHref, summary, date, image }) => (
 				<li class="py-3">
+					{image && <img src={image.src} width={image.width} height={image.height} alt={image.alt}
+						loading="lazy" decoding="async" class="mb-3 aspect-video max-h-48 w-full object-cover" />}
 					{date && <time datetime={date.iso} class="text-sm text-muted">{date.label}</time>}
 					<h3><EditorialLink href={articleHref}>{title}</EditorialLink></h3>
 					{summary && <p class="max-w-prose text-sm wrap-anywhere text-muted">{summary}</p>}

@@ -7,18 +7,20 @@ import type { Person } from '../../types/institutional';
 import Card from '../ui/Card.astro';
 import EditorialImage from '../ui/EditorialImage.astro';
 
-interface Props { locale: Locale; person: Person }
-const { locale, person } = Astro.props;
+interface Props { locale: Locale; person: Person; institutionId?: string; role?: string }
+const { locale, person, institutionId = person.institution, role = person.institutionalRole?.[locale] } = Astro.props;
 const text = institutionalText[locale];
 const { institutions, committees } = contentFor(Astro.locals, locale);
 const portrait = person.portrait?.[locale];
 const fields = [
 	{ label: text.academicTitle, value: person.academicTitle?.[locale] },
+	{ label: locale === 'fr' ? 'Grade' : 'Academic rank', value: person.grade?.[locale] },
 	{ label: text.discipline, value: person.discipline?.[locale] },
 	{ label: text.expertise, value: person.expertise?.[locale] },
-	{ label: text.institution, value: institutions.find((item) => item.id === person.institution)?.name },
+	{ label: text.institution, value: institutions.find((item) => item.id === institutionId)?.name },
 	{ label: text.workPackage, value: person.workPackages.map((id) => id.toUpperCase()).join(', ') },
-	{ label: text.role, value: person.institutionalRole?.[locale] },
+	{ label: text.role, value: role },
+	{ label: text.email, value: person.professionalEmail, href: person.professionalEmail && 'mailto:' + person.professionalEmail },
 	{ label: text.committees, value: person.committees.map((committee) => committees.find((item) => item.id === committee)?.title ??
 		(committee === 'restricted' || committee === 'extended' ? text[committee] : '')).filter(Boolean).join(', ') },
 ];
@@ -32,10 +34,10 @@ const fields = [
 				? <EditorialImage image={portrait} sizes="(min-width: 64rem) 12rem, 40vw" />
 				: <p class="grid aspect-square place-items-center border border-dashed border-divider bg-canvas p-3 text-center text-sm text-muted">{text.portraitPending}</p>}
 			<dl class="min-w-0 space-y-3 text-sm">
-				{fields.map(({ label, value }) => (
+				{fields.filter(field => field.value).map(({ label, value, href }) => (
 					<div class="border-b border-divider pb-2 wrap-anywhere">
 						<dt class="font-bold text-primary">{label}</dt>
-						<dd>{value || text.fieldPending}</dd>
+						<dd>{href ? <a class="underline" {href}>{value}</a> : value}</dd>
 					</div>
 				))}
 			</dl>

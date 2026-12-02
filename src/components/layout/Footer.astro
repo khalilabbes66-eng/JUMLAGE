@@ -1,47 +1,48 @@
 ---
-import { contact, layoutText, localizedPath, type Locale } from '../../i18n/navigation';
-import Container from '../ui/Container.astro';
+import { projectPeriod } from '../../i18n/homepage';
+import { contact, layoutText, legalSections, localizedPath, projectName, sections, type Locale } from '../../i18n/navigation';
 import { contentFor } from '../../lib/cms/content';
+import Container from '../ui/Container.astro';
 
-interface Props {
-	locale: Locale;
-}
-
+interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = layoutText[locale];
 const data = contentFor(Astro.locals, locale);
-const institutionalLinks = data.fromCms ? data.institutions.map(item => ({ label: item.name, href: item.website })) : [
-	{ label: 'ENMV', href: 'https://uma.rnu.tn/fr/university-establishments' },
-	{ label: 'ENVF', href: 'https://envf.fr/' },
-	{ label: 'ENVT', href: 'https://envt.fr/' },
-	locale === 'fr'
-		? { label: 'OMSA', href: 'https://www.woah.org/fr/accueil/' }
-		: { label: 'WOAH', href: 'https://www.woah.org/en/home/' },
-];
+const projectEmail = data.contactInformation.find(item => !item.institution && item.email)?.email;
+const institutionalLinks = data.institutions.flatMap(item => item.website ? [{ label: item.acronym ?? item.name, href: item.website }] : []);
+const legalLinks = legalSections.filter(item => data.pages.has(item.key));
+const year = new Date().getUTCFullYear();
+const linkClass = 'tap-target inline-flex items-center text-sm underline underline-offset-4 hover:decoration-2';
 ---
 
-<footer class="bg-primary text-surface [&_a:focus-visible]:outline-surface [&_a:focus-visible]:shadow-none">
-	<Container class="editorial-grid py-block lg:py-10">
-		<div class="min-w-0 md:col-span-4">
-			<a href={localizedPath(locale)} class="tap-target inline-flex items-center font-editorial text-3xl tracking-tight underline-offset-4 hover:underline">ENMV–ENVF</a>
-			<p class="text-sm text-tint">{text.projectType}</p>
+<footer class="bg-[#142f28] text-surface [&_a:focus-visible]:outline-surface [&_a:focus-visible]:shadow-none">
+	<Container class="py-block">
+		<div class="grid gap-6 md:grid-cols-3">
+			<div class="min-w-0">
+				<a href={localizedPath(locale)} class="tap-target inline-flex items-center font-editorial text-2xl underline-offset-4 hover:underline">
+					{projectName[locale]}
+				</a>
+				<p class="text-sm text-tint">{projectPeriod}</p>
+				{data.settings?.footer && <p class="mt-2 whitespace-pre-line text-sm text-tint">{data.settings.footer}</p>}
+			</div>
+			<nav aria-labelledby="footer-navigation">
+				<h2 id="footer-navigation" class="editorial-label">{locale === 'fr' ? 'Navigation' : 'Site navigation'}</h2>
+				<ul class="grid sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+					{sections.filter(section => section !== contact).map(section => <li><a href={localizedPath(locale, section[locale].slug)} class={linkClass}>{section[locale].label}</a></li>)}
+				</ul>
+			</nav>
+			<div class="min-w-0">
+				<h2 class="editorial-label">{locale === 'fr' ? 'Contact et partenaires' : 'Contact and partners'}</h2>
+				{projectEmail ? <a class={linkClass + ' wrap-anywhere'} href={'mailto:' + projectEmail}>{projectEmail}</a>
+					: <a class={linkClass} href={localizedPath(locale, contact[locale].slug)}>{contact[locale].label}</a>}
+				{institutionalLinks.length > 0 && <ul aria-label={text.institutionalLinks} class="flex flex-wrap gap-x-4">
+					{institutionalLinks.map(({ label, href }) => <li><a {href} class={linkClass}>{label}</a></li>)}
+				</ul>}
+			</div>
 		</div>
-		<nav aria-labelledby="institutional-links-heading" class="min-w-0 md:col-span-5">
-			<h2 id="institutional-links-heading" class="editorial-label">{text.institutionalLinks}</h2>
-			<ul class="mt-1 flex flex-wrap gap-x-grid" role="list">
-				{institutionalLinks.map(({ label, href }) => (
-					<li>
-						<a href={href} class="tap-target interactive-color inline-flex items-center text-sm underline underline-offset-4 hover:text-surface/90 hover:decoration-2">
-							{label}
-						</a>
-					</li>
-				))}
-			</ul>
-		</nav>
-		<div class="border-t border-surface/30 pt-4 md:col-span-3 md:border-t-0 md:pt-0">
-			<h2 class="editorial-label">{text.legalNotice}</h2>
-			<p class="mt-2 whitespace-pre-line text-sm text-tint">{data.settings?.footer ?? text.legalPlaceholder}</p>
-			<a href={localizedPath(locale, contact[locale].slug)} class="tap-target inline-flex items-center text-sm underline underline-offset-4 hover:decoration-2">{contact[locale].label}</a>
+		<div class="mt-5 flex flex-wrap items-center gap-x-4 border-t border-surface/30 pt-2">
+			<p class="text-sm text-tint">© {year} · {projectName[locale]}</p>
+			{legalLinks.map(item => <a class={linkClass} href={localizedPath(locale, item[locale].slug)}>{item[locale].label}</a>)}
 		</div>
 	</Container>
 </footer>

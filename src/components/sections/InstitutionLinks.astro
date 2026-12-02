@@ -1,18 +1,23 @@
 ---
 import { contentFor } from '../../lib/cms/content';
 import type { Locale } from '../../i18n/navigation';
+import type { Institution } from '../../types/institutional';
 import EditorialLink from '../ui/EditorialLink.astro';
 
-interface Props { locale: Locale }
+interface Props { locale: Locale; items?: readonly Institution[] }
 const { locale } = Astro.props;
-const { institutions } = contentFor(Astro.locals, locale);
+const items = Astro.props.items ?? contentFor(Astro.locals, locale).institutions.filter(item => item.website);
 ---
 
 <ul class="grid gap-x-grid sm:grid-cols-2" role="list">
-	{institutions.map((institution) => (
-		<li class="flex min-w-0 flex-wrap items-center justify-between gap-x-4 border-b border-divider py-1">
-			<EditorialLink href={institution.website}>{institution.name}</EditorialLink>
-			<span class="text-sm text-muted">{institution.country[locale]}</span>
+	{items.map((institution) => (
+		<li class="min-w-0 border-b border-divider py-3">
+			{institution.logo && <img src={institution.logo.src} width={institution.logo.width} height={institution.logo.height}
+				alt={institution.acronym ?? institution.name} loading="lazy" class="mb-2 max-h-12 w-auto object-contain" />}
+			{institution.website ? <EditorialLink href={institution.website}>{institution.name}</EditorialLink>
+				: <h3 class="font-bold text-primary">{institution.name}</h3>}
+			{institution.country[locale] && <p class="text-sm text-muted">{institution.country[locale]}</p>}
+			{institution.description && <p class="text-sm text-muted">{institution.description}</p>}
 		</li>
 	))}
 </ul>

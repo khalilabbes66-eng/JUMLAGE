@@ -1,13 +1,15 @@
 ---
 import { contentFor } from '../../lib/cms/content';
 import { institutionalText } from '../../i18n/institutional';
-import { localizedPath, workProgramme, type Locale } from '../../i18n/navigation';
+import { communicationAndMedia, localizedPath, workProgramme, type Locale } from '../../i18n/navigation';
 import { alternateLocale, packagePath, relatedEntries } from '../../lib/institutional';
 import type { WorkPackage } from '../../types/institutional';
 import ActivityItem from '../sections/ActivityItem.astro';
 import RelatedEntries from '../sections/RelatedEntries.astro';
+import TeamDirectory from '../sections/TeamDirectory.astro';
 import WorkPackageCard from '../sections/WorkPackageCard.astro';
 import EditorialPanel from '../ui/EditorialPanel.astro';
+import EditorialLink from '../ui/EditorialLink.astro';
 import InstitutionalPage from './InstitutionalPage.astro';
 
 interface Props { locale: Locale; item?: WorkPackage }
@@ -17,6 +19,8 @@ const parent = workProgramme[locale];
 const data = contentFor(Astro.locals, locale);
 const programme = data.programme;
 const related = item && relatedEntries(locale, data, { workPackage: item.id, articleIds: item.relatedArticleIds, resourceIds: item.relatedResourceIds });
+const relatedMedia = item ? data.media.filter(media => (media.kind !== 'gallery' || media.photos.length > 0) &&
+	(media.workPackages?.includes(item.id) || related?.articles.some(article => article.relatedMediaIds?.includes(media.id)))) : [];
 ---
 
 <InstitutionalPage
@@ -29,13 +33,15 @@ const related = item && relatedEntries(locale, data, { workPackage: item.id, art
 >
 	{item ? (
 		<>
-			{!data.fromCms && item.id === 'wp2' && (
+			{item.fundingScope && (
 				<aside aria-labelledby="funding-scope" class="border-s-2 border-accent bg-canvas p-4">
 					<h2 id="funding-scope" class="font-extrabold text-primary">{text.fundingTitle}</h2>
-					<p class="mt-2">{text.fundingText}</p>
-					<p class="mt-2 text-sm text-muted">{text.fundingPending}</p>
+					<p class="mt-2 whitespace-pre-line">{item.fundingScope}</p>
 				</aside>
 			)}
+			{item.leaderIds?.length ? <EditorialPanel id="leaders" heading={text.coordinators}>
+				<TeamDirectory {locale} people={data.people.filter(person => item.leaderIds?.includes(person.id))} />
+			</EditorialPanel> : null}
 			{item.focus && (
 				<EditorialPanel id="focus" heading={text.focus}>
 					<ul class="grid gap-grid sm:grid-cols-3" role="list">
@@ -49,6 +55,11 @@ const related = item && relatedEntries(locale, data, { workPackage: item.id, art
 				</ol>
 				{related && <RelatedEntries {locale} {...related} />}
 			</EditorialPanel>
+			{relatedMedia.length > 0 && <EditorialPanel id="media" heading={communicationAndMedia[locale].label}>
+				<ul>{relatedMedia.map(media => <li><EditorialLink href={localizedPath(locale, communicationAndMedia[locale].slug) + '#media-' + media.id}>
+					{media.title}
+				</EditorialLink></li>)}</ul>
+			</EditorialPanel>}
 		</>
 	) : (
 		<ul class="grid gap-x-grid md:grid-cols-3" role="list">

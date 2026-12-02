@@ -1,14 +1,12 @@
 ---
-import { Image } from 'astro:assets';
 import { contentFor } from '../../lib/cms/content';
 import { getKeyFigures, homepageText, projectPeriod } from '../../i18n/homepage';
 import {
-	home, layoutText, localizedPath, newsAndEvents, partners, project, resultsAndResources,
+	home, localizedPath, newsAndEvents, project, projectName, resultsAndResources,
 	sections, workProgramme, type Locale,
 } from '../../i18n/navigation';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { articlePath, formatDate, publicArticles, publicResources, resultTopics, topicPath } from '../../lib/institutional';
-import AboutSection from '../sections/AboutSection.astro';
 import HeroSection from '../sections/HeroSection.astro';
 import KeyFigures from '../sections/KeyFigures.astro';
 import LatestNewsSection from '../sections/LatestNewsSection.astro';
@@ -24,61 +22,44 @@ interface Props {
 const { locale } = Astro.props;
 const text = homepageText[locale];
 const data = contentFor(Astro.locals, locale);
-const heroPhoto = import.meta.env.DEV && !data.fromCms ?
-	(await import('../../assets/WhatsApp Image 2026-11-25 at 15.14.23.jpeg')).default : undefined;
 const page = data.pages.get('home');
 const programme = data.programme;
 const description = data.fromCms ? page?.description ?? '' : text.aboutDescription;
-const about = data.fromCms ? page?.body ?? page?.description : text.aboutDescription;
-const hasResources = publicResources(data.resources).some((item) => item.language === locale || item.language === 'multilingual');
+const resources = publicResources(data.resources).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).slice(0, 3);
 const library = resultTopics.find((topic) => topic.id === 'library');
 const latestNews = publicArticles(locale, data.articles).slice(0, 3).map((article) => ({
 	title: article.title,
 	href: articlePath(article),
 	summary: article.summary,
+	image: article.featuredImage,
 	date: { iso: article.publicationDate, label: formatDate(article.publicationDate, locale) },
 }));
 ---
 
 <BaseLayout {locale} title={page?.title ?? home[locale].label} {description}>
 	<HeroSection
-		heading={page?.title ?? 'ENMV–ENVF'}
-		kicker={layoutText[locale].projectType}
+		heading={page?.title ?? projectName[locale]}
+		kicker={page?.title ? projectName[locale] : ''}
 		description={data.fromCms ? description : text.heroDescription}
-		period={data.fromCms ? '' : projectPeriod}
-		countries={data.fromCms ? '' : text.countries}
-		theme={text.theme}
+		introduction={page?.body}
+		period={projectPeriod}
 		href={localizedPath(locale, project[locale].slug)}
 		linkLabel={text.exploreProject}
-		showMedia={Boolean(page?.image || heroPhoto)}
+		showMedia={Boolean(page?.image)}
 	>
 		<Fragment slot="media">
-			{page?.image ? <img src={page.image.src} width={page.image.width} height={page.image.height} alt={page.image.alt}
-				fetchpriority="high" class="block aspect-video w-full rounded-2xl object-cover object-[58%_50%] shadow-sm md:aspect-[2.1]" /> : heroPhoto && <Image
-			src={heroPhoto}
-			alt={text.heroPhotoAlt}
-			format="webp"
-			widths={[360, 480, 640, 768, 960, 1280]}
-			sizes="(min-width: 89rem) 60rem, (min-width: 64rem) 67vw, (min-width: 48rem) 58vw, 140vw"
-			priority
-			class="block aspect-video w-full rounded-2xl object-cover object-[58%_50%] shadow-sm md:aspect-[2.1]"
-			/>}
+			{page?.image && <img src={page.image.src} width={page.image.width} height={page.image.height} alt={page.image.alt}
+				fetchpriority="high" class="block h-auto w-full rounded-2xl shadow-sm" />}
 		</Fragment>
 	</HeroSection>
-	{!data.fromCms && <KeyFigures heading={text.figures} figures={getKeyFigures(locale)} />}
-	{about && <AboutSection
-		heading={text.aboutHeading}
-		description={about}
-		href={localizedPath(locale, partners[locale].slug)}
-		linkLabel={text.partnersLink}
-	/>}
-	<WorkPackagesSection
+	<KeyFigures heading={text.figures} figures={getKeyFigures(locale)} />
+	{programme.length > 0 && <WorkPackagesSection
 		heading={text.workPackages}
 		{locale}
 		packages={programme}
 		href={localizedPath(locale, workProgramme[locale].slug)}
 		linkLabel={text.programmeLink}
-	/>
+	/>}
 	<Section class="border-t border-divider bg-surface">
 		<div class="editorial-grid lg:gap-x-12">
 			<LatestNewsSection
@@ -90,7 +71,9 @@ const latestNews = publicArticles(locale, data.articles).slice(0, 3).map((articl
 			/>
 			<ResourcesSection
 				heading={text.resources}
-				emptyMessage={hasResources ? undefined : text.resourcesEmpty}
+				emptyMessage={resources.length ? undefined : text.resourcesEmpty}
+				{resources}
+				{locale}
 				href={localizedPath(locale, resultsAndResources[locale].slug)}
 				linkLabel={text.resourcesLink}
 				library={library && { href: topicPath(locale, library), label: library[locale].title }}

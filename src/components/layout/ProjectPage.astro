@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import { workPackages } from '../../i18n/homepage';
 import { contentFor } from '../../lib/cms/content';
 import type { ImageAsset } from '../../types/institutional';
@@ -19,8 +18,6 @@ interface Props {
 const { locale } = Astro.props;
 const page = projectPageCopy[locale];
 const data = contentFor(Astro.locals, locale);
-const projectPhoto = import.meta.env.DEV && !data.fromCms ?
-	(await import('../../assets/WhatsApp Image 2026-11-25 at 15.16.03.jpeg')).default : undefined;
 const record = data.pages.get('project');
 const title = record?.title ?? page.title;
 const intro = data.fromCms ? record?.description ?? '' : page.intro;
@@ -66,18 +63,6 @@ const sections = projectSectionOrder.flatMap<{ id: string; heading: string; para
 					>
 						{image && <img slot="media" src={image.src} width={image.width} height={image.height} alt={image.alt}
 							loading="lazy" class="block aspect-[4/5] w-full rounded-2xl object-cover shadow-sm" />}
-						{projectPhoto && id === 'overview' && (
-							<Image
-								slot="media"
-								src={projectPhoto}
-								alt={page.overviewPhotoAlt}
-								format="webp"
-								widths={[224, 288, 320, 366]}
-								sizes="(min-width: 80rem) 20rem, (min-width: 64rem) 18rem, (min-width: 40rem) 14rem, (min-width: 23rem) 20rem, 90vw"
-								loading="lazy"
-								class="block aspect-[4/5] w-full rounded-2xl object-cover object-[50%_30%] shadow-sm"
-							/>
-						)}
 						{!data.fromCms && id === 'methodology' && (
 							<ol class="divide-y divide-divider border-y border-divider" role="list">
 								{workPackages.map((item) => (

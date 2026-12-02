@@ -1,9 +1,11 @@
 import type { Locale } from './navigation';
+import type { ImageAsset } from '../types/institutional';
 
 export interface NewsEntry {
 	title: string;
 	href: string;
 	summary?: string;
+	image?: ImageAsset;
 	date?: { iso: string; label: string };
 }
 

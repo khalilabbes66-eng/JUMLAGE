@@ -15,7 +15,7 @@ const { locale } = Astro.props;
 const text = institutionalText[locale];
 const data = contentFor(Astro.locals, locale);
 const articles = publicArticles(locale, data.articles);
-const resources = publicResources(data.resources).filter(item => item.language === locale || item.language === 'multilingual');
+const resources = publicResources(data.resources);
 
 function sourceLink(item: Extract<Media, { kind: 'press' | 'communication' }>) {
 	const source = item.source;
@@ -57,7 +57,7 @@ const sections = (['gallery', 'video', 'press', 'communication'] as const).map((
 			{items.length > 0 ? (
 				<ul class="grid gap-grid lg:grid-cols-2" role="list">
 					{items.map(({ item, href }) => (
-						<li class:list={['min-w-0', item.kind === 'gallery' && 'lg:col-span-2']}>
+						<li id={'media-' + item.id} class:list={['min-w-0 scroll-mt-4', item.kind === 'gallery' && 'lg:col-span-2']}>
 							{item.kind === 'press'
 								? href && <PressCard {locale} {item} {href} />
 								: <MediaCard {locale} {item} {href} />}

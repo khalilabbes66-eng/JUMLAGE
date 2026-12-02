@@ -16,8 +16,7 @@ const itemClass = 'tap-target inline-flex items-center justify-center px-1.5 tex
 			<li>
 				{language === locale ? (
 					<span lang={language} aria-current="true" class:list={[itemClass, 'text-primary underline decoration-accent decoration-2 underline-offset-5 forced-colors:decoration-current']}>
-						<span aria-hidden="true" class="uppercase sm:hidden">{language}</span>
-						<span class="sr-only sm:not-sr-only">{languageNames[language]}</span>
+						{languageNames[language]}
 					</span>
 				) : (
 					<a
@@ -25,8 +24,7 @@ const itemClass = 'tap-target inline-flex items-center justify-center px-1.5 tex
 						hreflang={language}
 						class:list={[itemClass, 'interactive-color text-muted underline-offset-5 hover:bg-surface hover:text-primary hover:underline active:bg-primary/10']}
 					>
-						<span aria-hidden="true" class="uppercase sm:hidden">{language}</span>
-						<span lang={language} class="sr-only sm:not-sr-only">{languageNames[language]}</span>
+						<span lang={language}>{languageNames[language]}</span>
 						{!alternatePath && <span class="sr-only"> ({layoutText[locale].languageHome[language]})</span>}
 					</a>
 				)}

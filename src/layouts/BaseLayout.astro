@@ -33,12 +33,16 @@ const equivalentPath = alternatePath === undefined && section
 		<title>{title} | {siteName}</title>
 		{description && <meta name="description" content={description} />}
 		{equivalentPath && <link rel="alternate" hreflang={otherLocale} href={equivalentPath} />}
+		{Astro.locals.preview && <meta name="robots" content="noindex, nofollow" />}
 	</head>
 	<body class="flex min-h-screen flex-col">
 		<a href="#main-content" class="sr-only z-10 rounded-panel border border-primary bg-surface px-4 py-3 font-semibold text-primary focus:not-sr-only focus:absolute focus:inset-s-3 focus:top-3">
 			{text.skipLink}
 		</a>
 		<Header locale={locale} alternatePath={equivalentPath} />
+		{Astro.locals.preview && <p class="bg-primary px-4 py-2 text-center text-sm text-surface">
+			{locale === 'fr' ? 'Prévisualisation privée · Contenu de travail' : 'Private preview · Draft content'}
+		</p>}
 		<main id="main-content" tabindex="-1" class="min-w-0 grow">
 			<slot />
 		</main>

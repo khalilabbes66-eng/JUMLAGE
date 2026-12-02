@@ -1,5 +1,5 @@
 ---
-import { layoutText, localizedPath, type Locale } from '../../i18n/navigation';
+import { layoutText, localizedPath, projectName, type Locale } from '../../i18n/navigation';
 import Container from '../ui/Container.astro';
 import InstitutionalBanner from './InstitutionalBanner.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -23,7 +23,7 @@ const { locale, alternatePath } = Astro.props;
 	</div>
 	<Container class="relative flex items-center justify-between gap-3 py-3 lg:py-5">
 		<a href={localizedPath(locale)} class="tap-target inline-flex max-w-full flex-col justify-center text-primary underline-offset-4 hover:underline">
-			<span class="font-editorial text-masthead tracking-tight">ENMV–ENVF</span>
+			<span class="font-editorial text-masthead tracking-tight">{projectName[locale]}</span>
 			<span class="editorial-label mt-1 text-muted">{layoutText[locale].projectType}</span>
 		</a>
 		<Navigation locale={locale} class="hidden lg:block" />

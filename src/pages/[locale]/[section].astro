@@ -1,5 +1,8 @@
 ---
 import ContactPage from '../../components/layout/ContactPage.astro';
+import InstitutionalPage from '../../components/layout/InstitutionalPage.astro';
+import { contentFor } from '../../lib/cms/content';
+import { alternateLocale } from '../../lib/institutional';
 import MediaPage from '../../components/layout/MediaPage.astro';
 import NewsPage from '../../components/layout/NewsPage.astro';
 import PartnersPage from '../../components/layout/PartnersPage.astro';
@@ -9,7 +12,7 @@ import ResultsPage from '../../components/layout/ResultsPage.astro';
 import Button from '../../components/ui/Button.astro';
 import Card from '../../components/ui/Card.astro';
 import {
-	communicationAndMedia, contact, layoutText, locales, localizedPath, newsAndEvents, partners,
+	communicationAndMedia, contact, layoutText, legalSections, locales, localizedPath, newsAndEvents, partners,
 	project, resultsAndResources, sections, workProgramme,
 } from '../../i18n/navigation';
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
@@ -28,10 +31,16 @@ const pages = new Map([
 	[contact[locale].slug, ContactPage],
 ]);
 const Page = pages.get(Astro.params.section ?? '');
-if (!Page) Astro.response.status = 404;
+const legal = legalSections.find(item => item[locale].slug === Astro.params.section);
+const legalPage = legal && contentFor(Astro.locals, locale).pages.get(legal.key);
+const other = alternateLocale(locale);
+const legalAlternate = legal && contentFor(Astro.locals, other).pages.has(legal.key) ? localizedPath(other, legal[other].slug) : null;
+if (!Page && !legalPage) Astro.response.status = 404;
 ---
 
-{Page ? (
+{legal && legalPage ? (
+	<InstitutionalPage {locale} title={legal[locale].label} description="" pageKey={legal.key} alternatePath={legalAlternate} />
+) : Page ? (
 	<Page {locale} />
 ) : (
 	<EditorialLayout {locale} title={label}>

@@ -2,7 +2,7 @@ import { convert } from 'html-to-text';
 import * as bundled from '../../content/institutional';
 import { locales, sections, type Locale } from '../../i18n/navigation';
 import type {
-  Activity, Article, ContactInformation, ImageAsset, Institution, Media, Person, Resource, WorkPackage,
+  Activity, Article, ContactInformation, GovernanceMembership, ImageAsset, Institution, Media, Person, Resource, WorkPackage,
 } from '../../types/institutional';
 
 type Row = {
@@ -13,7 +13,8 @@ type Row = {
   title: string;
   [field: string]: string | null | undefined;
 };
-type Link = { relation: string; source_translation_id: string; target_translation_id: string };
+type Link = { relation: string; source_translation_id: string; target_translation_id: string;
+  assignment?: string; role_name?: string; representation_translation_id?: string };
 type File = { asset_id: string; language_code: Locale; type: string; width: number; height: number; credit?: string };
 type GalleryEntry = { media_translation_id: string; asset_id: string; alt_text: string; caption?: string };
 export type CmsPayload = { rows: Row[]; links: Link[]; gallery: GalleryEntry[]; files: File[] };
@@ -25,6 +26,7 @@ export type SiteContent = {
   institutions: readonly Institution[];
   people: readonly Person[];
   committees: readonly { id: string; title?: string }[];
+  governance: readonly GovernanceMembership[];
   programme: readonly WorkPackage[];
   contactInformation: readonly ContactInformation[];
   pages: ReadonlyMap<string, PageCopy>;
@@ -34,10 +36,10 @@ export type SiteContent = {
 export type CmsRequest = { content?: Record<Locale, SiteContent>; unavailable?: boolean };
 
 const local: SiteContent = {
-  ...bundled, pages: new Map(), committees: [{ id: 'restricted' }, { id: 'extended' }], fromCms: false,
+  ...bundled, pages: new Map(), governance: [], committees: [{ id: 'restricted' }, { id: 'extended' }], fromCms: false,
 };
 const empty: SiteContent = {
-  articles: [], resources: [], media: [], institutions: [], people: [], committees: [], programme: [],
+  articles: [], resources: [], media: [], institutions: [], people: [], committees: [], programme: [], governance: [],
   contactInformation: [], pages: new Map(), fromCms: true,
 };
 const publicStatus = { publicationStatus: 'published', authorizationStatus: 'authorized' } as const;
@@ -57,6 +59,7 @@ const plain = (html?: string | null) => html ? convert(html, { wordwrap: false, 
 ] }).trim() || undefined : undefined;
 const localized = (value = '') => ({ fr: value, en: value });
 const cleanDate = (value?: string | null) => value?.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+const email = (value?: string | null) => value && /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/u.test(value) ? value : undefined;
 
 function https(value?: string | null) {
   if (!value || !URL.canParse(value)) return undefined;
@@ -122,7 +125,17 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
   function workLinks(row: Row) {
     const activity = find('activities', row, row.activity_id);
     const wp = find('work_packages', row, activity?.work_package_id ?? row.work_package_id);
-    return { workPackage: wp?.key ?? undefined, activity: activity?.key ?? undefined };
+    const activities = [...new Set([...children(row, row.collection + '_activities'), ...(activity ? [activity] : [])])];
+    const packages = [
+      ...children(row, row.collection + '_work_packages'),
+      ...activities.flatMap(item => find('work_packages', row, item.work_package_id) ?? []),
+      ...(wp ? [wp] : []),
+    ];
+    return {
+      workPackage: wp?.key ?? undefined, activity: activity?.key ?? undefined,
+      workPackages: [...new Set(packages.flatMap(item => item.key ?? []))],
+      activities: [...new Set(activities.flatMap(item => item.key ?? []))],
+    };
   }
   function pageContent(row: Row): PageCopy {
     return { title: row.title, description: row.description ?? '', body: plain(row.body), image: image(row) };
@@ -137,8 +150,12 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
     const categoryRow = categories[0];
     const category = resourceCategories.find(value => value === categoryRow?.key) ?? 'publications';
     const topic = resultTopics.find(value => categories.some(c => c.key === value));
-    return [{ ...publicStatus, id: row.translation_id, language: locale, title: row.title,
-      summary: row.description ?? '', authors: [], date: cleanDate(row.document_date), version: row.version_label ?? undefined,
+    const language = row.document_language === 'fr' || row.document_language === 'en' || row.document_language === 'multilingual'
+      ? row.document_language : locale;
+    return [{ ...publicStatus, id: row.translation_id, language, title: row.title,
+      summary: row.description ?? '', authors: row.authors?.split(/\r?\n/).map(author => author.trim()).filter(Boolean) ?? [],
+      format: asset?.type === 'application/pdf' ? 'PDF' : undefined,
+      date: cleanDate(row.document_date), version: row.version_label ?? undefined,
       ...workLinks(row), category, categoryLabel: categoryRow?.title, topic,
       access: { type: row.access_mode === 'download' || row.access_mode === 'external' ? row.access_mode : 'consultation', href } }];
   }));
@@ -163,42 +180,67 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
       gallery: relatedMedia.flatMap(item => (item.kind === 'image' ? [image(item, item.asset_id, item.alt_text, item.caption)] : mediaPhotos(item)))
         .filter((item): item is ImageAsset => Boolean(item)),
       relatedResourceIds: children(row, 'articles_resources').map(item => item.translation_id),
+      relatedMediaIds: relatedMedia.map(item => item.translation_id),
     }];
   }));
 
   function content(locale: Locale): SiteContent {
-    const institutions = rows(locale, 'institutions').flatMap((row): Institution[] => {
-      const website = https(row.website_url);
-      return website ? [{ id: row.parent_id, name: row.title,
-        country: localized(row.country_name ?? ''), website }] : [];
-    });
-    const committees = rows(locale, 'committees').map(row => ({ id: row.key ?? row.parent_id, title: row.title }));
+    const institutions = rows(locale, 'institutions').map((row): Institution => ({
+      id: row.parent_id, key: row.key ?? undefined, acronym: row.acronym ?? undefined, name: row.title,
+      country: localized(row.country_name ?? ''), website: https(row.website_url) ?? bundled.officialInstitutionWebsite(row.key ?? '', locale),
+      partnerSchool: String(row.is_partner_school) === 'true', logo: image(row), description: row.description ?? undefined,
+    }));
+    const committees = rows(locale, 'committees').filter(row => !['team','coordination'].includes(row.key ?? ''))
+      .map(row => ({ id: row.key ?? row.parent_id, title: row.title }));
+    const governance = rows(locale, 'committees').flatMap((row): GovernanceMembership[] =>
+      (outgoing.get('committee_members:' + row.translation_id) ?? []).flatMap(link => {
+        const person = byId.get(link.target_translation_id);
+        if (!person || person.language_code !== locale) return [];
+        const representation = link.representation_translation_id && byId.get(link.representation_translation_id);
+        return [{ group: row.key ?? row.parent_id, personId: person.parent_id,
+          institutionId: representation ? representation.parent_id : undefined, role: link.role_name ?? undefined }];
+      }));
     const people = rows(locale, 'people').map((row): Person => {
-      const portrait = image(row);
+      const portrait = image(row, row.portrait_id) ?? image(row);
+      const memberships = governance.filter(link => link.personId === row.parent_id);
+      const assignments: Person['assignments'][number][] = [];
+      if (memberships.some(link => link.group === 'team')) assignments.push('twinning-team');
+      if (memberships.some(link => link.group === 'coordination')) assignments.push('coordination');
+      if (incoming.get('people_work_packages:' + row.translation_id)?.some(link => link.assignment === 'coordinator')) {
+        assignments.push('work-package-coordinator');
+      }
       return {
         ...publicStatus, id: row.parent_id, fullName: row.full_name ?? row.title,
         institution: find('institutions', row, row.institution_id)?.parent_id ?? '',
         portrait: portrait && { [locale]: portrait },
-        academicTitle: localized(row.academic_title ?? ''), discipline: localized(row.discipline ?? ''), expertise: localized(row.expertise ?? ''),
-        institutionalRole: localized(row.title),
+        academicTitle: localized(row.academic_title ?? ''), grade: localized(row.grade ?? ''),
+        discipline: localized(row.discipline ?? ''), expertise: localized(row.expertise ?? ''),
+        professionalEmail: email(row.professional_email),
         workPackages: parents(row, 'people_work_packages').map(item => item.key ?? item.parent_id),
-        committees: parents(row, 'committee_members').map(item => item.key ?? item.parent_id),
-        assignments: ['twinning-team'],
+        committees: [...new Set(memberships.map(item => item.group).filter(group => !['team','coordination'].includes(group)))],
+        assignments,
       };
     });
     const programme = rows(locale, 'work_packages').map((row): WorkPackage => {
       const id = row.key ?? row.parent_id;
       const activities = rows(locale, 'activities').filter(item => item.work_package_id === row.parent_id)
         .map((item): Activity => ({ id: item.key ?? item.parent_id, title: localized(item.title), description: plain(item.body) ?? item.description ?? undefined }));
-      return { id, code: id.toUpperCase(), title: localized(row.title), description: plain(row.body) ?? row.description ?? undefined, activities };
-    });
+      const leaderIds = (outgoing.get('people_work_packages:' + row.translation_id) ?? [])
+        .filter(link => link.assignment === 'coordinator').flatMap(link => {
+          const person = byId.get(link.target_translation_id);
+          return person?.language_code === locale ? [person.parent_id] : [];
+        });
+      return { id, code: id.toUpperCase(), title: localized(row.title), description: row.description ?? plain(row.body),
+        fundingScope: row.funding_scope ?? undefined, leaderIds, activities };
+    }).sort((a, b) => a.code.localeCompare(b.code, locale, { numeric: true }));
     const contactInformation = rows(locale, 'contact_information').map((row): ContactInformation => ({
       ...publicStatus, id: row.parent_id, label: localized(row.title),
-      institution: find('institutions', row, row.institution_id)?.parent_id,
-      email: row.email ?? undefined, telephone: row.phone ?? undefined, address: row.address?.split(/\r?\n/).filter(Boolean),
+      institution: row.institution_id ?? undefined,
+      email: email(row.email), telephone: row.phone ?? undefined, address: row.address?.split(/\r?\n/).filter(Boolean),
     }));
     const media = rows(locale, 'media').flatMap((row): Media[] => {
-      const core = { ...publicStatus, id: row.translation_id, language: locale, title: row.title, summary: row.description ?? undefined };
+      const core = { ...publicStatus, id: row.translation_id, language: locale, title: row.title, summary: row.description ?? undefined,
+        workPackages: workLinks(row).workPackages };
       const asset = file(row);
       const href = https(row.external_url) ?? (asset ? filePath(asset) : undefined);
       switch (row.kind) {
@@ -215,7 +257,7 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
     });
     const pages = new Map(rows(locale, 'pages').map(row => [row.key ?? '', pageContent(row)]));
     const settings = rows(locale, 'site_settings')[0];
-    return { fromCms: true, articles, resources, media, institutions, people, programme, committees, contactInformation, pages,
+    return { fromCms: true, articles, resources, media, institutions, people, programme, committees, governance, contactInformation, pages,
       settings: settings && { title: settings.title, footer: settings.footer_text ?? plain(settings.body) } };
   }
 

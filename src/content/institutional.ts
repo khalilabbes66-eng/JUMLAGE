@@ -18,6 +18,12 @@ export const woah = {
 	en: { name: 'World Organisation for Animal Health (WOAH)', website: 'https://www.woah.org/en/home/' },
 };
 
+export function officialInstitutionWebsite(key: string, locale: keyof typeof woah): string | undefined {
+	if (key === 'omsa') return woah[locale].website;
+	if (key === 'envf') return 'https://envf.fr/';
+	return institutions.find(item => item.id === (key === 'vetagro-sup' ? 'vetagro' : key))?.website;
+}
+
 const [wp1, wp2, wp3] = homepageWorkPackages;
 export const programme: readonly WorkPackage[] = [
 	{

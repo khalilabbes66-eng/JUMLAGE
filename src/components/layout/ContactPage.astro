@@ -4,6 +4,7 @@ import { institutionalText } from '../../i18n/institutional';
 import { contact, type Locale } from '../../i18n/navigation';
 import { isPublic } from '../../lib/institutional';
 import InstitutionLinks from '../sections/InstitutionLinks.astro';
+import TeamDirectory from '../sections/TeamDirectory.astro';
 import EditorialPanel from '../ui/EditorialPanel.astro';
 import EmptyState from '../ui/EmptyState.astro';
 import InstitutionalPage from './InstitutionalPage.astro';
@@ -11,19 +12,22 @@ import InstitutionalPage from './InstitutionalPage.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = institutionalText[locale];
-const { contactInformation, institutions } = contentFor(Astro.locals, locale);
+const { contactInformation, institutions, people, governance, pages } = contentFor(Astro.locals, locale);
 const contacts = contactInformation.filter(isPublic);
 const contactSections = [
 	{ id: 'general-contact', heading: text.generalContact, records: contacts.filter((item) => !item.institution) },
 	{ id: 'institutional-contacts', heading: text.institutionalContact, records: contacts.filter((item) => item.institution) },
 ];
 const partnerWebsites = { id: 'partner-websites', heading: text.partnerLinks, records: undefined };
-const contents = contacts.length ? [...contactSections, partnerWebsites] : [partnerWebsites, ...contactSections];
+const contents = [partnerWebsites, ...contactSections];
+const coordinators = governance.filter(item => item.group === 'coordination');
 ---
 
 <InstitutionalPage {locale} title={contact[locale].label} description={text.contactIntro} {contents}>
 	{contents.map(({ id, heading, records }) => (
 		<EditorialPanel {id} {heading}>
+			{id === 'general-contact' && pages.get('contact-general')?.body &&
+				<p class="mb-4 whitespace-pre-line">{pages.get('contact-general')?.body}</p>}
 			{!records ? <InstitutionLinks {locale} /> : records.length === 0 ? (
 				<EmptyState label={text.pending} message={text.contactPending} />
 			) : (
@@ -41,6 +45,9 @@ const contents = contacts.length ? [...contactSections, partnerWebsites] : [part
 					))}
 				</ul>
 			)}
+			{id === 'institutional-contacts' && coordinators.length > 0 && <div class="mt-5">
+				<TeamDirectory {locale} {people} memberships={coordinators} />
+			</div>}
 		</EditorialPanel>
 	))}
 </InstitutionalPage>

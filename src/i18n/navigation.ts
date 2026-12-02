@@ -2,10 +2,11 @@ export const locales = ['fr', 'en'] as const;
 export type Locale = (typeof locales)[number];
 
 export const languageNames = { fr: 'Français', en: 'English' };
+export const projectName = { fr: 'JUMELAGE OMSA–ENMV–ENVF', en: 'WOAH–ENMV–ENVF' };
 
 export const layoutText = {
 	fr: {
-		siteName: 'Projet de jumelage ENMV–ENVF',
+		siteName: projectName.fr,
 		projectType: 'Projet de jumelage',
 		publications: 'Actualités et ressources',
 		sectionEmpty: 'Aucun contenu n’a encore été publié dans cette rubrique.',
@@ -21,7 +22,7 @@ export const layoutText = {
 		languageHome: { fr: 'Accueil en français', en: 'Accueil en anglais' },
 	},
 	en: {
-		siteName: 'ENMV–ENVF Twinning Project',
+		siteName: projectName.en,
 		projectType: 'Twinning Project',
 		publications: 'News and resources',
 		sectionEmpty: 'No content has been published in this section yet.',
@@ -44,8 +45,8 @@ export const home = {
 };
 
 export const project = {
-	fr: { slug: 'projet', label: 'Projet' },
-	en: { slug: 'project', label: 'Project' },
+	fr: { slug: 'projet', label: 'Présentation du projet' },
+	en: { slug: 'project', label: 'About the Project' },
 };
 
 export const partners = {
@@ -89,6 +90,10 @@ export const contact = {
 export const sections = [...projectSections, ...publicationSections, contact];
 
 export const navigation = [home, ...sections];
+export const legalSections = [
+	{ key: 'legal-notice', fr: { slug: 'mentions-legales', label: 'Mentions légales' }, en: { slug: 'legal-notice', label: 'Legal notice' } },
+	{ key: 'privacy-policy', fr: { slug: 'confidentialite', label: 'Politique de confidentialité' }, en: { slug: 'privacy-policy', label: 'Privacy policy' } },
+] as const;
 
 export function localizedPath(locale: Locale, slug = '') {
 	return slug ? `/${locale}/${slug}/` : `/${locale}/`;

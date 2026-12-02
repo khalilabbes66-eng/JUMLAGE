@@ -12,48 +12,71 @@ import InstitutionalPage from './InstitutionalPage.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = institutionalText[locale];
-const { institutions, people, committees: committeeList, fromCms } = contentFor(Astro.locals, locale);
+const { institutions, people, governance, committees: committeeList, fromCms, programme, pages } = contentFor(Astro.locals, locale);
+const schools = institutions.filter(item => !fromCms || item.partnerSchool);
+const support = institutions.find(item => item.key === 'omsa');
+const members = (group: string) => governance.filter(item => item.group === group);
+const copy = (group: string) => pages.get('partners-' + group)?.body;
+const team = members('team');
+const teamCount = new Set(team.map(item => item.personId)).size;
+const byId = new Map(people.map(item => [item.id, item]));
 const directories = [
-	{ id: 'coordination', heading: text.coordination, people: people.filter((person) => person.assignments.includes('coordination')) },
-	{ id: 'coordinators', heading: text.coordinators, people: people.filter((person) => person.assignments.includes('work-package-coordinator')) },
+	{ id: 'institutions', heading: text.institutions },
+	{ id: 'support', heading: text.support },
+	{ id: 'coordination', heading: text.coordination },
+	{ id: 'coordinators', heading: text.coordinators },
+	{ id: 'team', heading: text.team },
 ];
-const committees = committeeList.map(({ id, title }) => ({
-	id, heading: title ?? (id === 'restricted' || id === 'extended' ? text[id] : id),
-	people: people.filter(person => person.committees.includes(id)),
+const committees = (['restricted', 'extended'] as const).map(id => ({
+	id, heading: committeeList.find(item => item.id === id)?.title ?? text[id],
 }));
 const contents = [
-	{ id: 'institutions', heading: text.institutions },
-	...(!fromCms ? [{ id: 'support', heading: text.support }] : []),
 	...directories,
-	{ id: 'team', heading: text.team },
 	...committees,
 ];
 ---
 
 <InstitutionalPage {locale} title={partners[locale].label} description={text.partnersIntro} {contents}>
 	<EditorialPanel id="institutions" heading={text.institutions}>
-		<InstitutionLinks {locale} />
+		{copy('institutions') && <p class="mb-3 whitespace-pre-line">{copy('institutions')}</p>}
+		<InstitutionLinks {locale} items={schools} />
 	</EditorialPanel>
-	{!fromCms && <EditorialPanel id="support" heading={text.support}>
+	<EditorialPanel id="support" heading={text.support}>
+		{copy('support') && <p class="mb-3 whitespace-pre-line">{copy('support')}</p>}
+		{support ? <InstitutionLinks {locale} items={[support]} /> : !fromCms &&
 		<div class="max-w-prose border-s-2 border-accent bg-canvas px-4 py-4">
 			<p>{text.supportText}</p>
 			<EditorialLink href={woah[locale].website}>{woah[locale].name}</EditorialLink>
-		</div>
-	</EditorialPanel>}
-	{directories.map(({ id, heading, people: directory }) => (
-		<EditorialPanel {id} {heading}><TeamDirectory {locale} people={directory} /></EditorialPanel>
-	))}
+		</div>}
+	</EditorialPanel>
+	<EditorialPanel id="coordination" heading={text.coordination}>
+		<TeamDirectory {locale} {people} memberships={members('coordination')} />
+	</EditorialPanel>
+	<EditorialPanel id="coordinators" heading={text.coordinators}>
+		{programme.filter(item => item.leaderIds?.length).map(item => (
+			<div class="mt-4">
+				<h3 class="mb-2 font-bold text-primary">{item.code} · {item.title[locale]}</h3>
+				<TeamDirectory {locale} people={people.filter(person => item.leaderIds?.includes(person.id))} />
+			</div>
+		))}
+	</EditorialPanel>
 	<EditorialPanel id="team" heading={text.team}>
+		{copy('team') && <p class="mb-3 whitespace-pre-line">{copy('team')}</p>}
+		{teamCount > 0 && <p class="mb-4 text-sm font-semibold text-muted">{teamCount} {locale === 'fr' ? 'membres' : 'members'}</p>}
 		<div class="space-y-block">
-			{institutions.map((institution) => (
+			{schools.map((institution) => (
 				<div class="border-s border-divider ps-4">
 					<h3 class="mb-2 text-xl font-extrabold text-primary">{institution.name}</h3>
-					<TeamDirectory {locale} people={people.filter((person) => person.institution === institution.id && person.assignments.includes('twinning-team'))} compactEmpty />
+					<TeamDirectory {locale} {people} memberships={team.filter(item =>
+						(item.institutionId ?? byId.get(item.personId)?.institution) === institution.id)} compactEmpty showCount />
 				</div>
 			))}
 		</div>
 	</EditorialPanel>
-	{committees.map(({ id, heading, people: members }) => (
-		<EditorialPanel {id} {heading}><TeamDirectory {locale} people={members} /></EditorialPanel>
+	{committees.map(({ id, heading }) => (
+		<EditorialPanel {id} {heading}>
+			{copy(id) && <p class="mb-3 whitespace-pre-line">{copy(id)}</p>}
+			<TeamDirectory {locale} {people} memberships={members(id)} showCount />
+		</EditorialPanel>
 	))}
 </InstitutionalPage>

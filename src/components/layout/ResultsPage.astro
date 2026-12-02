@@ -3,12 +3,10 @@ import { contentFor } from '../../lib/cms/content';
 import { institutionalText } from '../../i18n/institutional';
 import { localizedPath, resultsAndResources, type Locale } from '../../i18n/navigation';
 import { alternateLocale, publicResources, resultTopics, topicPath } from '../../lib/institutional';
-import CompetencyFramework from '../sections/CompetencyFramework.astro';
-import CurriculumMatrix from '../sections/CurriculumMatrix.astro';
 import DocumentLibrary from '../sections/DocumentLibrary.astro';
 import ResourceCard from '../sections/ResourceCard.astro';
 import EditorialLink from '../ui/EditorialLink.astro';
-import EmptyState from '../ui/EmptyState.astro';
+import EditorialPanel from '../ui/EditorialPanel.astro';
 import InstitutionalPage from './InstitutionalPage.astro';
 
 interface Props { locale: Locale; topic?: (typeof resultTopics)[number] }
@@ -19,8 +17,12 @@ const intro = topic?.id === 'competencies' ? text.frameworkIntro
 	: topic?.id === 'curriculum' ? text.curriculumIntro
 	: topic?.id === 'library' ? text.libraryIntro
 	: topic ? text.topicIntroductions[topic.id] : text.resultsIntro;
-const resources = topic && publicResources(contentFor(Astro.locals, locale).resources).filter((item) => item.topic === topic.id);
+const data = contentFor(Astro.locals, locale);
+const resources = topic && publicResources(data.resources).filter((item) => item.topic === topic.id);
 const library = resultTopics.find((item) => item.id === 'library')!;
+const detailPages = topic ? [...data.pages].filter(([key]) => key.startsWith('result-' + topic.id + '-')) : [];
+const framework = topic?.id === 'competencies' && data.pages.has('result-competencies');
+const facts = locale === 'fr' ? ['macro-compétences','sous-compétences','capacités'] : ['macro-competencies','sub-competencies','capacities'];
 ---
 
 <InstitutionalPage
@@ -42,8 +44,18 @@ const library = resultTopics.find((item) => item.id === 'library')!;
 			))}
 		</ul>
 	)}
-	{topic?.id === 'competencies' && <CompetencyFramework {locale} />}
-	{topic?.id === 'curriculum' && <CurriculumMatrix {locale} />}
+	{framework && <dl class="grid grid-cols-3 gap-2 border-y border-divider py-4">
+		{[7, 33, 136].map((value, index) => <div>
+			<dt class="text-sm text-muted">{facts[index]}</dt><dd class="font-editorial text-3xl text-primary">{value}</dd>
+		</div>)}
+	</dl>}
+	{detailPages.map(([id, page]) => <EditorialPanel {id} heading={page.title}>
+		{page.body && (id === 'result-competencies-macro' ? <ol class="list-decimal space-y-2 ps-6">
+			{page.body.split(/\n{2,}/u).map(line => <li>{line}</li>)}
+		</ol> : <p class="editorial-prose whitespace-pre-line">{page.body}</p>)}
+		{page.image && <img src={page.image.src} width={page.image.width} height={page.image.height} alt={page.image.alt}
+			loading="lazy" class="mt-4 h-auto max-w-full" />}
+	</EditorialPanel>)}
 	{topic?.id === 'library' && <DocumentLibrary {locale} />}
 	{topic && topic.id !== 'library' && (
 		<>
@@ -54,9 +66,7 @@ const library = resultTopics.find((item) => item.id === 'library')!;
 						{resources.map((resource) => <li class="min-w-0"><ResourceCard {locale} {resource} headingLevel="h3" /></li>)}
 					</ul>
 				</section>
-			) : topic.id !== 'competencies' && topic.id !== 'curriculum' && (
-				<EmptyState label={text.pending} message={text.topicPending} />
-			)}
+			) : null}
 			<EditorialLink href={topicPath(locale, library)}>{library[locale].title}</EditorialLink>
 		</>
 	)}

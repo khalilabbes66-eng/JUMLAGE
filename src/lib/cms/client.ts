@@ -32,6 +32,16 @@ export async function readCms() {
   return sdk.request(customEndpoint<CmsPayload>({ path: '/jumlage-delivery/content', method: 'GET' }));
 }
 
+export async function readCmsPreview(token: string) {
+  const { url } = cmsConfig();
+  if (url !== 'http://127.0.0.1:8056' || token.length < 32) throw new Error('Isolated CMS preview is unavailable.');
+  const response = await fetch(url + '/jumlage-delivery/preview-content', {
+    headers: { 'X-JUMLAGE-Preview': token }, redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error('Isolated CMS preview is unavailable.');
+  return (await response.json()).data as CmsPayload;
+}
+
 export async function readCmsFile(locale: 'fr' | 'en', id: string) {
   const { url, token } = cmsConfig();
   if (!url || !token) return undefined;

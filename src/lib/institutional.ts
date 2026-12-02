@@ -6,7 +6,7 @@ export const resultTopics = [
 	{ id: 'curriculum', fr: { slug: 'analyse-curriculaire', title: 'Analyse curriculaire' }, en: { slug: 'curriculum-analysis', title: 'Curriculum Analysis' } },
 	{ id: 'programme', fr: { slug: 'evolution-du-cursus-et-de-l-internat', title: 'Évolution du cursus et de l’internat' }, en: { slug: 'curriculum-and-internship-development', title: 'Curriculum and Internship Development' } },
 	{ id: 'pedagogy', fr: { slug: 'innovation-pedagogique', title: 'Innovation pédagogique' }, en: { slug: 'teaching-innovation', title: 'Teaching Innovation' } },
-	{ id: 'clinical', fr: { slug: 'modernisation-clinique', title: 'Modernisation clinique' }, en: { slug: 'clinical-modernisation', title: 'Clinical Modernisation' } },
+	{ id: 'clinical', fr: { slug: 'modernisation-clinique', title: 'Modernisation de l’enseignement clinique' }, en: { slug: 'clinical-modernisation', title: 'Modernising Clinical Teaching' } },
 	{ id: 'library', fr: { slug: 'bibliotheque-documentaire', title: 'Bibliothèque documentaire' }, en: { slug: 'document-library', title: 'Document Library' } },
 ] as const satisfies readonly ({ id: ResultsTopic } & Record<Locale, { slug: string; title: string }>)[];
 
@@ -80,12 +80,13 @@ export function relatedEntries(
 		resourceIds?: readonly string[];
 	},
 ): { articles: Article[]; resources: Resource[] } {
-	const matches = (item: { workPackage?: WorkPackageId; activity?: string }) =>
-		activity ? item.activity === activity : Boolean(workPackage && item.workPackage === workPackage);
+	const matches = (item: Pick<Article, 'workPackage' | 'workPackages' | 'activity' | 'activities'>) => activity
+		? item.activity === activity || item.activities?.includes(activity)
+		: workPackage && (item.workPackage === workPackage || item.workPackages?.includes(workPackage));
 
 	return {
 		articles: publicArticles(locale, articles).filter((item) => articleIds.includes(item.id) || matches(item)),
 		resources: publicResources(resources).filter((item) =>
-			(item.language === locale || item.language === 'multilingual') && (resourceIds.includes(item.id) || matches(item))),
+			resourceIds.includes(item.id) || matches(item)),
 	};
 }

@@ -8,13 +8,18 @@ import RelatedEntries from './RelatedEntries.astro';
 interface Props { locale: Locale; activity: Activity }
 const { locale, activity } = Astro.props;
 const related = relatedEntries(locale, contentFor(Astro.locals, locale), { activity: activity.id, articleIds: activity.relatedArticleIds, resourceIds: activity.relatedResourceIds });
+const number = activity.id.replace(/^wp([1-3])-([0-9]+)$/u, '$1.$2');
 ---
 
 <li id={'activity-' + activity.id} tabindex="-1" class="min-w-0 scroll-mt-4 border-b border-divider py-4">
-	<h3 class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-3 text-lg font-extrabold text-primary">
-		<span class="editorial-label text-muted tabular-nums">{activity.id}</span>
-		<span class="wrap-anywhere">{activity.title[locale]}</span>
-	</h3>
-	{activity.description && <p class="mt-2 whitespace-pre-line text-muted">{activity.description}</p>}
-	<RelatedEntries {locale} {...related} />
+	<details>
+		<summary class="tap-target cursor-pointer py-1 text-lg font-extrabold text-primary">
+			<span class="ms-2 me-3 text-sm tabular-nums text-muted">{number}</span>
+			<span class="wrap-anywhere">{activity.title[locale]}</span>
+		</summary>
+		{activity.description && <p class="mt-2 whitespace-pre-line text-muted">{activity.description}</p>}
+		<RelatedEntries {locale} {...related} />
+		{!activity.description && !related.articles.length && !related.resources.length &&
+			<p class="mt-2 text-sm text-muted">{locale === 'fr' ? 'Aucun contenu publié pour cette activité.' : 'No published content for this activity.'}</p>}
+	</details>
 </li>

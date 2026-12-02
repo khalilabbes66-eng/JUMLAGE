@@ -1,6 +1,6 @@
 ---
 import {
-	contact, home, layoutText, localizedPath, navigation, project, projectSections,
+	contact, home, layoutText, localizedPath, navigation, projectSections,
 	publicationSections, withTrailingSlash, type Locale,
 } from '../../i18n/navigation';
 import NavigationLink from './NavigationLink.astro';
@@ -14,7 +14,7 @@ interface Props {
 const { locale, class: className, variant = 'desktop' } = Astro.props;
 const pathname = withTrailingSlash(Astro.url.pathname);
 const groups = [
-	{ label: project[locale].label, sections: projectSections },
+	{ label: locale === 'fr' ? 'Projet' : 'Project', sections: projectSections },
 	{ label: layoutText[locale].publications, sections: publicationSections },
 ];
 ---

@@ -1,36 +1,35 @@
 ---
+import { officialInstitutionWebsite } from '../../content/institutional';
 import { layoutText, type Locale } from '../../i18n/navigation';
+import { contentFor } from '../../lib/cms/content';
 
 interface Props {
 	locale: Locale;
 }
 
-interface Institution {
-	label: string;
-	logo?: { src: string; width: number; height: number };
-}
-
 const { locale } = Astro.props;
-
-// Approved files go in public/logos. Use their original dimensions here.
-const institutions: Institution[] = [
-	{ label: 'ENMV' },
-	{ label: 'ENVF' },
-	{ label: 'ENVT' },
-	{ label: 'OMSA' },
-];
+const { institutions } = contentFor(Astro.locals, locale);
+const headerInstitutions = [
+	{ key: 'enmv', label: 'ENMV' },
+	{ key: 'envf', label: 'ENVF' },
+	{ key: 'envt', label: 'ENVT' },
+	{ key: 'omsa', label: 'OMSA' },
+].map(({ key, label }) => {
+	const institution = institutions.find(item => item.key === key);
+	return { label, href: institution?.website ?? officialInstitutionWebsite(key, locale), logo: institution?.logo };
+});
 ---
 
 <ul class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-6" aria-label={layoutText[locale].institutions} role="list">
-	{institutions.map(({ label, logo }) => (
+	{headerInstitutions.map(({ label, href, logo }) => (
 		<li>
+			<a {href} class="tap-target inline-flex items-center text-xs font-bold text-muted underline-offset-4 hover:underline">
 			{logo ? (
-				<img {...logo} alt={label} decoding="async" class="h-auto max-h-10 w-auto max-w-24 object-contain" />
+				<img src={logo.src} width={logo.width} height={logo.height} alt={label} decoding="async" class="h-9 w-auto max-w-24 object-contain" />
 			) : (
-				<span class="inline-flex min-h-8 items-center text-xs font-bold tracking-wide text-muted">
-					{label}
-				</span>
+				label
 			)}
+			</a>
 		</li>
 	))}
 </ul>

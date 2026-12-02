@@ -10,6 +10,7 @@ const { locale, resource, headingLevel: Heading = 'h2' } = Astro.props;
 const text = institutionalText[locale];
 const href = isPublic(resource) ? publicHref(resource.access.href) : undefined;
 const linkText = resourceAccess[locale][resource.access.type];
+const packages = resource.workPackages ?? (resource.workPackage ? [resource.workPackage] : []);
 ---
 
 {href && (
@@ -21,8 +22,9 @@ const linkText = resourceAccess[locale][resource.access.type];
 			{resource.authors.length > 0 && <div><dt class="font-bold text-primary">{text.authors}</dt><dd>{resource.authors.join(', ')}</dd></div>}
 			{resource.date && <div><dt class="font-bold text-primary">{text.date}</dt><dd><time datetime={resource.date}>{formatDate(resource.date, locale)}</time></dd></div>}
 			{resource.version && <div><dt class="font-bold text-primary">{text.version}</dt><dd>{resource.version}</dd></div>}
-			{resource.workPackage && <div><dt class="font-bold text-primary">{text.workPackage}</dt><dd>{resource.workPackage.toUpperCase()}</dd></div>}
+			{packages.length > 0 && <div><dt class="font-bold text-primary">{text.workPackage}</dt><dd>{packages.map(key => key.toUpperCase()).join(', ')}</dd></div>}
 			<div><dt class="font-bold text-primary">{text.language}</dt><dd>{resourceLanguages[locale][resource.language]}</dd></div>
+			{resource.format && <div><dt class="font-bold text-primary">Format</dt><dd>{resource.format}</dd></div>}
 		</dl>
 		<EditorialLink {href} class="mt-3" download={resource.access.type === 'download' && href.startsWith('/') ? true : undefined} aria-label={linkText + ' — ' + resource.title}>
 			{linkText}

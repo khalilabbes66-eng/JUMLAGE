@@ -1,20 +1,34 @@
 ---
 import EditorialLink from '../ui/EditorialLink.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import { resourceCategories } from '../../i18n/institutional';
+import type { Locale } from '../../i18n/navigation';
+import { formatDate } from '../../lib/institutional';
+import type { Resource } from '../../types/institutional';
 
 interface Props {
 	heading: string;
+	locale: Locale;
+	resources: readonly Resource[];
 	emptyMessage?: string;
 	href: string;
 	linkLabel: string;
 	library?: { href: string; label: string };
 }
 
-const { heading, emptyMessage, href, linkLabel, library } = Astro.props;
+const { heading, locale, resources, emptyMessage, href, linkLabel, library } = Astro.props;
 ---
 
 <section aria-labelledby="resources-title" class="min-w-0 border-t border-divider pt-5 md:col-span-5 md:border-t-0 md:border-s md:ps-grid md:pt-0 lg:ps-10">
 	<SectionHeading headingId="resources-title" {heading} />
+	{resources.length > 0 && <ul class="mt-4 divide-y divide-divider border-y border-divider">
+		{resources.map(resource => <li class="py-3">
+			<p class="text-sm text-muted">{resource.categoryLabel ?? resourceCategories[locale][resource.category]}
+				{resource.date && <> · <time datetime={resource.date}>{formatDate(resource.date, locale)}</time></>}</p>
+			<h3 class="font-bold text-primary">{resource.title}</h3>
+			{resource.summary && <p class="text-sm text-muted">{resource.summary}</p>}
+		</li>)}
+	</ul>}
 	{emptyMessage && <p class="mt-4 max-w-prose text-muted">{emptyMessage}</p>}
 	<div class="mt-2 flex flex-col items-start">
 		{library && <EditorialLink href={library.href}>{library.label}</EditorialLink>}

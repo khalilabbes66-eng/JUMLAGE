@@ -23,9 +23,14 @@ export interface ImageAsset extends Publication {
 
 export interface Institution {
 	id: InstitutionId;
+	key?: string;
+	acronym?: string;
 	name: string;
 	country: Localized<string>;
-	website: string;
+	website?: string;
+	description?: string;
+	logo?: ImageAsset;
+	partnerSchool?: boolean;
 }
 
 export interface Person extends Publication {
@@ -33,6 +38,8 @@ export interface Person extends Publication {
 	fullName?: string;
 	portrait?: Partial<Localized<ImageAsset>>;
 	academicTitle?: Partial<Localized<string>>;
+	grade?: Partial<Localized<string>>;
+	professionalEmail?: string;
 	discipline?: Partial<Localized<string>>;
 	expertise?: Partial<Localized<string>>;
 	institution: InstitutionId;
@@ -40,6 +47,13 @@ export interface Person extends Publication {
 	institutionalRole?: Partial<Localized<string>>;
 	assignments: readonly ('coordination' | 'work-package-coordinator' | 'twinning-team')[];
 	committees: readonly Committee[];
+}
+
+export interface GovernanceMembership {
+	group: string;
+	personId: string;
+	institutionId?: InstitutionId;
+	role?: string;
 }
 
 export interface Activity {
@@ -56,6 +70,8 @@ export interface WorkPackage {
 	title: Localized<string>;
 	description?: string;
 	activities: readonly Activity[];
+	fundingScope?: string;
+	leaderIds?: readonly string[];
 	focus?: readonly Localized<string>[];
 	relatedArticleIds?: readonly string[];
 	relatedResourceIds?: readonly string[];
@@ -74,7 +90,9 @@ export interface Article extends Publication {
 	category: 'news' | 'event' | 'workshop';
 	categoryLabel?: string;
 	workPackage?: WorkPackageId;
+	workPackages?: readonly WorkPackageId[];
 	activity?: string;
+	activities?: readonly string[];
 	featuredImage?: ImageAsset;
 	context?: string;
 	participants?: readonly string[];
@@ -84,6 +102,7 @@ export interface Article extends Publication {
 	gallery?: readonly ImageAsset[];
 	relatedResourceIds?: readonly string[];
 	relatedArticleIds?: readonly string[];
+	relatedMediaIds?: readonly string[];
 }
 
 export type ResourceCategory = 'reports' | 'frameworks' | 'methodology' | 'education' | 'publications' | 'communications' | 'international';
@@ -98,9 +117,12 @@ export interface Resource extends Publication {
 	category: ResourceCategory;
 	categoryLabel?: string;
 	workPackage?: WorkPackageId;
+	workPackages?: readonly WorkPackageId[];
 	activity?: string;
+	activities?: readonly string[];
 	topic?: ResultsTopic;
 	language: ResourceLanguage;
+	format?: string;
 	summary: string;
 	access: { type: 'consultation' | 'download' | 'external'; href: string };
 }
@@ -110,6 +132,7 @@ type ContentReference = { type: 'article' | 'resource'; id: string };
 export type Media = Publication & {
 	id: string;
 	language: Locale;
+	workPackages?: readonly WorkPackageId[];
 	title: string;
 	summary?: string;
 } & (

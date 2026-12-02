@@ -86,7 +86,9 @@ const inputClass = 'tap-target w-full min-w-0 rounded-panel border border-muted 
 			const search = normalize(String(fields.get('search') ?? ''), locale);
 			const selections = [...fields].filter(([key, value]) => key !== 'search' && value !== '');
 			const matches = entries.filter((entry) =>
-				selections.every(([key, value]) => entry.dataset[key] === value)
+				selections.every(([key, value]) => key === 'workpackage'
+					? typeof value === 'string' && entry.dataset[key]?.split(' ').includes(value)
+					: entry.dataset[key] === value)
 				&& (!search || normalize(entry.dataset.search ?? '', locale).includes(search)),
 			);
 			const pages = Math.max(1, Math.ceil(matches.length / pageSize));
