@@ -1,5 +1,24 @@
 # Known production issues
 
+## Latest findings from the final website audit
+
+**4 December 2026 · Public launch BLOCKED.** The observations below supersede earlier observations for the same endpoint or workflow. The earlier migration and recovery evidence remains available below. [Final website audit](FINAL_WEBSITE_AUDIT.md)
+
+| Issue | Priority | Status | Current evidence and release condition |
+| --- | --- | --- | --- |
+| ISSUE-006 · Frontend outage | P0 | FAIL | All 38 fixed FR/EN routes and the eligible French article returned HTTP 500. A controlled upstream failure in the branch returns the intended 503 locally. Correlate the production alias and Vercel invocation logs with the live requests, then repeat the route crawl. |
+| ISSUE-004 · Protected delivery returns 404 | P0 | FAIL | Saved delivery credential returned 404 for both content and editor readiness over HTTPS. Anonymous requests were denied. Verify the active Render version, secret and Vercel runtime configuration. |
+| ISSUE-001 · S3 signature failure | P0 | FAIL | Authenticated Directus health was 503 with `SignatureDoesNotMatch`; zero file records or eligible files exist. Verify runtime endpoint, region, credentials and driver before exercising a protected signed lifecycle. |
+| ISSUE-003 · Eligible article unavailable | P0 | FAIL | Database counted one eligible French article and zero in English. The French detail URL and both news listings returned 500. Verify public visibility and withdrawal in protected hosted staging. |
+| ISSUE-005 · Editorial role absent | P1 | FAIL | One active account, zero managed editor roles and zero managed editor policies. Restore protected readiness, then provision and test the intended manager under the agreed authority model. |
+| ISSUE-002 · Hidden UUID validation | P1 | PARTIAL | Current authenticated metadata showed zero hidden required generated key/slug flags. Prior production Studio draft save and cleanup were recorded. Automated approval review rejected this audit's proposed production draft create/delete, so current end-to-end Studio save requires a protected hosted target or explicit production draft authorization. |
+| ISSUE-007 · Secondary WP news filter | P1 | PASS | Reproduced the WP2 false negative for a WP1/WP2 article in Chromium. Fixed the catalogue's Work Package values and verified membership under WP1 and WP2 and exclusion under WP3 in the protected fixture. Production deployment is pending authorized release. |
+| ISSUE-008 · Hosted protected publication | P0 | BLOCKED | The isolated frontend lifecycle passed. A healthy protected hosted environment is necessary to verify create, edit, publish, withdraw, archive and photo/PDF handling without exposing synthetic content. |
+| ISSUE-009 · Institutional media and copy | P1 | BLOCKED | Logos, authorized hero, portraits, release-ready English roles, events, resources, contacts and legal approvals remain open. |
+| ISSUE-010 · Source photo provenance | P1 | BLOCKED | Two unused source JPEGs are tracked and absent from current public build output. Verify authorization and provenance before deciding on repository retention or history remediation. |
+
+## Earlier verification and recovery record
+
 **4 December 2026 · V1.9 database migration PASS. Overall production stabilization BLOCKED.** The approved schema migration completed. The earlier isolated verification is recorded in [Production stabilization](PRODUCTION_STABILIZATION.md).
 
 | Issue | Status | Symptoms and cause | Correction and evidence |

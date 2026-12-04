@@ -25,7 +25,10 @@ const fields = [
 	<FilterCatalogue {locale} id="news-results" {fields} itemCount={articles.length} emptyMessage={text.newsEmpty} pageSize={9}>
 		<ul class="grid gap-x-grid md:grid-cols-2 xl:grid-cols-3" role="list">
 			{articles.map((article) => (
-				<li data-catalogue-entry data-year={(article.eventDate || article.publicationDate).slice(0, 4)} data-workpackage={article.workPackage} data-category={article.category} class="min-w-0">
+				<li data-catalogue-entry
+					data-year={(article.eventDate || article.publicationDate).slice(0, 4)}
+					data-workpackage={(article.workPackages ?? [article.workPackage]).filter(Boolean).join(' ')}
+					data-category={article.category} class="min-w-0">
 					<ArticleCard {article} />
 				</li>
 			))}

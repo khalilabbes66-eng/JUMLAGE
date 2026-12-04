@@ -58,6 +58,13 @@ export async function verifyBrowser({ app, views, news, programme, resourceLabel
     assert.match(await switchToEnglish.getAttribute('href'), /\/en\/news-and-events\/phase2-latest-en\//u);
     await switchToEnglish.click();
     await page.waitForURL('**/en/news-and-events/phase2-latest-en/');
+    await visit(new URL('../', news).href, 'fr', 390);
+    const article = page.locator('[data-catalogue-entry]').filter({ hasText: 'Test technique JUMLAGE' });
+    for (const wp of ['wp1', 'wp2', 'wp3']) {
+      await page.locator('select[name="workpackage"]').selectOption(wp);
+      await page.locator('form button[type="submit"]').click();
+      assert.equal(await article.isVisible(), wp !== 'wp3', 'News filter for ' + wp);
+    }
     await visit(programme + 'wp1/', 'fr', 390);
     const activity = page.locator('#activity-wp1-1 details');
     await activity.locator('summary').focus();
