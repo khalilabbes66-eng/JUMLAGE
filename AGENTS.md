@@ -14,11 +14,26 @@ responsive, accessible, secure and maintainable.
 - TypeScript
 - Tailwind CSS
 - Lucide Icons
-- Directus CMS
-- PostgreSQL
-- Docker for local development
+- Directus CMS on Render
+- PostgreSQL and S3 storage on Supabase
+- Docker packaging for Render deployment
 - Vercel for frontend hosting
 - Git and GitHub
+
+## Local Infrastructure Policy
+
+- Use the existing hosted services for verification: Directus on Render,
+  PostgreSQL and S3 on Supabase, and the frontend on Vercel.
+- Do not start Docker Desktop, run Docker containers, or start local PostgreSQL
+  or Directus services.
+- Mark tests that require unavailable isolated infrastructure as **BLOCKED**.
+- Local npm builds, Astro and TypeScript checks, API and HTTP verification,
+  and Playwright tests are allowed. Keep local resource use minimal.
+- Preserve the Dockerfiles and Docker configuration required for Render deployment.
+- Require appropriate safeguards and authorization before modifying production
+  data or database schemas.
+- Follow this policy when a runbook or historical rehearsal describes starting
+  local infrastructure.
 
 ## Design System
 
@@ -87,7 +102,8 @@ through the CMS.
 - Optimize images and loading performance.
 - Use semantic HTML.
 - Implement SEO metadata.
-- Run available checks and builds before completing changes.
+- Run available checks and builds within the local infrastructure policy before
+  completing changes.
 
 ## Agent Workflow
 
