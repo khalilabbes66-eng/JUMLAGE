@@ -7,6 +7,7 @@ import DocumentLibrary from '../sections/DocumentLibrary.astro';
 import ResourceCard from '../sections/ResourceCard.astro';
 import EditorialLink from '../ui/EditorialLink.astro';
 import EditorialPanel from '../ui/EditorialPanel.astro';
+import EditorialImage from '../ui/EditorialImage.astro';
 import InstitutionalPage from './InstitutionalPage.astro';
 
 interface Props { locale: Locale; topic?: (typeof resultTopics)[number] }
@@ -21,6 +22,7 @@ const data = contentFor(Astro.locals, locale);
 const resources = topic && publicResources(data.resources).filter((item) => item.topic === topic.id);
 const library = resultTopics.find((item) => item.id === 'library')!;
 const detailPages = topic ? [...data.pages].filter(([key]) => key.startsWith('result-' + topic.id + '-')) : [];
+const contents = detailPages.map(([id, page]) => ({ id, heading: page.title }));
 const framework = topic?.id === 'competencies' && data.pages.has('result-competencies');
 const facts = locale === 'fr' ? ['macro-compétences','sous-compétences','capacités'] : ['macro-competencies','sub-competencies','capacities'];
 ---
@@ -30,6 +32,7 @@ const facts = locale === 'fr' ? ['macro-compétences','sous-compétences','capac
 	pageKey={topic ? 'result-' + topic.id : undefined}
 	title={topic?.[locale].title ?? parent.label}
 	description={intro}
+	{contents}
 	ancestors={topic ? [{ label: parent.label, href: localizedPath(locale, parent.slug) }] : undefined}
 	alternatePath={topic ? topicPath(alternateLocale(locale), topic) : undefined}
 >
@@ -44,17 +47,16 @@ const facts = locale === 'fr' ? ['macro-compétences','sous-compétences','capac
 			))}
 		</ul>
 	)}
-	{framework && <dl class="grid grid-cols-3 gap-2 border-y border-divider py-4">
-		{[7, 33, 136].map((value, index) => <div>
-			<dt class="text-sm text-muted">{facts[index]}</dt><dd class="font-editorial text-3xl text-primary">{value}</dd>
+	{framework && <dl class="grid grid-cols-3 gap-2 sm:gap-4">
+		{[7, 33, 136].map((value, index) => <div class="flex min-w-0 flex-col-reverse justify-end border-t-2 border-accent bg-canvas p-2 sm:p-4">
+			<dt class="text-xs wrap-anywhere text-muted sm:text-sm">{facts[index]}</dt><dd class="font-editorial text-3xl text-primary sm:text-4xl">{value}</dd>
 		</div>)}
 	</dl>}
 	{detailPages.map(([id, page]) => <EditorialPanel {id} heading={page.title}>
 		{page.body && (id === 'result-competencies-macro' ? <ol class="list-decimal space-y-2 ps-6">
-			{page.body.split(/\n{2,}/u).map(line => <li>{line}</li>)}
-		</ol> : <p class="editorial-prose whitespace-pre-line">{page.body}</p>)}
-		{page.image && <img src={page.image.src} width={page.image.width} height={page.image.height} alt={page.image.alt}
-			loading="lazy" class="mt-4 h-auto max-w-full" />}
+			{page.body.split(/\n+/u).filter(Boolean).map(line => <li>{line}</li>)}
+		</ol> : <div class="editorial-prose" set:html={page.bodyHtml} />)}
+		{page.image && <div class="mt-4"><EditorialImage image={page.image} /></div>}
 	</EditorialPanel>)}
 	{topic?.id === 'library' && <DocumentLibrary {locale} />}
 	{topic && topic.id !== 'library' && (

@@ -95,6 +95,7 @@ export interface Article extends Publication {
 	activities?: readonly string[];
 	featuredImage?: ImageAsset;
 	context?: string;
+	bodyHtml?: string;
 	participants?: readonly string[];
 	workCompleted?: string;
 	outcomes?: string;

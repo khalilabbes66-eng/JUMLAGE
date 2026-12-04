@@ -112,7 +112,7 @@ const inputClass = 'tap-target w-full min-w-0 rounded-panel border border-muted 
 			update(new FormData(form));
 		});
 		form.addEventListener('reset', () => {
-			queueMicrotask(() => {
+			requestAnimationFrame(() => {
 				page = 1;
 				update(new FormData(form));
 			});

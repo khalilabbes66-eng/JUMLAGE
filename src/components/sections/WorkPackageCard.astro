@@ -8,8 +8,9 @@ interface Props { locale: Locale; item: WorkPackage; headingLevel?: 'h2' | 'h3' 
 const { locale, item, headingLevel: Heading = 'h2' } = Astro.props;
 ---
 
-<a href={packagePath(locale, item.id)} class="group tap-target interactive-color flex h-full flex-col border-t border-accent/55 px-1 py-4 hover:bg-tint md:px-3 md:py-5">
+<a href={packagePath(locale, item.id)} class="group tap-target interactive-color flex h-full flex-col border border-divider border-t-2 border-t-accent bg-surface px-4 py-5 hover:bg-canvas md:px-5">
 	<p class="editorial-label text-accent">{item.code}</p>
 	<Heading class="mt-2 font-editorial text-2xl leading-tight tracking-tight wrap-anywhere text-primary lg:text-3xl">{item.title[locale]}</Heading>
+	{item.description && <p class="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>}
 	<span class="mt-auto pt-3 text-sm font-semibold text-accent underline underline-offset-4 group-hover:decoration-2">{institutionalText[locale].seeActivities}</span>
 </a>

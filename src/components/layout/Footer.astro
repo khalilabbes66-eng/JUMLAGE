@@ -1,7 +1,8 @@
 ---
 import { projectPeriod } from '../../i18n/homepage';
-import { contact, layoutText, legalSections, localizedPath, projectName, sections, type Locale } from '../../i18n/navigation';
+import { contact, home, layoutText, legalSections, localizedPath, projectName, sections, type Locale } from '../../i18n/navigation';
 import { contentFor } from '../../lib/cms/content';
+import { officialInstitutionWebsite } from '../../content/institutional';
 import Container from '../ui/Container.astro';
 
 interface Props { locale: Locale }
@@ -9,13 +10,18 @@ const { locale } = Astro.props;
 const text = layoutText[locale];
 const data = contentFor(Astro.locals, locale);
 const projectEmail = data.contactInformation.find(item => !item.institution && item.email)?.email;
-const institutionalLinks = data.institutions.flatMap(item => item.website ? [{ label: item.acronym ?? item.name, href: item.website }] : []);
+const support = data.settings?.footer ?? data.pages.get('partners-support')?.body;
+const institutionalLinks = ['enmv', 'envf', 'envt', 'omsa'].flatMap(key => {
+	const institution = data.institutions.find(item => item.key === key);
+	const href = institution?.website ?? officialInstitutionWebsite(key, locale);
+	return href ? [{ label: key === 'omsa' && locale === 'en' ? 'WOAH' : key.toUpperCase(), href }] : [];
+});
 const legalLinks = legalSections.filter(item => data.pages.has(item.key));
 const year = new Date().getUTCFullYear();
 const linkClass = 'tap-target inline-flex items-center text-sm underline underline-offset-4 hover:decoration-2';
 ---
 
-<footer class="bg-[#142f28] text-surface [&_a:focus-visible]:outline-surface [&_a:focus-visible]:shadow-none">
+<footer class="bg-primary text-surface [&_a:focus-visible]:outline-surface [&_a:focus-visible]:shadow-none">
 	<Container class="py-block">
 		<div class="grid gap-6 md:grid-cols-3">
 			<div class="min-w-0">
@@ -23,12 +29,12 @@ const linkClass = 'tap-target inline-flex items-center text-sm underline underli
 					{projectName[locale]}
 				</a>
 				<p class="text-sm text-tint">{projectPeriod}</p>
-				{data.settings?.footer && <p class="mt-2 whitespace-pre-line text-sm text-tint">{data.settings.footer}</p>}
+				{support && <p class="mt-2 whitespace-pre-line text-sm text-tint">{support}</p>}
 			</div>
 			<nav aria-labelledby="footer-navigation">
 				<h2 id="footer-navigation" class="editorial-label">{locale === 'fr' ? 'Navigation' : 'Site navigation'}</h2>
 				<ul class="grid sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
-					{sections.filter(section => section !== contact).map(section => <li><a href={localizedPath(locale, section[locale].slug)} class={linkClass}>{section[locale].label}</a></li>)}
+					{[home, ...sections.filter(section => section !== contact)].map(section => <li><a href={localizedPath(locale, section[locale].slug)} class={linkClass}>{section[locale].label}</a></li>)}
 				</ul>
 			</nav>
 			<div class="min-w-0">

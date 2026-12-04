@@ -11,6 +11,8 @@
 | ISSUE-005 · Editorial policy | BLOCKED | Production still has zero `JUMLAGE Editor` roles. The protected readiness route returned 404 after the migration. | The V1.9 database now matches the snapshot and has 99 validated project constraints. Restore authenticated readiness and confirm version 19 before provisioning the existing editorial policy, assigning the editorial manager, and testing that account's access. |
 | ISSUE-006 · Frontend HTTP 503 | PASS | Both homepages returned 503 before the migration, including when Render was warm. | After correcting the V1.9 schema mismatch, `/fr/` and `/en/` both returned 200 with `private, no-store`. The separately saved operations credential still returned 404 on the protected Render content route. Active provider configuration and deployment commits remain unverified. |
 
+The final design pass reproduced HTTP 200 on both production homepages, HTTP 404 on the protected readiness endpoint with the saved operations credential, and storage health HTTP 503 with `SignatureDoesNotMatch`. Directus reported one active account and zero managed editor roles. New institutional and bilingual profile records are private Directus drafts. Their import left the existing published article set unchanged. [Final design](FINAL_DESIGN.md)
+
 ## Recovery and release gates
 
 | Check | Status | Evidence |

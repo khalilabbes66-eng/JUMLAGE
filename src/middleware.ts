@@ -6,8 +6,10 @@ import { mapCms } from './lib/cms/content';
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
-  if (!/^\/(?:fr|en)(?:\/|$)/.test(pathname)) return next();
   const preview = getSecret('JUMLAGE_PREVIEW_MODE') === 'local';
+  const localizedPage = /^\/(?:fr|en)(?:\/|$)/.test(pathname);
+  const asset = pathname.startsWith('/api/cms/assets/');
+  if (!localizedPage && !(preview && asset)) return next();
   if (preview) {
     if (!['127.0.0.1','localhost'].includes(context.url.hostname)) return new Response(null, { status: 404 });
     const password = getSecret('JUMLAGE_PREVIEW_PASSWORD') ?? '';
@@ -18,6 +20,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return new Response(null, {
       status: 401, headers: { 'WWW-Authenticate': 'Basic realm="JUMLAGE preview", charset="UTF-8"', 'Cache-Control': 'private, no-store' },
     });
+    if (asset) return next();
     context.locals.preview = true;
     try {
       context.locals.cms = { content: mapCms(await readCmsPreview(token)) };

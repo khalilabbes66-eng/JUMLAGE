@@ -1,6 +1,6 @@
 ---
 import {
-	contact, home, layoutText, localizedPath, navigation, projectSections,
+	contact, home, layoutText, localizedPath, projectSections,
 	publicationSections, withTrailingSlash, type Locale,
 } from '../../i18n/navigation';
 import NavigationLink from './NavigationLink.astro';
@@ -22,9 +22,14 @@ const groups = [
 <nav aria-label={layoutText[locale].navigation} class={className}>
 	{variant === 'mobile' ? (
 		<ul class="grid md:grid-cols-2 md:gap-x-grid" role="list">
-			{navigation.map((section) => (
-				<li class="min-w-0"><NavigationLink {locale} {pathname} {...section[locale]} /></li>
-			))}
+			<li><NavigationLink {locale} {pathname} {...home[locale]} /></li>
+			{groups.map(({ label, sections }) => <li class="min-w-0 border-t border-divider">
+				<p class="px-3 pt-3 text-sm font-bold text-muted">{label}</p>
+				<ul class="ps-3">
+					{sections.map(section => <li><NavigationLink {locale} {pathname} {...section[locale]} /></li>)}
+				</ul>
+			</li>)}
+			<li class="border-t border-divider"><NavigationLink {locale} {pathname} {...contact[locale]} /></li>
 		</ul>
 	) : (
 		<ul class="flex items-center gap-4 xl:gap-8" role="list">
@@ -41,7 +46,7 @@ const groups = [
 								{label}
 								<span aria-hidden="true" class="-mt-1 size-1.5 rotate-45 border-e border-b group-open:mt-1 group-open:rotate-225"></span>
 							</summary>
-							<ul class="absolute end-0 top-full z-20 mt-2 min-w-68 bg-surface p-2 shadow-lg" role="list">
+							<ul class="absolute end-0 top-full z-20 min-w-68 border border-divider border-t-2 border-t-accent bg-surface p-2 shadow-md" role="list">
 								{sections.map((section) => (
 									<li><NavigationLink {locale} {pathname} {...section[locale]} /></li>
 								))}

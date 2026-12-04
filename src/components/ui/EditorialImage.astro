@@ -5,9 +5,10 @@ import type { ImageAsset } from '../../types/institutional';
 interface Props {
 	image?: ImageAsset;
 	sizes?: string;
+	priority?: boolean;
 }
 
-const { image, sizes = '(min-width: 64rem) 42vw, 90vw' } = Astro.props;
+const { image, sizes = '(min-width: 64rem) 42vw, 90vw', priority = false } = Astro.props;
 const src = image && isPublic(image) ? publicHref(image.src) : undefined;
 const srcset = src && image?.sources?.flatMap((source) => {
 	const url = publicHref(source.src);
@@ -17,9 +18,10 @@ const srcset = src && image?.sources?.flatMap((source) => {
 
 {image && src && (
 	<figure class="min-w-0">
-		<img {src} srcset={srcset || undefined} sizes={srcset ? sizes : undefined} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" class="block h-auto w-full border border-divider" />
+		<img {src} srcset={srcset || undefined} sizes={srcset ? sizes : undefined} width={image.width} height={image.height} alt={image.alt}
+			loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" class="block h-auto w-full border border-divider" />
 		{(image.caption || image.credit) && (
-			<figcaption class="mt-2 flex flex-wrap gap-x-3 text-xs wrap-anywhere text-muted">
+			<figcaption class="mt-2 flex flex-wrap gap-x-3 text-sm wrap-anywhere text-muted">
 				{image.caption && <span>{image.caption}</span>}
 				{image.credit && <span>{image.credit}</span>}
 			</figcaption>

@@ -22,7 +22,7 @@ const { locale, alternatePath } = Astro.props;
 		</Container>
 	</div>
 	<Container class="relative flex items-center justify-between gap-3 py-3 lg:py-5">
-		<a href={localizedPath(locale)} class="tap-target inline-flex max-w-full flex-col justify-center text-primary underline-offset-4 hover:underline">
+	<a href={localizedPath(locale)} class="tap-target inline-flex min-w-0 flex-col justify-center text-primary underline-offset-4 hover:underline">
 			<span class="font-editorial text-masthead tracking-tight">{projectName[locale]}</span>
 			<span class="editorial-label mt-1 text-muted">{layoutText[locale].projectType}</span>
 		</a>
@@ -35,6 +35,9 @@ const { locale, alternatePath } = Astro.props;
 	const menus = document.querySelectorAll<HTMLDetailsElement>('[data-nav-disclosure]');
 
 	for (const menu of menus) {
+		menu.addEventListener('toggle', () => {
+			if (menu.open) for (const other of menus) if (other !== menu) other.open = false;
+		});
 		menu.addEventListener('keydown', (event) => {
 			if (event.key === 'Escape' && menu.open) {
 				event.preventDefault();

@@ -21,12 +21,19 @@ const programme = data.programme;
 const related = item && relatedEntries(locale, data, { workPackage: item.id, articleIds: item.relatedArticleIds, resourceIds: item.relatedResourceIds });
 const relatedMedia = item ? data.media.filter(media => (media.kind !== 'gallery' || media.photos.length > 0) &&
 	(media.workPackages?.includes(item.id) || related?.articles.some(article => article.relatedMediaIds?.includes(media.id)))) : [];
+const contents = item ? [
+	...(item.fundingScope ? [{ id: 'funding-scope', heading: text.fundingTitle }] : []),
+	...(item.leaderIds?.length ? [{ id: 'leaders', heading: text.coordinators }] : []),
+	{ id: 'activities', heading: text.activities },
+	...(relatedMedia.length ? [{ id: 'media', heading: communicationAndMedia[locale].label }] : []),
+] : [];
 ---
 
 <InstitutionalPage
 	{locale}
 	title={item ? item.code + ' — ' + item.title[locale] : parent.label}
 	description={item?.description ?? text.programmeIntro}
+	{contents}
 	ancestors={item ? [{ label: parent.label, href: localizedPath(locale, parent.slug) }] : undefined}
 	alternatePath={item ? (contentFor(Astro.locals, alternateLocale(locale)).programme.some(other => other.id === item.id)
 		? packagePath(alternateLocale(locale), item.id) : null) : undefined}
@@ -34,9 +41,9 @@ const relatedMedia = item ? data.media.filter(media => (media.kind !== 'gallery'
 	{item ? (
 		<>
 			{item.fundingScope && (
-				<aside aria-labelledby="funding-scope" class="border-s-2 border-accent bg-canvas p-4">
-					<h2 id="funding-scope" class="font-extrabold text-primary">{text.fundingTitle}</h2>
-					<p class="mt-2 whitespace-pre-line">{item.fundingScope}</p>
+				<aside id="funding-scope" aria-labelledby="funding-scope-title" class="scroll-mt-4 border-s-2 border-accent bg-canvas p-4">
+					<h2 id="funding-scope-title" class="font-editorial text-xl font-semibold text-primary">{text.fundingTitle}</h2>
+					<p class="editorial-prose mt-2 whitespace-pre-line">{item.fundingScope}</p>
 				</aside>
 			)}
 			{item.leaderIds?.length ? <EditorialPanel id="leaders" heading={text.coordinators}>
@@ -62,7 +69,7 @@ const relatedMedia = item ? data.media.filter(media => (media.kind !== 'gallery'
 			</EditorialPanel>}
 		</>
 	) : (
-		<ul class="grid gap-x-grid md:grid-cols-3" role="list">
+		<ul class="grid gap-grid md:grid-cols-3" role="list">
 			{programme.map((workPackage) => <li class="min-w-0"><WorkPackageCard {locale} item={workPackage} /></li>)}
 		</ul>
 	)}

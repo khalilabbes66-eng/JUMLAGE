@@ -7,18 +7,45 @@ interface Props {
 const { label, items } = Astro.props;
 ---
 
-<nav aria-label={label}>
-	<p class="editorial-label mb-3 text-primary">{label}</p>
-	<ul class="border-t border-divider sm:grid sm:grid-cols-2 sm:gap-x-grid lg:block" role="list">
+<details open data-page-contents class="border border-divider lg:border-0">
+	<summary class="tap-target cursor-pointer px-3 py-3 text-sm font-semibold text-primary lg:hidden">{label}</summary>
+	<nav aria-label={label}>
+	<p aria-hidden="true" class="editorial-label mb-3 hidden text-primary lg:block">{label}</p>
+	<ul class="border-t border-divider px-3 sm:grid sm:grid-cols-2 sm:gap-x-grid lg:block lg:px-0" role="list">
 		{items.map(({ id, heading }) => (
 			<li class="border-b border-divider">
 				<a
 					href={`#${id}`}
-					class="tap-target interactive-color flex items-center py-2 text-sm font-semibold text-primary underline-offset-4 hover:text-accent hover:underline"
+					class="tap-target interactive-color flex items-center border-s-2 border-transparent py-2 ps-3 text-sm font-semibold text-primary underline-offset-4 hover:text-accent hover:underline aria-[current=location]:border-accent aria-[current=location]:bg-canvas aria-[current=location]:text-accent"
 				>
 					<span class="wrap-anywhere">{heading}</span>
 				</a>
 			</li>
 		))}
 	</ul>
-</nav>
+	</nav>
+</details>
+
+<script>
+	const desktop = matchMedia('(min-width: 64rem)');
+	for (const contents of document.querySelectorAll<HTMLDetailsElement>('[data-page-contents]')) {
+		const links = [...contents.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+		const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+		const updateLayout = () => { contents.open = desktop.matches; };
+		const updateCurrent = () => {
+			const line = Math.min(innerHeight * 0.35, 240);
+			const current = sections.findLastIndex(section => section && section.getBoundingClientRect().top <= line);
+			links.forEach((link, index) => {
+				if (index === current) link.setAttribute('aria-current', 'location');
+				else link.removeAttribute('aria-current');
+			});
+		};
+		let frame = 0;
+		addEventListener('scroll', () => {
+			if (!frame) frame = requestAnimationFrame(() => { frame = 0; updateCurrent(); });
+		}, { passive: true });
+		desktop.addEventListener('change', updateLayout);
+		updateLayout();
+		updateCurrent();
+	}
+</script>

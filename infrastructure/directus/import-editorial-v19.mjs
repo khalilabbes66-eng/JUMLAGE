@@ -1,12 +1,20 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { createDraftWriter, readOffice } from './import-team.mjs';
+import { createDraftWriter, readOffice, withDraftImport } from './import-team.mjs';
 
 const reviewedFingerprint = '3f53cb474365a9131929f7a900ef31f891119b2179f21ee3edc83ba723a22bbb';
 const draft = { language_code: 'fr', publication_status: 'draft', authorization_status: 'not_requested' };
 const html = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const body = lines => lines.map(line => '<p>' + html(line) + '</p>').join('\n');
+const overviewShellTitles = {
+  home: { fr: 'Accueil', en: 'Home' },
+  project: { fr: 'Projet', en: 'Project' },
+  'partners-and-governance': { fr: 'Partenaires et gouvernance', en: 'Partners and Governance' },
+  'work-programme': { fr: 'Programme de travail', en: 'Work Programme' },
+  'results-and-resources': { fr: 'Résultats et ressources', en: 'Results and Resources' },
+  contact: { fr: 'Contact', en: 'Contact' },
+};
 
 export function prepareEditorial(paragraphs) {
   const fingerprint = createHash('sha256').update(JSON.stringify(paragraphs)).digest('hex');
@@ -28,6 +36,8 @@ export function prepareEditorial(paragraphs) {
   for (const [id, line] of [['institutions',268],['support',270],['team',276],['restricted',278],['extended',280]]) {
     page('partners-' + id, heading(line), null, [at(line + 1)]);
   }
+  page('partners-coordination', heading(272), null, [at(273)]);
+  page('partners-coordinators', heading(274), null, [at(275)]);
   page('work-programme', 'Programme de travail', at(303));
   page('results-and-resources', 'Résultats et ressources', at(393));
   page('result-competencies', heading(395), at(400), [at(402)]);
@@ -48,10 +58,15 @@ export function prepareEditorial(paragraphs) {
   page('result-clinical-emergencies', at(491), null, range(492, 493));
   page('result-clinical-funding', at(494), null, [at(495)]);
   page('result-library', heading(496), at(501), range(503, 515));
+  const libraryHeadings = new Set([503, 506, 508, 511, 513]);
+  pages.at(-1).body = range(503, 515).map((line, index) =>
+    libraryHeadings.has(503 + index) ? '<h2>' + html(line) + '</h2>' : body([line])).join('\n');
   page('contact', 'Contact', at(542));
   page('contact-general', at(551), null, [at(552)]);
   page('legal-notice', at(603), null, range(604, 611));
-  page('privacy-policy', at(612), null, [at(613)]);
+  pages.at(-1).body = [604, 606, 608, 610].map(index =>
+    '<h2>' + html(at(index)) + '</h2>\n' + body(at(index + 1).split(/(?<=\.)\s*(?=(?:Pr |Contact :))/u))).join('\n');
+  page('privacy-policy', at(612), null, at(613).split(/(?<=\.)\s*(?=L[ae]s? |Pour )/u));
   const workPackages = ['wp1','wp2','wp3'].map((key, position) => ({
     key, position, title: at(308 + position), description: at(147 + position * 2),
     funding_scope: key === 'wp2' ? at(495) : null,
@@ -97,12 +112,23 @@ export function prepareEnglish(plan, sidecar) {
 export async function writeEditorial(api, plan, english = new Map()) {
   const { ensure, created, existing } = createDraftWriter(api);
   const slug = key => key;
+  let filledOverviewDrafts = 0;
   async function translation(owner, id, group, key, values) {
     const translations = [['fr', values], ['en', english.get(group + ':' + key)]];
     for (const [language_code, copy] of translations) {
       if (!copy) continue;
       const fields = { [owner]: id, language_code };
-      await ensure('content_translations', fields, { ...draft, ...fields, ...(owner !== 'contact_id' && { slug: slug(key) }), ...copy });
+      const translationId = await ensure('content_translations', fields, { ...draft, ...fields,
+        ...(owner !== 'contact_id' && { slug: slug(key) }), ...copy });
+      const originalTitle = group === 'pages' && overviewShellTitles[key]?.[language_code];
+      if (!originalTitle || (!copy.body && !copy.description && originalTitle === copy.title)) continue;
+      const filter = { id: { _eq: translationId }, title: { _eq: originalTitle },
+        description: { _null: true }, body: { _null: true }, asset_id: { _null: true },
+        publication_status: { _eq: 'draft' }, authorization_status: { _eq: 'not_requested' } };
+      const updated = await api('/items/content_translations?fields=id', {
+        method: 'PATCH', body: { query: { filter }, data: copy },
+      });
+      filledOverviewDrafts += updated.length;
     }
   }
   for (const [position, { key, ...copy }] of plan.pages.entries()) {
@@ -127,25 +153,24 @@ export async function writeEditorial(api, plan, english = new Map()) {
     const id = await ensure('contact_information', { key }, { key, email, institution_id: institutionId });
     await translation('contact_id', id, 'contacts', key, { title });
   }
-  return { created, existing };
+  return { created, existing, filledOverviewDrafts };
 }
 
 async function main() {
   const [path, ...options] = process.argv.slice(2);
   const englishPath = options.find(option => option.startsWith('--english-json='))?.slice('--english-json='.length);
-  if (!path || options.some(option => !['--apply', '--dry-run', '--extracted-json'].includes(option) && !option.startsWith('--english-json=')) ||
-      (options.includes('--apply') && options.includes('--dry-run'))) {
-    throw new Error('Usage: node infrastructure/directus/import-editorial-v19.mjs <reviewed-docx> [--dry-run | --apply] [--english-json=PATH]');
+  const mode = options.filter(option => ['--apply', '--apply-hosted-drafts', '--dry-run'].includes(option));
+  if (!path || mode.length > 1 ||
+      options.some(option => !mode.includes(option) && option !== '--extracted-json' && !option.startsWith('--english-json='))) {
+    throw new Error('Usage: node infrastructure/directus/import-editorial-v19.mjs <reviewed-docx> [--dry-run | --apply | --apply-hosted-drafts] [--english-json=PATH]');
   }
   const source = options.includes('--extracted-json')
     ? JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/u, '')) : readOffice(path, 'Document');
   const plan = prepareEditorial(source);
   const english = englishPath ? prepareEnglish(plan, JSON.parse(readFileSync(englishPath, 'utf8').replace(/^\uFEFF/u, ''))) : new Map();
   console.log(JSON.stringify({ ...Object.fromEntries(Object.entries(plan).map(([key, records]) => [key, records.length])), english: english.size }));
-  if (!options.includes('--apply')) return;
-  const { directusOrigin, withAdmin } = await import('./client.mjs');
-  if (directusOrigin !== 'http://127.0.0.1:8056') throw new Error('Use the isolated Directus instance on port 8056.');
-  console.log(JSON.stringify(await withAdmin(api => writeEditorial(api, plan, english)), null, 2));
+  if (!mode.length || mode[0] === '--dry-run') return;
+  console.log(JSON.stringify(await withDraftImport(mode[0] === '--apply-hosted-drafts', api => writeEditorial(api, plan, english)), null, 2));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

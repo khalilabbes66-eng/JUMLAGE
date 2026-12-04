@@ -23,6 +23,10 @@ const committeeTitles = {
   team: 'Équipe du jumelage', coordination: 'Coordination du projet',
   restricted: 'Comité de pilotage restreint', extended: 'Comité de pilotage élargi',
 };
+const englishCommitteeTitles = {
+  team: 'Twinning team', coordination: 'Project coordination',
+  restricted: 'Restricted Steering Committee', extended: 'Extended Steering Committee',
+};
 const draft = { publication_status: 'draft', authorization_status: 'not_requested' };
 const normalize = value => (value ?? '').normalize('NFC').trim().replace(/\s+/gu, ' ');
 const normalizedName = value => normalize(value).toLocaleLowerCase('fr');
@@ -179,6 +183,21 @@ export function createDraftWriter(api) {
   return { ensure, created, existing };
 }
 
+export async function withDraftImport(hosted, write) {
+  const { directusOrigin, withAdmin } = await import('./client.mjs');
+  const target = hosted ? 'https://jumlage-cms.onrender.com' : 'http://127.0.0.1:8056';
+  if (directusOrigin !== target) throw new Error('The import target does not match the selected draft mode.');
+  return withAdmin(async api => {
+    if (hosted) {
+      const { fields } = await api('/schema/snapshot');
+      if (!fields.some(field => field.collection === 'committee_members' && field.field === 'representation_id')) {
+        throw new Error('The hosted draft import requires the installed V1.9 schema.');
+      }
+    }
+    return write(api);
+  });
+}
+
 export async function writeTeam(api, plan) {
   if (plan.errors.length) throw new Error('Vérifier le classeur avant tout import.');
   const { ensure, created, existing } = createDraftWriter(api);
@@ -199,6 +218,8 @@ export async function writeTeam(api, plan) {
     institutionIds.set(name, id);
     await ensure('content_translations', { institution_id: id, language_code: 'fr' },
       { institution_id: id, language_code: 'fr', title: name, ...draft });
+    await ensure('content_translations', { institution_id: id, language_code: 'en' },
+      { institution_id: id, language_code: 'en', title: name, ...draft });
   }
   const committeeIds = {};
   for (const [key, title] of Object.entries(committeeTitles)) {
@@ -206,6 +227,8 @@ export async function writeTeam(api, plan) {
     committeeIds[key] = id;
     await ensure('content_translations', { committee_id: id, language_code: 'fr' },
       { committee_id: id, language_code: 'fr', title, ...draft });
+    await ensure('content_translations', { committee_id: id, language_code: 'en' },
+      { committee_id: id, language_code: 'en', title: englishCommitteeTitles[key], ...draft });
   }
   const packageIds = new Map();
   for (const key of new Set(plan.packages.map(row => row.wp))) {
@@ -223,6 +246,9 @@ export async function writeTeam(api, plan) {
     const details = profile.values;
     await ensure('content_translations', { person_id: id, language_code: 'fr' }, {
       person_id: id, language_code: 'fr', title: profile.name, grade: details.C || null, expertise: details.E || null, ...draft,
+    });
+    await ensure('content_translations', { person_id: id, language_code: 'en' }, {
+      person_id: id, language_code: 'en', title: profile.name, ...draft,
     });
   }
   for (const [key, rows] of Object.entries({ ...plan.records, profiles: undefined, coordination: plan.coordination })) {
@@ -242,19 +268,17 @@ export async function writeTeam(api, plan) {
 
 async function main() {
   const [path, ...options] = process.argv.slice(2);
-  if (!path || options.some(value => !['--apply', '--dry-run', '--extracted-json'].includes(value)) ||
-      (options.includes('--apply') && options.includes('--dry-run'))) {
-    throw new Error('Usage: node infrastructure/directus/import-team.mjs <workbook> [--dry-run | --apply] [--extracted-json]');
+  const mode = options.filter(value => ['--apply', '--apply-hosted-drafts', '--dry-run'].includes(value));
+  if (!path || mode.length > 1 || options.some(value => !mode.includes(value) && value !== '--extracted-json')) {
+    throw new Error('Usage: node infrastructure/directus/import-team.mjs <workbook> [--dry-run | --apply | --apply-hosted-drafts] [--extracted-json]');
   }
   const input = options.includes('--extracted-json')
     ? JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/u, '')) : readOffice(path);
   const plan = prepareTeam(input);
   console.log(JSON.stringify({ ...plan.report, errors: plan.errors, notes: plan.notes }, null, 2));
   if (plan.errors.length) { process.exitCode = 1; return; }
-  if (!options.includes('--apply')) return;
-  const { directusOrigin, withAdmin } = await import('./client.mjs');
-  if (directusOrigin !== 'http://127.0.0.1:8056') throw new Error('Use the isolated Directus instance on port 8056.');
-  const result = await withAdmin(api => writeTeam(api, plan));
+  if (!mode.length || mode[0] === '--dry-run') return;
+  const result = await withDraftImport(mode[0] === '--apply-hosted-drafts', api => writeTeam(api, plan));
   console.log(JSON.stringify(result, null, 2));
 }
 

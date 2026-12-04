@@ -1,4 +1,5 @@
 import { convert } from 'html-to-text';
+import { editorialHtml } from './editorial-html';
 import * as bundled from '../../content/institutional';
 import { locales, sections, type Locale } from '../../i18n/navigation';
 import type {
@@ -18,7 +19,7 @@ type Link = { relation: string; source_translation_id: string; target_translatio
 type File = { asset_id: string; language_code: Locale; type: string; width: number; height: number; credit?: string };
 type GalleryEntry = { media_translation_id: string; asset_id: string; alt_text: string; caption?: string };
 export type CmsPayload = { rows: Row[]; links: Link[]; gallery: GalleryEntry[]; files: File[] };
-type PageCopy = { title: string; description: string; body?: string; image?: ImageAsset };
+type PageCopy = { title: string; description: string; body?: string; bodyHtml?: string; image?: ImageAsset };
 export type SiteContent = {
   articles: readonly Article[];
   resources: readonly Resource[];
@@ -116,6 +117,9 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
   const gallery = group(payload.gallery, entry => entry.media_translation_id);
   const file = (row: Row, asset = row.asset_id) => asset && uuid.test(asset) ? supportedFiles.get(row.language_code + ':' + asset) : undefined;
   const filePath = (item: File) => '/api/cms/assets/' + item.language_code + '/' + item.asset_id;
+  const eligibleImages = Object.fromEntries(locales.map(locale => [
+    locale, new Set(payload.files.filter(item => item.language_code === locale && uuid.test(item.asset_id) && raster.has(item.type)).map(filePath)),
+  ])) as Record<Locale, Set<string>>;
   function image(row: Row, asset?: string | null, alt?: string | null, caption?: string | null): ImageAsset | undefined {
     const item = file(row, asset);
     if (!item || !raster.has(item.type) || !(item.width > 0 && item.height > 0)) return undefined;
@@ -138,10 +142,11 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
     };
   }
   function pageContent(row: Row): PageCopy {
-    return { title: row.title, description: row.description ?? '', body: plain(row.body), image: image(row) };
+    return { title: row.title, description: row.description ?? '', body: plain(row.body),
+      bodyHtml: editorialHtml(row.body, eligibleImages[row.language_code]), image: image(row, row.asset_id, row.alt_text, row.caption) };
   }
 
-  const resources: Resource[] = locales.flatMap(locale => rows(locale, 'resources').flatMap(row => {
+  const resourcesFor = (locale: Locale): Resource[] => rows(locale, 'resources').flatMap(row => {
     const asset = file(row);
     const href = row.access_mode === 'download' ? (asset && filePath(asset))
       : row.access_mode === 'external' ? https(row.external_url) : (asset ? filePath(asset) : https(row.external_url));
@@ -158,7 +163,7 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
       date: cleanDate(row.document_date), version: row.version_label ?? undefined,
       ...workLinks(row), category, categoryLabel: categoryRow?.title, topic,
       access: { type: row.access_mode === 'download' || row.access_mode === 'external' ? row.access_mode : 'consultation', href } }];
-  }));
+  });
 
   function mediaPhotos(row: Row) {
     const entries = gallery.get(row.translation_id) ?? [];
@@ -176,7 +181,7 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
       title: row.title, summary: row.description ?? '', eventDate: cleanDate(row.event_date),
       publicationDate: cleanDate(row.publication_date) ?? row.publication_date, location: row.location ?? undefined,
       category, categoryLabel: categoryRow?.title, ...workLinks(row),
-      context: plain(row.body), featuredImage: image(row),
+      bodyHtml: editorialHtml(row.body, eligibleImages[locale]), featuredImage: image(row),
       gallery: relatedMedia.flatMap(item => (item.kind === 'image' ? [image(item, item.asset_id, item.alt_text, item.caption)] : mediaPhotos(item)))
         .filter((item): item is ImageAsset => Boolean(item)),
       relatedResourceIds: children(row, 'articles_resources').map(item => item.translation_id),
@@ -257,7 +262,7 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
     });
     const pages = new Map(rows(locale, 'pages').map(row => [row.key ?? '', pageContent(row)]));
     const settings = rows(locale, 'site_settings')[0];
-    return { fromCms: true, articles, resources, media, institutions, people, programme, committees, governance, contactInformation, pages,
+    return { fromCms: true, articles, resources: resourcesFor(locale), media, institutions, people, programme, committees, governance, contactInformation, pages,
       settings: settings && { title: settings.title, footer: settings.footer_text ?? plain(settings.body) } };
   }
 

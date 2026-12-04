@@ -14,6 +14,7 @@ import ResourcesSection from '../sections/ResourcesSection.astro';
 import WorkPackagesSection from '../sections/WorkPackagesSection.astro';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import EditorialImage from '../ui/EditorialImage.astro';
 
 interface Props {
 	locale: Locale;
@@ -41,15 +42,14 @@ const latestNews = publicArticles(locale, data.articles).slice(0, 3).map((articl
 		heading={page?.title ?? projectName[locale]}
 		kicker={page?.title ? projectName[locale] : ''}
 		description={data.fromCms ? description : text.heroDescription}
-		introduction={page?.body}
+		introduction={page?.bodyHtml}
 		period={projectPeriod}
 		href={localizedPath(locale, project[locale].slug)}
 		linkLabel={text.exploreProject}
 		showMedia={Boolean(page?.image)}
 	>
 		<Fragment slot="media">
-			{page?.image && <img src={page.image.src} width={page.image.width} height={page.image.height} alt={page.image.alt}
-				fetchpriority="high" class="block h-auto w-full rounded-2xl shadow-sm" />}
+			<EditorialImage image={page?.image} priority />
 		</Fragment>
 	</HeroSection>
 	<KeyFigures heading={text.figures} figures={getKeyFigures(locale)} />

@@ -38,9 +38,9 @@ responsive, accessible, secure and maintainable.
 ## Design System
 
 Use the editorial design tokens in `src/styles/global.css` and the patterns
-in `docs/DESIGN_SYSTEM.md`. Forest ink (#132E28), sage canvas (#F1F4F0),
+in `docs/DESIGN_SYSTEM.md`. Forest green (#142F28), sage canvas (#EAF2ED),
 white surfaces and green accent (#23674F) provide the interface colors.
-Pair Georgia editorial titles with self-hosted Plus Jakarta Sans body copy.
+Pair self-hosted Source Serif 4 editorial titles with Inter body copy.
 Use fluid type and spacing, thin rules, and a clear reading width.
 Reserve filled accent buttons for priority actions.
 

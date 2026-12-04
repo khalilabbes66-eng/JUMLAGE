@@ -34,12 +34,12 @@ const breadcrumbs = [{ label: home[locale].label, href: localizedPath(locale) },
 	<div class="bg-surface">
 		<Container class:list={['py-block lg:pb-section', contents?.length && 'editorial-grid']}>
 			{contents?.length ? (
-				<div class="min-w-0 md:col-span-12 lg:sticky lg:top-6 lg:col-span-4 lg:self-start lg:pe-grid">
+				<div class="min-w-0 md:col-span-12 lg:sticky lg:top-6 lg:col-span-3 lg:self-start">
 					<PageContents label={text.contents} items={contents} />
 				</div>
 			) : null}
-			<div class:list={['min-w-0 space-y-block', contents?.length && 'md:col-span-12 lg:col-span-8']}>
-				{cmsPage?.body && <p class="editorial-prose whitespace-pre-line">{cmsPage.body}</p>}
+			<div class:list={['min-w-0 space-y-block', contents?.length && 'md:col-span-12 lg:col-span-9']}>
+				{cmsPage?.bodyHtml && <div class="editorial-prose" set:html={cmsPage.bodyHtml} />}
 				<slot />
 			</div>
 		</Container>

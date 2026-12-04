@@ -50,9 +50,11 @@ const contents = [
 		</div>}
 	</EditorialPanel>
 	<EditorialPanel id="coordination" heading={text.coordination}>
+		{copy('coordination') && <p class="editorial-prose mb-4">{copy('coordination')}</p>}
 		<TeamDirectory {locale} {people} memberships={members('coordination')} />
 	</EditorialPanel>
 	<EditorialPanel id="coordinators" heading={text.coordinators}>
+		{copy('coordinators') && <p class="editorial-prose mb-4">{copy('coordinators')}</p>}
 		{programme.filter(item => item.leaderIds?.length).map(item => (
 			<div class="mt-4">
 				<h3 class="mb-2 font-bold text-primary">{item.code} · {item.title[locale]}</h3>

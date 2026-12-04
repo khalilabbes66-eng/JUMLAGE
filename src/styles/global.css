@@ -1,32 +1,40 @@
 @import 'tailwindcss';
 
 @font-face {
-	font-family: 'Plus Jakarta Sans';
-	src: url('/fonts/PlusJakartaSans-Latin.woff2') format('woff2');
-	font-weight: 200 800;
+	font-family: Inter;
+	src: url('/fonts/InterVariable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Source Serif 4';
+	src: url('/fonts/SourceSerif4.woff2') format('woff2');
+	font-weight: 200 900;
 	font-style: normal;
 	font-display: swap;
 }
 
 @theme static {
-	--color-canvas: #f1f4f0;
+	--color-canvas: #eaf2ed;
 	--color-surface: #ffffff;
-	--color-primary: #132e28;
+	--color-primary: #142f28;
 	--color-accent: #23674f;
 	--color-accent-hover: #174f3b;
-	--color-ink: var(--color-primary);
-	--color-muted: #4c5e56;
+	--color-ink: #202923;
+	--color-muted: #4c6055;
 	--color-divider: #cbd5cd;
 	--color-tint: #e1ebe0;
-	--font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-	--font-editorial: Georgia, 'Times New Roman', serif;
+	--font-sans: Inter, system-ui, sans-serif;
+	--font-editorial: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 	--container-content: 81rem;
 	--container-prose: 65ch;
 	--radius-panel: 0.25rem;
 	--spacing-gutter: clamp(1.125rem, 0.55rem + 2.8vi, 4rem);
 	--spacing-grid: clamp(1rem, 0.5rem + 1.6vi, 2rem);
 	--spacing-block: clamp(1.5rem, 1rem + 2vi, 3rem);
-	--spacing-section: clamp(3rem, 1.75rem + 3.5vi, 5.25rem);
+	--spacing-section: clamp(2.25rem, 1.375rem + 3vi, 4.25rem);
 	--text-body: clamp(1rem, 0.96rem + 0.2vi, 1.125rem);
 	--text-body--line-height: 1.65;
 	--text-masthead: clamp(1.25rem, 1rem + 0.8vi, 1.75rem);
@@ -35,8 +43,8 @@
 	--text-heading--line-height: 1.12;
 	--text-page: clamp(2.45rem, 1.55rem + 3vi, 4.75rem);
 	--text-page--line-height: 1.04;
-	--text-display: clamp(2.65rem, 1.3rem + 5.45vi, 6.3rem);
-	--text-display--line-height: 1;
+	--text-display: clamp(2.45rem, 1.6rem + 3.25vi, 4.75rem);
+	--text-display--line-height: 1.04;
 }
 
 @utility editorial-label {
@@ -66,7 +74,7 @@
 	}
 
 	& :where(h2, h3, h4) {
-		@apply leading-tight font-semibold text-primary;
+		@apply font-editorial leading-tight font-semibold text-primary;
 		margin-block-start: 1.6em;
 	}
 
@@ -75,6 +83,10 @@
 	}
 
 	& :where(h3) {
+		@apply text-2xl;
+	}
+
+	& :where(h4) {
 		@apply text-xl;
 	}
 
@@ -104,6 +116,26 @@
 
 	& :where(blockquote) {
 		@apply border-s-2 border-accent ps-4 text-primary;
+	}
+
+	& :where(table) {
+		@apply w-full border-collapse text-start text-sm;
+	}
+
+	& :where(th, td) {
+		@apply border-b border-divider p-2 text-start align-top;
+	}
+
+	& :where(th) {
+		@apply bg-canvas font-semibold text-primary;
+	}
+
+	& :where(caption) {
+		@apply mb-2 text-start text-sm text-muted;
+	}
+
+	& :where(img) {
+		@apply h-auto max-w-full;
 	}
 }
 

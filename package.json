@@ -16,12 +16,16 @@
     "@astrojs/vercel": "11.0.22",
     "@directus/sdk": "27.2.0",
     "astro": "^7.4.13",
-    "html-to-text": "10.0.1"
+    "html-to-text": "10.0.1",
+    "sanitize-html": "2.18.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/html-to-text": "9.0.4",
     "@types/node": "22.20.7",
+    "@types/sanitize-html": "2.16.2",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.1",
     "tailwindcss": "^4.3.5"
   },
   "overrides": {
