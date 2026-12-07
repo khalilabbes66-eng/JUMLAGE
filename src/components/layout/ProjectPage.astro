@@ -24,7 +24,7 @@ const sections = projectSectionOrder.flatMap<{ id: string; heading: string; para
 	const entry = data.pages.get('project-' + id) ?? (id === 'overview' ? record : undefined);
 	return entry ? [{ id, heading: id === 'overview' && entry === record ? section.heading : entry.title,
 		bodyHtml: entry === record ? undefined : entry.bodyHtml,
-		paragraphs: !entry.bodyHtml && entry.description ? [entry.description] : [], image: entry.image }] : [];
+		paragraphs: entry !== record && !entry.bodyHtml && entry.description ? [entry.description] : [], image: entry.image }] : [];
 });
 ---
 

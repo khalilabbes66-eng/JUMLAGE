@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { createDraftWriter, readOffice, withDraftImport } from './import-team.mjs';
 
 const reviewedFingerprint = '3f53cb474365a9131929f7a900ef31f891119b2179f21ee3edc83ba723a22bbb';
+const priorBodies = Symbol('prior reviewed French draft bodies');
 const draft = { language_code: 'fr', publication_status: 'draft', authorization_status: 'not_requested' };
 const html = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const body = lines => lines.map(line => '<p>' + html(line) + '</p>').join('\n');
@@ -25,7 +26,13 @@ export function prepareEditorial(paragraphs) {
   const range = (from, to) => paragraphs.slice(from - 1, to);
   const heading = index => at(index).replace(/^\d+(?:\.\d+)*\.?\s+/u, '');
   const pages = [];
+  const previousFrenchBodies = new Map();
   const page = (key, title, description, lines = []) => pages.push({ key, title, description, body: body(lines) || null });
+  const reviseBody = (key, previous, revised) => {
+    const entry = pages.find(page => page.key === key);
+    previousFrenchBodies.set('pages:' + key, previous);
+    entry.body = body(revised);
+  };
   page('home', at(137), at(138), [at(139)]);
   page('project', at(157), null);
   for (const [index, key] of ['overview','cooperation','objectives','methodology','impact'].entries()) {
@@ -38,6 +45,8 @@ export function prepareEditorial(paragraphs) {
   }
   page('partners-coordination', heading(272), null, [at(273)]);
   page('partners-coordinators', heading(274), null, [at(275)]);
+  reviseBody('partners-coordinators', body([at(275)]), at(275).split(/(?<=\.)\s*(?=WP[23] :)/u));
+  reviseBody('partners-team', body([at(277)]), [at(277), at(730)]);
   page('work-programme', 'Programme de travail', at(303));
   page('results-and-resources', 'Résultats et ressources', at(393));
   page('result-competencies', heading(395), at(400), [at(402)]);
@@ -64,9 +73,14 @@ export function prepareEditorial(paragraphs) {
   page('contact', 'Contact', at(542));
   page('contact-general', at(551), null, [at(552)]);
   page('legal-notice', at(603), null, range(604, 611));
-  pages.at(-1).body = [604, 606, 608, 610].map(index =>
-    '<h2>' + html(at(index)) + '</h2>\n' + body(at(index + 1).split(/(?<=\.)\s*(?=(?:Pr |Contact :))/u))).join('\n');
-  page('privacy-policy', at(612), null, at(613).split(/(?<=\.)\s*(?=L[ae]s? |Pour )/u));
+  const legalBody = separator => [604, 606, 608, 610].map(index =>
+    '<h2>' + html(at(index)) + '</h2>\n' + body(at(index + 1).split(separator))).join('\n');
+  previousFrenchBodies.set('pages:legal-notice', legalBody(/(?<=\.)\s*(?=(?:Pr |Contact :))/u));
+  pages.at(-1).body = legalBody(/(?<=\.)\s*(?=(?:Il |Pr |Contact :|Les logos |Toute reproduction ))/u);
+  const privacyParagraphs = at(613).split(/(?<=\.)\s*(?=L[ae]s? |Pour )/u);
+  page('privacy-policy', at(612), null, privacyParagraphs);
+  reviseBody('privacy-policy', body(privacyParagraphs), privacyParagraphs.map(line =>
+    line.replace(/\s*:\s*(?=\S+@)/u, ' : ')));
   const workPackages = ['wp1','wp2','wp3'].map((key, position) => ({
     key, position, title: at(308 + position), description: at(147 + position * 2),
     funding_scope: key === 'wp2' ? at(495) : null,
@@ -74,6 +88,8 @@ export function prepareEditorial(paragraphs) {
   const activities = range(330, 335).map((line, position) => ({
     key: 'wp1-' + (position + 1), wp: 'wp1', position, title: line.replace(/^1\.\d+\s*/u, '').replace(/\s*▾$/u, ''),
   }));
+  activities[2].body = body([at(336).match(/Élaborer[^.]+\./u)[0]]);
+  previousFrenchBodies.set('activities:wp1-3', null);
   activities.push({ key: 'wp3-1', wp: 'wp3', position: 0, title: 'Restitution finale' });
   const contacts = [
     ['project','Contact général',553], ['enmv','ENMV',555], ['envt','ENVT',556],
@@ -82,7 +98,9 @@ export function prepareEditorial(paragraphs) {
     if (!email) throw new Error('No email found in the reviewed contact field.');
     return { key, title, email };
   });
-  return { pages, workPackages, activities, contacts };
+  return Object.assign({ pages, workPackages, activities, contacts }, {
+    [priorBodies]: previousFrenchBodies,
+  });
 }
 
 export function prepareEnglish(plan, sidecar) {
@@ -113,6 +131,7 @@ export async function writeEditorial(api, plan, english = new Map()) {
   const { ensure, created, existing } = createDraftWriter(api);
   const slug = key => key;
   let filledOverviewDrafts = 0;
+  let refreshedFrenchDrafts = 0;
   async function translation(owner, id, group, key, values) {
     const translations = [['fr', values], ['en', english.get(group + ':' + key)]];
     for (const [language_code, copy] of translations) {
@@ -120,6 +139,18 @@ export async function writeEditorial(api, plan, english = new Map()) {
       const fields = { [owner]: id, language_code };
       const translationId = await ensure('content_translations', fields, { ...draft, ...fields,
         ...(owner !== 'contact_id' && { slug: slug(key) }), ...copy });
+      const recordKey = group + ':' + key;
+      if (language_code === 'fr' && plan[priorBodies]?.has(recordKey)) {
+        const previousBody = plan[priorBodies].get(recordKey);
+        const updated = await api('/items/content_translations?fields=id', {
+          method: 'PATCH', body: { query: { filter: { id: { _eq: translationId },
+            title: { _eq: copy.title }, description: { _null: true },
+            body: previousBody === null ? { _null: true } : { _eq: previousBody },
+            publication_status: { _eq: 'draft' }, authorization_status: { _eq: 'not_requested' },
+          } }, data: { body: copy.body } },
+        });
+        refreshedFrenchDrafts += updated.length;
+      }
       const originalTitle = group === 'pages' && overviewShellTitles[key]?.[language_code];
       if (!originalTitle || (!copy.body && !copy.description && originalTitle === copy.title)) continue;
       const filter = { id: { _eq: translationId }, title: { _eq: originalTitle },
@@ -141,9 +172,9 @@ export async function writeEditorial(api, plan, english = new Map()) {
     packages.set(key, id);
     await translation('work_package_id', id, 'workPackages', key, copy);
   }
-  for (const { key, wp, position, title } of plan.activities) {
+  for (const { key, wp, position, ...copy } of plan.activities) {
     const id = await ensure('activities', { key }, { key, position, work_package_id: packages.get(wp) });
-    await translation('activity_id', id, 'activities', key, { title });
+    await translation('activity_id', id, 'activities', key, copy);
   }
   const institutions = await api('/items/institutions?fields=id,key&limit=-1');
   const institutionsByKey = new Map(institutions.map(row => [row.key, row.id]));
@@ -153,7 +184,7 @@ export async function writeEditorial(api, plan, english = new Map()) {
     const id = await ensure('contact_information', { key }, { key, email, institution_id: institutionId });
     await translation('contact_id', id, 'contacts', key, { title });
   }
-  return { created, existing, filledOverviewDrafts };
+  return { created, existing, filledOverviewDrafts, refreshedFrenchDrafts };
 }
 
 async function main() {
