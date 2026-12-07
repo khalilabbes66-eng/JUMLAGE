@@ -33,7 +33,7 @@ const linkClass = 'tap-target inline-flex items-center text-sm underline underli
 			</div>
 			<nav aria-labelledby="footer-navigation">
 				<h2 id="footer-navigation" class="editorial-label">{locale === 'fr' ? 'Navigation' : 'Site navigation'}</h2>
-				<ul class="grid sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+				<ul class="grid grid-cols-2 gap-x-4 md:grid-cols-1 xl:grid-cols-2">
 					{[home, ...sections.filter(section => section !== contact)].map(section => <li><a href={localizedPath(locale, section[locale].slug)} class={linkClass}>{section[locale].label}</a></li>)}
 				</ul>
 			</nav>

@@ -6,8 +6,15 @@ import type { GovernanceMembership, Person } from '../../types/institutional';
 import EmptyState from '../ui/EmptyState.astro';
 import PersonProfile from './PersonProfile.astro';
 
-interface Props { locale: Locale; people: readonly Person[]; memberships?: readonly GovernanceMembership[]; compactEmpty?: boolean; showCount?: boolean }
-const { locale, people, memberships, compactEmpty = false, showCount = false } = Astro.props;
+interface Props {
+	locale: Locale;
+	people: readonly Person[];
+	memberships?: readonly GovernanceMembership[];
+	compactEmpty?: boolean;
+	showCount?: boolean;
+	headingLevel?: 'h3' | 'h4';
+}
+const { locale, people, memberships, compactEmpty = false, showCount = false, headingLevel } = Astro.props;
 const text = institutionalText[locale];
 const profiles = people.filter(isPublic);
 const byId = new Map(profiles.map(person => [person.id, person]));
@@ -27,7 +34,7 @@ const representations = directory.length > peopleCount
 	<>
 	{showCount && <p class="mb-3 text-sm font-semibold text-muted">{count}{representations}</p>}
 	<ul class="grid gap-grid xl:grid-cols-2" role="list">
-		{directory.map(({ person, institutionId, role }) => <li class="min-w-0"><PersonProfile {locale} {person} {institutionId} {role} /></li>)}
+		{directory.map(({ person, institutionId, role }) => <li class="min-w-0"><PersonProfile {locale} {person} {institutionId} {role} {headingLevel} /></li>)}
 	</ul>
 	</>
 ) : compactEmpty ? <p class="text-sm text-muted">{text.profilesPending}</p>
