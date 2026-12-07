@@ -11,6 +11,10 @@ export default defineConfig({
 	adapter: env.VERCEL || env.JUMLAGE_ADAPTER === 'vercel' ? vercel() : node({ mode: 'standalone' }),
 	vite: {
 		plugins: [tailwindcss()],
+		ssr: {
+			// Resolve the sanitizer's CommonJS-to-ESM imports at build time.
+			noExternal: ['sanitize-html', 'htmlparser2'],
+		},
 	},
 	i18n: {
 		defaultLocale: 'fr',
