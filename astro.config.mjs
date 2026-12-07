@@ -12,8 +12,12 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss()],
 		ssr: {
-			// Resolve the sanitizer's CommonJS-to-ESM imports at build time.
-			noExternal: ['sanitize-html', 'htmlparser2'],
+			// Bundle the sanitizer and its dependencies so the function needs no runtime require(ESM).
+			noExternal: [
+				'sanitize-html', 'htmlparser2', 'escape-string-regexp', 'is-plain-object', 'parse-srcset',
+				'launder', 'dayjs',
+				'postcss', 'nanoid', 'picocolors', 'source-map-js',
+			],
 		},
 	},
 	i18n: {

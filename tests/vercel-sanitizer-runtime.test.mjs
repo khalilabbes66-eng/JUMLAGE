@@ -1,11 +1,23 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
+import { cp, mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
 
-test('Vercel SSR sanitizes CMS HTML with require(ESM) disabled', async () => {
+test('The packaged Vercel function sanitizes CMS HTML with require(ESM) disabled', async t => {
   assert.equal(process.features.require_module, false, 'Run with --no-experimental-require-module');
+
+  // Keep Node's dependency lookup from falling back to the checkout's node_modules.
+  const isolated = await mkdtemp(join(tmpdir(), 'jumlage-vercel-'));
+  t.after(() => rm(isolated, { recursive: true, force: true }));
+  await cp(new URL('../.vercel/output/functions/_render.func/', import.meta.url), isolated, {
+    recursive: true,
+    dereference: true,
+  });
 
   const token = randomBytes(32).toString('hex');
   const rows = ['fr', 'en'].map(locale => ({
@@ -33,7 +45,7 @@ test('Vercel SSR sanitizes CMS HTML with require(ESM) disabled', async () => {
   process.env.JUMLAGE_DELIVERY_TOKEN = token;
   delete process.env.JUMLAGE_PREVIEW_MODE;
   try {
-    const artifact = new URL('../.vercel/output/functions/_render.func/dist/server/entry.mjs', import.meta.url);
+    const artifact = pathToFileURL(join(isolated, 'dist/server/entry.mjs'));
     const { default: app } = await import(artifact.href);
     for (const locale of ['fr', 'en']) {
       const response = await app.fetch(new Request('https://jumlage.vercel.app/' + locale + '/'));
