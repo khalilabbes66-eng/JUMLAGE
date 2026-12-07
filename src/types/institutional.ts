@@ -147,6 +147,7 @@ export interface ContactInformation extends Publication {
 	id: string;
 	institution?: InstitutionId;
 	label: Localized<string>;
+	description?: string;
 	email?: string;
 	telephone?: string;
 	address?: readonly string[];

@@ -27,14 +27,15 @@ const coordinators = governance.filter(item => item.group === 'coordination');
 	{contents.map(({ id, heading, records }) => (
 		<EditorialPanel {id} {heading}>
 			{id === 'general-contact' && pages.get('contact-general')?.body &&
-				<p class="mb-4 whitespace-pre-line">{pages.get('contact-general')?.body}</p>}
+				<p class="editorial-prose mb-4 whitespace-pre-line">{pages.get('contact-general')?.body}</p>}
 			{!records ? <InstitutionLinks {locale} /> : records.length === 0 ? (
 				<EmptyState label={text.pending} message={text.contactPending} />
 			) : (
 				<ul class="grid gap-grid sm:grid-cols-2" role="list">
 					{records.map((record) => (
-						<li class="min-w-0 border-s-2 border-accent bg-canvas p-4 wrap-anywhere">
-							<h3 class="font-bold text-primary">{record.label[locale]}</h3>
+						<li class="min-w-0 border-s-2 border-accent bg-canvas p-4 wrap-anywhere sm:p-5">
+							<h3 class="font-editorial text-xl font-semibold text-primary">{record.label[locale]}</h3>
+							{record.description && <p class="mt-1 text-sm whitespace-pre-line text-ink">{record.description}</p>}
 							{record.institution && <p class="text-sm text-muted">{institutions.find((item) => item.id === record.institution)?.name}</p>}
 							<dl class="mt-3 space-y-2 text-sm">
 								{record.email && <div><dt class="font-bold">{text.email}</dt><dd><a href={'mailto:' + record.email} class="tap-target inline-flex items-center underline">{record.email}</a></dd></div>}

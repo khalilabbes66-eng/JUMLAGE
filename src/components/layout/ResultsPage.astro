@@ -25,6 +25,11 @@ const detailPages = topic ? [...data.pages].filter(([key]) => key.startsWith('re
 const contents = detailPages.map(([id, page]) => ({ id, heading: page.title }));
 const framework = topic?.id === 'competencies' && data.pages.has('result-competencies');
 const facts = locale === 'fr' ? ['macro-compétences','sous-compétences','capacités'] : ['macro-competencies','sub-competencies','capacities'];
+const topics = resultTopics.map(item => ({
+	href: topicPath(locale, item),
+	title: item[locale].title,
+	description: data.pages.get('result-' + item.id)?.description,
+}));
 ---
 
 <InstitutionalPage
@@ -37,12 +42,13 @@ const facts = locale === 'fr' ? ['macro-compétences','sous-compétences','capac
 	alternatePath={topic ? topicPath(alternateLocale(locale), topic) : undefined}
 >
 	{!topic && (
-		<ul class="grid gap-x-grid border-b border-divider md:grid-cols-2" role="list">
-			{resultTopics.map((item) => (
-				<li class="min-w-0 border-t border-divider py-2">
-					<EditorialLink href={topicPath(locale, item)} class="w-full">
-						{item[locale].title}
-					</EditorialLink>
+		<ul class="grid gap-grid md:grid-cols-2" role="list">
+			{topics.map(({ href, title, description }) => (
+				<li class="min-w-0">
+					<a {href} class="interactive-color group block h-full border border-divider border-t-2 border-t-accent bg-surface p-4 hover:bg-canvas sm:p-5">
+						<h2 class="font-editorial text-xl leading-tight font-semibold wrap-anywhere text-primary underline-offset-4 group-hover:underline sm:text-2xl">{title}</h2>
+						{description && <p class="mt-2 max-w-prose text-sm text-muted">{description}</p>}
+					</a>
 				</li>
 			))}
 		</ul>

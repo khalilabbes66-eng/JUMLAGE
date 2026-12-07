@@ -241,6 +241,7 @@ export function mapCms(payload: CmsPayload): Record<Locale, SiteContent> {
     const contactInformation = rows(locale, 'contact_information').map((row): ContactInformation => ({
       ...publicStatus, id: row.parent_id, label: localized(row.title),
       institution: row.institution_id ?? undefined,
+      description: row.description ?? undefined,
       email: email(row.email), telephone: row.phone ?? undefined, address: row.address?.split(/\r?\n/).filter(Boolean),
     }));
     const media = rows(locale, 'media').flatMap((row): Media[] => {
