@@ -13,7 +13,7 @@ The repository replaces Directus as the source for new publications. PostgreSQL,
 
 ## Publication boundary
 
-The current GitHub repository is public. The OAuth callback rejects it. The owner must confirm private visibility and set the two allowed accounts before any editor uploads drafts. Decap's GitHub backend requires the OAuth App `repo` scope for a private repository. That gives the browser a token with the signed-in user's GitHub permissions. Repository-wide rights and changes to protected branches must be managed through GitHub. Enforcing content-directory-only access would require a separate publishing mechanism. [GitHub CMS setup](GITHUB_CMS_SETUP.md)
+The OAuth callback requires the exact JUMLAGE repository to be private. Configure both allowed accounts before any editor uploads drafts. Decap's GitHub backend requires the OAuth App `repo` scope for a private repository. That gives the browser a token with the signed-in user's GitHub permissions. Repository-wide rights and changes to protected branches must be managed through GitHub. Enforcing content-directory-only access would require a separate publishing mechanism. [GitHub CMS setup](GITHUB_CMS_SETUP.md)
 
 Use an authenticated Vercel preview for review. Repository privacy and `noindex` are different controls. Each static build skips unapproved entries and copies only referenced approved media. Protected previews therefore also show only the public-eligible data set. Review unapproved text and media inside the authorized Git or Decap workflow.
 

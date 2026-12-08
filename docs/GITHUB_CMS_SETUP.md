@@ -4,7 +4,7 @@ Le site public de JUMLAGE est construit par Astro. Le formulaire de connexion es
 
 ## 1. Préparer le dépôt GitHub
 
-1. Dans les paramètres de `khalilabbes66-eng/JUMLAGE`, passez le dépôt en visibilité **Private** avant toute utilisation de Decap pour des brouillons. La visibilité vérifiée pendant la migration était **Public**. Le serveur d’authentification refuse la connexion tant que le dépôt n’est pas privé.
+1. Conservez `khalilabbes66-eng/JUMLAGE` en visibilité **Private** pour les brouillons Decap. L’API GitHub authentifiée a confirmé cette visibilité après la migration. Le serveur d’authentification vérifie ce réglage lors de la connexion.
 2. Donnez un accès individuel en écriture aux deux personnes autorisées. Relevez l’identifiant numérique GitHub de chaque compte. L’autorisation du CMS vérifie ces identifiants et la permission d’écriture sur le dépôt à chaque nouvelle connexion.
 3. Utilisez `main` comme branche de publication. Autorisez la méthode de fusion nécessaire au flux Decap. Les règles GitHub en place doivent permettre à l’éditrice de fusionner après la validation institutionnelle. Gardez les validations de construction et les limites d’accès convenues pour le dépôt.
 

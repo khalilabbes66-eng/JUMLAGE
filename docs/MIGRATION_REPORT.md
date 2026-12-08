@@ -8,7 +8,7 @@ The export contained zero eligible institutional, publication, resource, media o
 
 ## Release gates
 
-- GitHub currently reports the repository as public. The OAuth handler denies access with that visibility. The owner must set private visibility, configure the OAuth App, allowlist both immutable user IDs and confirm repository write access.
+- The authenticated GitHub API confirmed that the repository is private, and an anonymous request returned HTTP 404. The OAuth App, both immutable user IDs and repository write access still require setup and hosted verification.
 - Verify Vercel preview protection and free-plan eligibility. The personal account and institutional use must satisfy the provider's current conditions. Test a real editorial merge and automatic Vercel build before opening the workflow. [GitHub CMS setup](GITHUB_CMS_SETUP.md)
 - Obtain institutional approval for the protected source material and production cutover. A static build cannot revoke files already delivered from a previous URL. [Static architecture](STATIC_ARCHITECTURE.md)
 
