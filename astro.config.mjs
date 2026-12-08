@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
+import { editorialPreview } from './scripts/editorial-preview.mjs';
 
 const useVercel = Boolean(env.VERCEL || env.JUMLAGE_ADAPTER === 'vercel');
 
@@ -11,6 +12,7 @@ const useVercel = Boolean(env.VERCEL || env.JUMLAGE_ADAPTER === 'vercel');
 export default defineConfig({
 	output: 'static',
 	adapter: useVercel ? vercel() : node({ mode: 'standalone' }),
+	integrations: [editorialPreview({ requested: env.JUMLAGE_EDITORIAL_PREVIEW === '1', hosted: useVercel })],
 	vite: {
 		plugins: [tailwindcss()],
 		ssr: {

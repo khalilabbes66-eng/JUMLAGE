@@ -1,15 +1,16 @@
 ---
 import { institutionalText } from '../../i18n/institutional';
 import type { Locale } from '../../i18n/navigation';
-import { isPublic, publicHref } from '../../lib/institutional';
+import { publicHref } from '../../lib/institutional';
+import { visibleInstitutionalRecord } from '../../lib/editorial-review';
 import type { ImageAsset } from '../../types/institutional';
 import EditorialImage from '../ui/EditorialImage.astro';
 import EditorialLink from '../ui/EditorialLink.astro';
 
-interface Props { locale: Locale; id: string; label: string; photos: readonly ImageAsset[] }
-const { locale, id, label, photos } = Astro.props;
+interface Props { locale: Locale; id: string; label: string; photos: readonly ImageAsset[]; editorialReview?: boolean }
+const { locale, id, label, photos, editorialReview } = Astro.props;
 const text = institutionalText[locale];
-const approved = photos.filter((photo) => isPublic(photo) && Boolean(publicHref(photo.src)));
+const approved = photos.filter((photo) => visibleInstitutionalRecord(photo, editorialReview) && Boolean(publicHref(photo.src)));
 const photoId = (index: number) => id + '-photo-' + (index + 1);
 ---
 
@@ -17,7 +18,7 @@ const photoId = (index: number) => id + '-photo-' + (index + 1);
 	<ol aria-label={label} class="grid items-start gap-grid md:grid-cols-2" role="list">
 		{approved.map((photo, index) => (
 			<li id={photoId(index)} tabindex="-1" class="min-w-0 scroll-mt-4 border-b border-divider pb-3">
-				<EditorialImage image={photo} />
+				<EditorialImage image={photo} {editorialReview} />
 				{approved.length > 1 && (
 					<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
 						<span class="text-sm text-muted">{text.photo} {index + 1} {text.of} {approved.length}</span>

@@ -50,7 +50,7 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 		showMedia={Boolean(page?.image)}
 	>
 		<Fragment slot="media">
-			<EditorialImage image={page?.image} priority />
+			<EditorialImage image={page?.image} editorialReview={data.editorialReview} priority />
 		</Fragment>
 	</HeroSection>
 	<KeyFigures heading={text.figures} figures={getKeyFigures(locale)} />

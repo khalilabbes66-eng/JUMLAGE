@@ -1,7 +1,8 @@
 ---
 import { institutionalText } from '../../i18n/institutional';
 import type { Locale } from '../../i18n/navigation';
-import { isPublic } from '../../lib/institutional';
+import { contentFor } from '../../lib/site-content';
+import { visibleInstitutionalRecord } from '../../lib/editorial-review';
 import type { GovernanceMembership, Person } from '../../types/institutional';
 import EmptyState from '../ui/EmptyState.astro';
 import PersonProfile from './PersonProfile.astro';
@@ -16,7 +17,8 @@ interface Props {
 }
 const { locale, people, memberships, compactEmpty = false, showCount = false, headingLevel } = Astro.props;
 const text = institutionalText[locale];
-const profiles = people.filter(isPublic);
+const { editorialReview } = contentFor(locale);
+const profiles = people.filter(person => visibleInstitutionalRecord(person, editorialReview));
 const byId = new Map(profiles.map(person => [person.id, person]));
 const directory = memberships ? memberships.flatMap(({ personId, institutionId, role }) => {
 	const person = byId.get(personId);

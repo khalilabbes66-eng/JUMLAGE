@@ -38,3 +38,9 @@ Le scope OAuth `repo` est nécessaire au backend GitHub de Decap pour écrire su
 - Dans un environnement de test protégé et avec un dépôt privé, utilisez une fiche fictive et un média synthétique. Vérifiez sa présence dans la branche de brouillon, son absence du site public, puis la fusion, le déploiement, la modification et le retrait depuis le compte éditorial.
 - Vérifiez le commit servi par Vercel après chaque transition. Après un retrait, retirez ou protégez les anciennes URL de déploiement qui servaient le contenu. Traitez les copies publiques existantes selon la procédure de retrait du projet.
 - En cas de perte d’un appareil ou d’un compte, révoquez l’autorisation de l’application OAuth dans GitHub et retirez l’accès du compte au dépôt. Une déconnexion Decap efface la session du navigateur. La révocation GitHub invalide le jeton auprès du fournisseur.
+
+## 5. Identifier un déploiement bloqué
+
+1. Dans le dépôt, lancez `git var GIT_AUTHOR_IDENT`, `git var GIT_COMMITTER_IDENT` et `git log -1 --format="%h %an <%ae>"`. Comparez l’adresse avec une adresse vérifiée dans **GitHub → Settings → Emails**.
+2. Dans **Vercel → Account Settings → Login Connections**, vérifiez que le compte GitHub qui signe le commit est rattaché au compte Vercel du propriétaire du projet. Dans **Project → Deployments**, ouvrez le déploiement bloqué et relevez son commit et son motif. Sur Hobby, l’identité reconnue doit satisfaire les règles de déploiement de dépôt privé. [Diagnostic Vercel](https://vercel.com/docs/deployments/troubleshoot-project-collaboration)
+3. Vérifiez ensuite **Project → Settings → Git**, le dépôt associé et la branche `main`. Tant que les vérifications échouent, conservez la dernière production fonctionnelle.

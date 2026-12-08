@@ -21,3 +21,7 @@ Après activation par le responsable technique, ouvrez l’espace éditorial et 
 3. Pour retirer une fiche, passez-la à **Archivé** et sous autorisation **Réservée**, puis publiez la modification pour déclencher le retrait de la version courante. Pour retirer un PDF, passez son autorisation à **Réservée** et publiez la mise à jour. Signalez un retrait au responsable technique pour qu’il vérifie les anciens déploiements et les copies en cache.
 
 Adressez au responsable technique les modifications des pages institutionnelles, des logos, des portraits et de la gouvernance.
+
+## Relire les pages institutionnelles
+
+Sur le poste de travail qui contient les sources institutionnelles, lancez `npm run review:institutional` depuis le dossier du site. Consultez les versions française et anglaise sur `http://127.0.0.1:4388/` et transmettez vos corrections au responsable technique. Les textes et les images en cours de validation restent dans le dossier privé du poste. [Préparer la relecture et intégrer les contenus validés](STATIC_CONTENT_GUIDE.md#private-review)

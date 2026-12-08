@@ -1,4 +1,6 @@
 import { staticContent } from '../content/institutional';
+import { getEditorialPreview } from 'virtual:jumlage-editorial-preview';
+import { buildEditorialReview } from './editorial-review';
 import { sections, type Locale } from '../i18n/navigation';
 import type { Article, ContactInformation, GovernanceMembership, ImageAsset, Institution, Media, Person, Resource, WorkPackage } from '../types/institutional';
 
@@ -16,9 +18,21 @@ export type SiteContent = {
 	contactInformation: readonly ContactInformation[];
 	pages: ReadonlyMap<string, PageCopy>;
 	settings?: { title: string; footer?: string };
+	editorialReview?: boolean;
+	competencyCounts?: readonly [number, number, number];
 };
 
-export const contentFor = staticContent;
+const approved: Record<Locale, SiteContent> = { fr: staticContent('fr'), en: staticContent('en') };
+const reviewCache = new WeakMap<object, Partial<Record<Locale, SiteContent>>>();
+
+export function contentFor(locale: Locale): SiteContent {
+	if (!import.meta.env.DEV) return approved[locale];
+	const raw = getEditorialPreview();
+	if (!raw || typeof raw !== 'object') return approved[locale];
+	const cached = reviewCache.get(raw) ?? {};
+	if (!reviewCache.has(raw)) reviewCache.set(raw, cached);
+	return cached[locale] ??= buildEditorialReview(raw, locale, approved[locale]);
+}
 
 const overviewKeys = ['project', 'partners-and-governance', 'work-programme', 'news-and-events', 'results-and-resources', 'communication-and-media', 'contact'];
 

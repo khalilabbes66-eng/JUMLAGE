@@ -28,7 +28,7 @@ const sections = projectSectionOrder.flatMap(id => {
 <InstitutionalPage {locale} {title} description={record?.description ?? ''} contents={sections}>
 	{sections.map(({ id, heading, paragraphs, bodyHtml, image }) => (
 		<InternalContentSection {id} {heading} {paragraphs}>
-			{image && <EditorialImage slot="media" {image} />}
+			{image && <EditorialImage slot="media" {image} editorialReview={data.editorialReview} />}
 			{bodyHtml && <div class="editorial-prose" set:html={bodyHtml} />}
 		</InternalContentSection>
 	))}

@@ -2,7 +2,7 @@
 import { contentFor } from '../../lib/site-content';
 import { institutionalText } from '../../i18n/institutional';
 import { contact, type Locale } from '../../i18n/navigation';
-import { isPublic } from '../../lib/institutional';
+import { visibleInstitutionalRecord } from '../../lib/editorial-review';
 import InstitutionLinks from '../sections/InstitutionLinks.astro';
 import TeamDirectory from '../sections/TeamDirectory.astro';
 import EditorialPanel from '../ui/EditorialPanel.astro';
@@ -12,8 +12,8 @@ import InstitutionalPage from './InstitutionalPage.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = institutionalText[locale];
-const { contactInformation, institutions, people, governance, pages } = contentFor(locale);
-const contacts = contactInformation.filter(isPublic);
+const { contactInformation, institutions, people, governance, pages, editorialReview } = contentFor(locale);
+const contacts = contactInformation.filter(record => visibleInstitutionalRecord(record, editorialReview));
 const contactSections = [
 	{ id: 'general-contact', heading: text.generalContact, records: contacts.filter((item) => !item.institution) },
 	{ id: 'institutional-contacts', heading: text.institutionalContact, records: contacts.filter((item) => item.institution) },

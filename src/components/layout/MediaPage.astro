@@ -3,7 +3,8 @@ import { contentFor } from '../../lib/site-content';
 import { institutionalText } from '../../i18n/institutional';
 import { listPublications } from '../../lib/publications';
 import { communicationAndMedia, type Locale } from '../../i18n/navigation';
-import { articlePath, isPublic, publicArticles, publicHref, publicResources, videoLinks } from '../../lib/institutional';
+import { articlePath, publicArticles, publicHref, publicResources, videoLinks } from '../../lib/institutional';
+import { visibleInstitutionalRecord } from '../../lib/editorial-review';
 import type { Media } from '../../types/institutional';
 import MediaCard from '../sections/MediaCard.astro';
 import PressCard from '../sections/PressCard.astro';
@@ -30,13 +31,13 @@ function sourceLink(item: Extract<Media, { kind: 'press' | 'communication' }>) {
 }
 
 const entries = data.media
-	.filter((item) => item.language === locale && isPublic(item))
+	.filter((item) => item.language === locale && visibleInstitutionalRecord(item, data.editorialReview))
 	.flatMap((item): { item: Media; href?: string }[] => {
 		if (item.kind === 'press' || item.kind === 'communication') {
 			const href = sourceLink(item);
 			return href || (item.kind === 'communication' && item.summary) ? [{ item, href }] : [];
 		}
-		if (item.kind === 'gallery') return item.photos.some((photo) => isPublic(photo) && publicHref(photo.src)) ? [{ item }] : [];
+		if (item.kind === 'gallery') return item.photos.some((photo) => visibleInstitutionalRecord(photo, data.editorialReview) && publicHref(photo.src)) ? [{ item }] : [];
 		return videoLinks(item) || publicHref(item.externalHref ?? '') ? [{ item }] : [];
 	});
 const sections = (['gallery', 'video', 'press', 'communication'] as const).map((id) => ({ id, heading: text.mediaKinds[id], entries: entries.filter(({ item }) => item.kind === id) }));
@@ -61,7 +62,7 @@ const sections = (['gallery', 'video', 'press', 'communication'] as const).map((
 						<li id={'media-' + item.id} class:list={['min-w-0 scroll-mt-4', item.kind === 'gallery' && 'lg:col-span-2']}>
 							{item.kind === 'press'
 								? href && <PressCard {locale} {item} {href} />
-								: <MediaCard {locale} {item} {href} />}
+								: <MediaCard {locale} {item} {href} editorialReview={data.editorialReview} />}
 						</li>
 					))}
 				</ul>

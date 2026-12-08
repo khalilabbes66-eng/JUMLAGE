@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "review:institutional": "node scripts/review-institutional.mjs",
     "build": "astro build",
     "check": "astro check && tsc --noEmit",
     "new:article": "node scripts/new-publication.mjs article",

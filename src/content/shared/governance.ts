@@ -16,6 +16,10 @@ const profiles: readonly ProfileRecord[] = [];
 
 export function governanceFor(locale: Locale) {
 	const records = profiles.filter(record => isPublic(record) && record.locales.includes(locale));
+	return governanceFromProfiles(locale, records);
+}
+
+export function governanceFromProfiles(locale: Locale, records: readonly ProfileRecord[]) {
 	const people = records.map(({ locales, memberships, workPackages, ...person }): Person => {
 		const assignments: Person['assignments'][number][] = [];
 		if (memberships.some(entry => entry.group === 'team')) assignments.push('twinning-team');

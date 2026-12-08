@@ -16,8 +16,15 @@ const support = institutions.find(item => item.key === 'omsa');
 const members = (group: string) => governance.filter(item => item.group === group);
 const copy = (group: string) => pages.get('partners-' + group)?.bodyHtml;
 const team = members('team');
-const teamCount = new Set(team.map(item => item.personId)).size;
+const teamIds = new Set(team.map(item => item.personId));
 const byId = new Map(people.map(item => [item.id, item]));
+const institutionById = new Map(institutions.map(item => [item.id, item]));
+const teamByCountry = new Map<string, number>();
+for (const id of teamIds) {
+	const profile = byId.get(id);
+	const country = profile && institutionById.get(profile.institution)?.country[locale];
+	if (country) teamByCountry.set(country, (teamByCountry.get(country) ?? 0) + 1);
+}
 const directories = [
 	{ id: 'institutions', heading: text.institutions },
 	{ id: 'support', heading: text.support },
@@ -58,7 +65,10 @@ const contents = [
 	</EditorialPanel>
 	<EditorialPanel id="team" heading={text.team}>
 		{copy('team') && <div class="editorial-prose mb-4" set:html={copy('team')} />}
-		{teamCount > 0 && <p class="mb-4 text-sm font-semibold text-muted">{teamCount} {locale === 'fr' ? 'membres' : 'members'}</p>}
+		{teamIds.size > 0 && <p class="mb-4 text-sm font-semibold text-muted">
+			{teamIds.size} {locale === 'fr' ? 'membres' : 'members'}
+			{[...teamByCountry].map(([country, count]) => ` · ${country} ${count}`)}
+		</p>}
 		<div class="space-y-block">
 			{schools.map((institution) => (
 				<div class="border-s border-divider ps-4">

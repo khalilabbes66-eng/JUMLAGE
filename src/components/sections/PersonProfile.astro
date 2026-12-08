@@ -2,7 +2,8 @@
 import { contentFor } from '../../lib/site-content';
 import { institutionalText } from '../../i18n/institutional';
 import type { Locale } from '../../i18n/navigation';
-import { isPublic, publicHref } from '../../lib/institutional';
+import { publicHref } from '../../lib/institutional';
+import { visibleInstitutionalRecord } from '../../lib/editorial-review';
 import type { Person } from '../../types/institutional';
 import Card from '../ui/Card.astro';
 import EditorialImage from '../ui/EditorialImage.astro';
@@ -11,7 +12,7 @@ interface Props { locale: Locale; person: Person; institutionId?: string; role?:
 const { locale, person, institutionId = person.institution, role = person.institutionalRole?.[locale], headingLevel: Heading = 'h3' } = Astro.props;
 const text = institutionalText[locale];
 const initials = person.fullName?.trim().split(/\s+/u).slice(0, 2).map(word => Array.from(word)[0]).join('').toLocaleUpperCase(locale);
-const { institutions, committees } = contentFor(locale);
+const { institutions, committees, editorialReview } = contentFor(locale);
 const portrait = person.portrait?.[locale];
 const fields = [
 	{ label: text.academicTitle, value: person.academicTitle?.[locale] },
@@ -27,11 +28,11 @@ const fields = [
 ];
 ---
 
-{isPublic(person) && (
+{visibleInstitutionalRecord(person, editorialReview) && (
 	<Card class="h-full">
 		<div class="grid items-start gap-4 grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[5rem_minmax(0,1fr)]">
-			{portrait && isPublic(portrait) && publicHref(portrait.src)
-				? <EditorialImage image={portrait} sizes="(min-width: 64rem) 12rem, 40vw" />
+			{portrait && visibleInstitutionalRecord(portrait, editorialReview) && publicHref(portrait.src)
+				? <EditorialImage image={portrait} {editorialReview} sizes="(min-width: 64rem) 12rem, 40vw" />
 				: <span aria-hidden="true" class="grid aspect-square place-items-center border border-divider bg-canvas font-editorial text-xl text-primary">{initials}</span>}
 			<div class="min-w-0">
 				<Heading class="font-editorial text-xl leading-tight font-semibold wrap-anywhere text-primary">{person.fullName || text.namePending}</Heading>

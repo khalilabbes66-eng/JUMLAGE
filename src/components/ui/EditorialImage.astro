@@ -1,5 +1,6 @@
 ---
-import { isPublic, publicHref } from '../../lib/institutional';
+import { publicHref } from '../../lib/institutional';
+import { visibleInstitutionalRecord } from '../../lib/editorial-review';
 import type { ImageAsset } from '../../types/institutional';
 import { Image } from 'astro:assets';
 
@@ -7,10 +8,11 @@ interface Props {
 	image?: ImageAsset;
 	sizes?: string;
 	priority?: boolean;
+	editorialReview?: boolean;
 }
 
-const { image, sizes = '(min-width: 64rem) 42vw, 90vw', priority = false } = Astro.props;
-const src = image && isPublic(image) ? publicHref(image.src) : undefined;
+const { image, sizes = '(min-width: 64rem) 42vw, 90vw', priority = false, editorialReview } = Astro.props;
+const src = image && visibleInstitutionalRecord(image, editorialReview) ? publicHref(image.src) : undefined;
 const srcset = src && image?.sources?.flatMap((source) => {
 	const url = publicHref(source.src);
 	return url && Number.isInteger(source.width) && source.width > 0 ? [url + ' ' + source.width + 'w'] : [];

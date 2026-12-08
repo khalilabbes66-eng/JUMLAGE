@@ -21,7 +21,9 @@ The technical maintainer updates permanent institutional content in the reposito
 
 ## Private review
 
-The original Word and Excel documents, draft French and English material, and supplied photographs remain in the ignored `private-inputs/` directory and the existing private editorial workspace. The local `hybrid-static-candidates.json` is an approval review aid. It reconciles the original Word and Excel files with the existing verified extracts and includes source text, candidate English translations, governance candidates and photo references. Review it privately and select individual approved entries for the public dataset. The production build has no access path to that file. Keep protected review captures and internal extracts out of Git and deployment inputs.
+The original Word and Excel documents, draft French and English material, and supplied photographs remain in the ignored `private-inputs/` directory. In this workspace, run `node private-inputs/prepare-institutional-review.mjs` to refresh the private `institutional-review.json` manifest and WebP derivatives from the supplied sources. The manifest contains source text, English review drafts, governance records and authorized-use flags. Keep the manifest, derivatives and private review captures out of Git and deployment inputs.
+
+Run `npm run review:institutional` and open `http://127.0.0.1:4388/fr/` or `http://127.0.0.1:4388/en/`. Use `npm run review:institutional -- 4389` if the port is in use. The review banner identifies unapproved content. Ordinary `npm run dev`, production builds and Vercel previews use the approved data set. Copy only cleared entries when preparing a public release. The two supplied images were JPEG originals and have local WebP derivatives for review.
 
 The source review reconciled all four workbook sheets, including 28 distinct profiles and 14 extended-committee representations. The roster fields and photos remain pending public release. Current public records provide the site structure, institutional identifiers and public links, and the three Work Package labels. The following release items remain open:
 

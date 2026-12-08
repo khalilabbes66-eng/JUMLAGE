@@ -15,7 +15,8 @@ interface Props {
 
 const { locale, title, description, alternatePath } = Astro.props;
 const text = layoutText[locale];
-const siteName = contentFor(locale).settings?.title ?? text.siteName;
+const { settings, editorialReview } = contentFor(locale);
+const siteName = settings?.title ?? text.siteName;
 const otherLocale = locale === 'fr' ? 'en' : 'fr';
 const pathname = withTrailingSlash(Astro.url.pathname);
 const section = navigation.find((item) => localizedPath(locale, item[locale].slug) === pathname);
@@ -32,6 +33,7 @@ const equivalentPath = alternatePath === undefined && section
 		<link rel="preload" href="/fonts/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 		<title>{title} | {siteName}</title>
 		{description && <meta name="description" content={description} />}
+		{editorialReview && <meta name="robots" content="noindex, nofollow, noarchive" />}
 		{equivalentPath && <link rel="alternate" hreflang={otherLocale} href={equivalentPath} />}
 	</head>
 	<body class="flex min-h-screen flex-col">
@@ -39,6 +41,9 @@ const equivalentPath = alternatePath === undefined && section
 			{text.skipLink}
 		</a>
 		<Header locale={locale} alternatePath={equivalentPath} />
+		{editorialReview && <p data-editorial-preview class="border-b border-divider bg-canvas px-4 py-2 text-center text-sm font-semibold text-primary">
+			{locale === 'fr' ? 'Relecture éditoriale locale · Contenu à valider' : 'Local editorial review · Content awaiting approval'}
+		</p>}
 		<main id="main-content" tabindex="-1" class="min-w-0 grow">
 			<slot />
 		</main>
