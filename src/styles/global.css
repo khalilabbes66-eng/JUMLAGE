@@ -6,54 +6,77 @@
 @source '../pages';
 
 @font-face {
-	font-family: Inter;
-	src: url('/fonts/InterVariable.woff2') format('woff2');
+	font-family: Outfit;
+	src: url('/fonts/Outfit-LatinExt.woff2') format('woff2');
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-	font-family: 'Source Serif 4';
-	src: url('/fonts/SourceSerif4.woff2') format('woff2');
-	font-weight: 200 900;
+	font-family: Outfit;
+	src: url('/fonts/Outfit-Latin.woff2') format('woff2');
+	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @theme static {
-	--color-canvas: #eaf2ed;
+	--color-canvas: #fdfcf8;
 	--color-surface: #ffffff;
-	--color-primary: #142f28;
-	--color-accent: #23674f;
-	--color-accent-hover: #174f3b;
-	--color-ink: #202923;
-	--color-muted: #4c6055;
-	--color-divider: #cbd5cd;
-	--color-tint: #e1ebe0;
-	--font-sans: Inter, system-ui, sans-serif;
-	--font-editorial: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-	--container-content: 81rem;
+	--color-primary: #292524;
+	--color-accent: #2d6a4f;
+	--color-accent-hover: #1e503a;
+	--color-ink: #44403c;
+	--color-muted: #78716c;
+	--color-muted-readable: #6c655f;
+	--color-divider: #e7e5e4;
+	--color-soft-surface: #f5f5f4;
+	--color-sage: #e8efe8;
+	--color-tint: var(--color-sage);
+	--color-lavender: #efedf4;
+	--color-footer-muted: #d6d3d1;
+	--font-sans: Outfit, system-ui, sans-serif;
+	--font-editorial: var(--font-sans);
+	--container-content: 82.5rem;
 	--container-prose: 65ch;
-	--radius-panel: 0.25rem;
-	--radius-photo: 0.875rem;
+	--radius-sm: 0.75rem;
+	--radius-md: 1rem;
+	--radius-lg: 1.5rem;
+	--radius-xl: 2rem;
+	--radius-2xl: 2.5rem;
+	--radius-pill: 9999px;
+	--radius-panel: var(--radius-md);
+	--radius-photo: var(--radius-lg);
 	--border-photo: var(--color-divider);
-	--shadow-photo: 0 0.65rem 1.45rem -0.85rem color-mix(in srgb, var(--color-primary) 32%, transparent);
-	--duration-interaction: 200ms;
+	--shadow-sm: 0 2px 8px rgb(0 0 0 / 0.04);
+	--shadow-md: 0 4px 20px -2px rgb(0 0 0 / 0.05);
+	--shadow-lg: 0 12px 40px rgb(0 0 0 / 0.08);
+	--shadow-photo: var(--shadow-md);
+	--transition-fast: 150ms;
+	--transition-normal: 250ms;
+	--transition-slow: 500ms;
+	--duration-interaction: var(--transition-normal);
 	--spacing-gutter: clamp(1.125rem, 0.55rem + 2.8vi, 4rem);
 	--spacing-grid: clamp(1rem, 0.5rem + 1.6vi, 2rem);
 	--spacing-block: clamp(1.5rem, 1rem + 2vi, 3rem);
-	--spacing-section: clamp(2.25rem, 1.375rem + 3vi, 4.25rem);
+	--spacing-section: clamp(2.5rem, 1.35rem + 4vi, 5.75rem);
+	--spacing-card: clamp(1.15rem, 0.9rem + 1vi, 1.75rem);
+	--spacing-sticky-offset: 5.5rem;
 	--text-body: clamp(1rem, 0.96rem + 0.2vi, 1.125rem);
 	--text-body--line-height: 1.65;
 	--text-masthead: clamp(1.25rem, 1rem + 0.8vi, 1.75rem);
 	--text-masthead--line-height: 1.18;
-	--text-heading: clamp(1.75rem, 1.4rem + 1.5vi, 3rem);
+	--text-card: clamp(1.375rem, 1.24rem + 0.4vi, 1.625rem);
+	--text-card--line-height: 1.21;
+	--text-heading: clamp(1.75rem, 3vi, 2.75rem);
 	--text-heading--line-height: 1.12;
-	--text-page: clamp(2.45rem, 1.55rem + 3vi, 4.75rem);
-	--text-page--line-height: 1.04;
-	--text-display: clamp(2.45rem, 1.6rem + 3.25vi, 4.75rem);
-	--text-display--line-height: 1.04;
+	--text-page: clamp(2.25rem, 4vi, 4rem);
+	--text-page--line-height: 1.06;
+	--text-display: clamp(2.75rem, 5.5vi, 5.5rem);
+	--text-display--line-height: 1.02;
 }
 
 @utility editorial-label {
@@ -149,6 +172,52 @@
 }
 
 @layer components {
+	.soft-card {
+		--color-muted: var(--color-muted-readable);
+		min-inline-size: 0;
+		border: 1px solid var(--color-divider);
+		border-radius: var(--radius-lg);
+		padding: var(--spacing-card);
+		background: var(--card-background, var(--color-surface));
+		box-shadow: var(--shadow-md);
+	}
+
+	.soft-card[data-card-size='compact'] {
+		border-radius: var(--radius-md);
+		padding: 1rem;
+	}
+
+	.soft-card[data-card-size='feature'] {
+		border-radius: var(--radius-xl);
+	}
+
+	.soft-card-interactive:focus-visible {
+		border-color: var(--color-accent);
+	}
+
+	@media (hover: hover) {
+		.soft-card-interactive:hover {
+			border-color: color-mix(in srgb, var(--color-accent) 30%, var(--color-divider));
+			box-shadow: var(--shadow-lg);
+		}
+	}
+
+	.paper-texture {
+		--color-muted: var(--color-muted-readable);
+		position: relative;
+		isolation: isolate;
+	}
+
+	.paper-texture::before {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background: url('/textures/paper-grain.svg') repeat;
+		opacity: 0.09;
+		pointer-events: none;
+		content: '';
+	}
+
 	.site-link {
 		@apply interactive-color;
 		color: var(--site-link-color, var(--color-accent));
@@ -157,7 +226,7 @@
 
 	.site-link--inverse {
 		--site-link-color: var(--color-surface);
-		--site-link-hover: var(--color-tint);
+		--site-link-hover: var(--color-sage);
 	}
 
 	.site-link--inverse:focus-visible {
@@ -177,6 +246,29 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+	.soft-card-interactive {
+		transition: translate var(--transition-normal) ease-out, border-color var(--transition-normal) ease-out, box-shadow var(--transition-normal) ease-out;
+	}
+
+	@media (hover: hover) {
+		.soft-card-interactive:hover {
+			translate: 0 -3px;
+		}
+	}
+
+	@supports (animation-timeline: view()) {
+		[data-reveal] {
+			animation: soft-reveal 650ms ease-out both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 65%;
+		}
+
+		@keyframes soft-reveal {
+			from { opacity: 0.92; transform: translateY(12px); }
+			to { opacity: 1; transform: none; }
+		}
+	}
+
 	.link-icon[data-icon^='arrow-'] {
 		transition: translate var(--duration-interaction) ease-out;
 	}
@@ -195,8 +287,12 @@
 }
 
 @layer base {
+	html {
+		scroll-padding-block-start: var(--spacing-sticky-offset);
+	}
+
 	body {
-		@apply bg-surface font-sans text-body text-ink;
+		@apply bg-canvas font-sans text-body text-ink;
 	}
 
 	:where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {

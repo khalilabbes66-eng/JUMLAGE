@@ -3,9 +3,9 @@ import type { HTMLAttributes } from 'astro/types';
 import EditorialIcon from './EditorialIcon.astro';
 
 const variants = {
-	primary: 'border-primary bg-primary text-surface not-disabled:hover:bg-primary/90 not-disabled:active:bg-primary/85',
-	secondary: 'border-primary bg-surface text-primary not-disabled:hover:bg-canvas not-disabled:active:bg-primary/10',
-	accent: 'border-accent bg-accent text-surface not-disabled:hover:border-accent-hover not-disabled:hover:bg-accent-hover not-disabled:active:border-accent-hover not-disabled:active:bg-accent-hover',
+	primary: 'border-primary bg-primary text-surface not-disabled:hover:border-accent not-disabled:hover:bg-accent not-disabled:active:border-accent-hover not-disabled:active:bg-accent-hover',
+	secondary: 'border-divider bg-surface text-primary not-disabled:hover:bg-sage not-disabled:active:bg-soft-surface',
+	accent: 'border-transparent bg-sage text-accent not-disabled:hover:border-accent/30 not-disabled:hover:text-accent-hover',
 };
 
 type Props = {
@@ -18,7 +18,7 @@ type Props = {
 
 const { variant = 'primary', class: className, icon, ...attributes } = Astro.props;
 const classes = [
-	'tap-target interactive-color inline-flex max-w-full items-center justify-center gap-2.5 rounded-panel border px-5 py-3 text-center text-sm leading-snug font-bold wrap-break-word no-underline disabled:cursor-not-allowed disabled:opacity-60',
+	'tap-target interactive-color inline-flex max-w-full items-center justify-center gap-2.5 rounded-pill border px-6 py-3.5 text-center text-sm leading-snug font-semibold wrap-break-word no-underline disabled:cursor-not-allowed disabled:opacity-60',
 	variants[variant],
 	className,
 ];

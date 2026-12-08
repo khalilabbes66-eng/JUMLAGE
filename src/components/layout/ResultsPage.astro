@@ -5,6 +5,7 @@ import { localizedPath, resultsAndResources, type Locale } from '../../i18n/navi
 import { alternateLocale, publicResources, resultTopics, topicPath } from '../../lib/institutional';
 import DocumentLibrary from '../sections/DocumentLibrary.astro';
 import ResourceCard from '../sections/ResourceCard.astro';
+import EditorialIcon from '../ui/EditorialIcon.astro';
 import EditorialLink from '../ui/EditorialLink.astro';
 import EditorialPanel from '../ui/EditorialPanel.astro';
 import EditorialImage from '../ui/EditorialImage.astro';
@@ -46,17 +47,18 @@ const topics = resultTopics.map(item => ({
 		<ul class="grid gap-grid md:grid-cols-2" role="list">
 			{topics.map(({ href, title, description }) => (
 				<li class="min-w-0">
-					<a {href} class="interactive-color group block h-full border border-divider border-t-2 border-t-accent bg-surface p-4 hover:bg-canvas sm:p-5">
-						<h2 class="interactive-color font-editorial text-xl leading-tight font-semibold wrap-anywhere text-primary group-hover:text-accent-hover sm:text-2xl">{title}</h2>
+					<a {href} class="soft-card soft-card-interactive group flex h-full flex-col">
+						<h2 class="interactive-color text-card leading-tight font-semibold tracking-tight wrap-anywhere text-primary group-hover:text-accent-hover">{title}</h2>
 						{description && <p class="mt-2 max-w-prose text-sm text-muted">{description}</p>}
+						<span class="mt-auto pt-3 text-accent"><EditorialIcon name="arrow-right" /></span>
 					</a>
 				</li>
 			))}
 		</ul>
 	)}
 	{framework && <dl class="grid grid-cols-3 gap-2 sm:gap-4">
-		{counts.map((value, index) => <div class="flex min-w-0 flex-col-reverse justify-end border-t-2 border-accent bg-canvas p-2 sm:p-4">
-			<dt class="text-xs wrap-anywhere text-muted sm:text-sm">{facts[index]}</dt><dd class="font-editorial text-3xl text-primary sm:text-4xl">{value}</dd>
+		{counts.map((value, index) => <div class="soft-card flex min-w-0 flex-col-reverse justify-end" data-card-size="compact">
+			<dt class="text-xs wrap-anywhere text-muted sm:text-sm">{facts[index]}</dt><dd class="text-3xl font-medium tracking-tight text-accent sm:text-4xl">{value}</dd>
 		</div>)}
 	</dl>}
 	{detailPages.map(([id, page]) => <EditorialPanel {id} heading={page.title}>

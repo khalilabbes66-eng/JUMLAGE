@@ -15,6 +15,6 @@ const { locale, item, href } = Astro.props;
 		{item.outlet}
 		{item.date && <> · <time datetime={item.date}>{formatDate(item.date, locale)}</time></>}
 	</p>
-	<h3 class="mt-2 text-xl font-extrabold wrap-anywhere text-primary">{item.title}</h3>
+	<h3 class="mt-2 text-card leading-tight font-semibold tracking-tight wrap-anywhere text-primary">{item.title}</h3>
 	<EditorialLink {href} aria-label={institutionalText[locale].visit + ' — ' + item.title}>{institutionalText[locale].visit}</EditorialLink>
 </Card>

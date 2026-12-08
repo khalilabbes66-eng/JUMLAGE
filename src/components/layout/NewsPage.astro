@@ -31,7 +31,7 @@ const fields = [
 	<EditorialLink href={localizedPath(locale, link.slug)}>{link.label}</EditorialLink>
 	<FilterCatalogue {locale} id="news-results" {fields} itemCount={articles.length}
 		emptyMessage={eventsOnly ? (locale === 'fr' ? 'Aucun événement publié.' : 'No events have been published.') : text.newsEmpty} pageSize={9}>
-		<ul class="grid gap-x-grid md:grid-cols-2 xl:grid-cols-3" role="list">
+		<ul class="grid gap-grid sm:grid-cols-2 xl:grid-cols-3" role="list">
 			{articles.map((article) => (
 				<li data-catalogue-entry
 					data-year={(article.eventDate || article.publicationDate).slice(0, 4)}

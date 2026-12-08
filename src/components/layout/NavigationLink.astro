@@ -1,5 +1,6 @@
 ---
 import { localizedPath, type Locale } from '../../i18n/navigation';
+import EditorialIcon from '../ui/EditorialIcon.astro';
 
 interface Props {
 	locale: Locale;
@@ -7,9 +8,10 @@ interface Props {
 	slug: string;
 	label: string;
 	compact?: boolean;
+	directional?: boolean;
 }
 
-const { locale, pathname, slug, label, compact = false } = Astro.props;
+const { locale, pathname, slug, label, compact = false, directional = false } = Astro.props;
 const href = localizedPath(locale, slug);
 const current = pathname === href;
 const active = current || (slug !== '' && pathname.startsWith(href));
@@ -19,10 +21,11 @@ const active = current || (slug !== '' && pathname.startsWith(href));
 	{href}
 	aria-current={current ? 'page' : active ? 'location' : undefined}
 	class:list={[
-		'site-link tap-target flex items-center rounded-lg border py-2 text-sm leading-snug font-semibold wrap-anywhere hover:bg-canvas',
-		compact ? 'px-2' : 'px-3',
-		active ? 'border-divider bg-canvas text-accent-hover' : 'border-transparent text-primary',
+		'site-link tap-target flex items-center justify-between gap-2 border px-3 py-2 text-sm leading-snug font-medium wrap-anywhere hover:bg-tint',
+		compact ? 'rounded-pill' : 'rounded-sm',
+		active ? 'border-divider bg-tint text-accent' : 'border-transparent text-primary',
 	]}
 >
-	{label}
+	<span>{label}</span>
+	{directional && <EditorialIcon name="arrow-right" />}
 </a>

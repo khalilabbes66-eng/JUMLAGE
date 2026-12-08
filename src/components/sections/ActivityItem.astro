@@ -4,6 +4,7 @@ import { listPublications } from '../../lib/publications';
 import type { Locale } from '../../i18n/navigation';
 import { relatedEntries } from '../../lib/institutional';
 import type { Activity } from '../../types/institutional';
+import Accordion from '../ui/Accordion.astro';
 import RelatedEntries from './RelatedEntries.astro';
 
 interface Props { locale: Locale; activity: Activity }
@@ -13,17 +14,22 @@ const related = relatedEntries(locale, { ...data, articles: await listPublicatio
 	{ activity: activity.id, articleIds: activity.relatedArticleIds, resourceIds: activity.relatedResourceIds });
 const number = activity.id.replace(/^wp([1-3])-([0-9]+)$/u, '$1.$2');
 const hasDetails = Boolean(activity.description || related.articles.length || related.resources.length);
-const ActivityBody = hasDetails ? 'details' : 'div';
-const ActivityTitle = hasDetails ? 'summary' : 'p';
 ---
 
-<li id={'activity-' + activity.id} tabindex="-1" class="min-w-0 scroll-mt-4 border-b border-divider py-4">
-	<ActivityBody open={hasDetails && data.editorialReview ? true : undefined}>
-		<ActivityTitle class:list={['py-1 text-lg font-extrabold text-primary', hasDetails && 'tap-target cursor-pointer']}>
-			<span class="ms-2 me-3 text-sm tabular-nums text-muted">{number}</span>
+<li id={'activity-' + activity.id} tabindex="-1" class="min-w-0 scroll-mt-4">
+	{hasDetails ? (
+		<Accordion open={data.editorialReview}>
+			<Fragment slot="summary">
+				<span class="me-3 text-sm tabular-nums text-muted">{number}</span>
+				<span class="wrap-anywhere">{activity.title[locale]}</span>
+			</Fragment>
+			{activity.description && <p class="whitespace-pre-line text-ink">{activity.description}</p>}
+			<RelatedEntries {locale} {...related} />
+		</Accordion>
+	) : (
+		<p class="rounded-md border border-divider px-card py-4 font-semibold text-primary">
+			<span class="me-3 text-sm tabular-nums text-muted">{number}</span>
 			<span class="wrap-anywhere">{activity.title[locale]}</span>
-		</ActivityTitle>
-		{activity.description && <p class="mt-2 whitespace-pre-line text-muted">{activity.description}</p>}
-		<RelatedEntries {locale} {...related} />
-	</ActivityBody>
+		</p>
+	)}
 </li>

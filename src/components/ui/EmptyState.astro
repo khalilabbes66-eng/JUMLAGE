@@ -7,7 +7,7 @@ interface Props {
 const { message, label } = Astro.props;
 ---
 
-<div class="border-s-2 border-divider bg-canvas px-4 py-3 sm:px-5">
+<div class="rounded-md border border-divider bg-soft-surface px-4 py-3 sm:px-5">
 	{label && <p class="text-sm font-semibold text-primary">{label}</p>}
-	<p class:list={['max-w-prose text-sm wrap-anywhere text-muted', label && 'mt-1']}>{message}</p>
+	<p class:list={['max-w-prose text-sm wrap-anywhere text-muted-readable', label && 'mt-1']}>{message}</p>
 </div>

@@ -23,12 +23,12 @@ const headerInstitutions = [
 });
 ---
 
-<ul class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-6" aria-label={layoutText[locale].institutions} role="list">
+<ul class="grid min-w-0 auto-cols-fr grid-flow-col items-center gap-2 sm:gap-5" aria-label={layoutText[locale].institutions} role="list">
 	{headerInstitutions.map(({ label, href, logo }) => (
-		<li>
-			<a {href} class="site-link tap-target inline-flex items-center justify-center text-xs font-bold">
+		<li class="min-w-0">
+			<a {href} class="site-link tap-target flex items-center justify-center rounded-pill px-2 text-[0.8125rem] font-semibold tracking-wide text-muted hover:bg-tint">
 				{logo ? (
-					<img src={logo.src} width={logo.width} height={logo.height} alt={label} decoding="async" class="h-9 w-auto max-w-24 object-contain" />
+					<img src={logo.src} width={logo.width} height={logo.height} alt={label} decoding="async" class="max-h-8 w-auto max-w-full object-contain sm:max-w-24" />
 				) : (
 					label
 				)}

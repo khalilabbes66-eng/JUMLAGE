@@ -3,11 +3,12 @@ import type { HTMLAttributes } from 'astro/types';
 
 type Props = HTMLAttributes<'article'> & {
 	as?: 'article' | 'div';
+	size?: 'compact' | 'feature';
 };
 
-const { as: Tag = 'article', class: className, ...attributes } = Astro.props;
+const { as: Tag = 'article', size, class: className, ...attributes } = Astro.props;
 ---
 
-<Tag {...attributes} class:list={['min-w-0 border border-divider bg-surface p-block text-ink', className]}>
+<Tag {...attributes} data-card-size={size} class:list={['soft-card min-w-0 text-ink', className]}>
 	<slot />
 </Tag>

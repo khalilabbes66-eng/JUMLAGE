@@ -7,24 +7,26 @@ interface Props {
 }
 
 const { locale, alternatePath } = Astro.props;
-const itemClass = 'tap-target inline-flex items-center justify-center rounded-md border px-1.5 text-xs font-bold sm:px-3 sm:text-sm';
+const itemClass = 'tap-target flex items-center justify-center rounded-pill text-[0.8125rem] font-semibold';
 ---
 
-<nav aria-label={layoutText[locale].languages}>
-	<ul class="flex flex-wrap items-center" role="list">
+<nav aria-label={layoutText[locale].languages} class="shrink-0">
+	<ul class="flex items-center rounded-pill border border-divider bg-soft-surface p-0.5" role="list">
 		{locales.map((language) => (
 			<li>
 				{language === locale ? (
-					<span lang={language} aria-current="true" class:list={[itemClass, 'border-divider bg-tint text-primary forced-colors:border-current']}>
-						{languageNames[language]}
+					<span lang={language} aria-current="true" class:list={[itemClass, 'bg-tint text-primary forced-colors:outline forced-colors:outline-1']}>
+						<span aria-hidden="true">{language.toUpperCase()}</span>
+						<span class="sr-only">{languageNames[language]}</span>
 					</span>
 				) : (
 					<a
 						href={alternatePath ?? localizedPath(language)}
 						hreflang={language}
-						class:list={[itemClass, 'site-link border-transparent hover:bg-surface active:bg-tint']}
+						class:list={[itemClass, 'site-link text-primary hover:bg-surface active:bg-tint']}
 					>
-						<span lang={language}>{languageNames[language]}</span>
+						<span aria-hidden="true">{language.toUpperCase()}</span>
+						<span lang={language} class="sr-only">{languageNames[language]}</span>
 						{!alternatePath && <span class="sr-only"> ({layoutText[locale].languageHome[language]})</span>}
 					</a>
 				)}

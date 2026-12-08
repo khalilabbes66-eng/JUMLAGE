@@ -3,6 +3,7 @@ import { institutionalText, resourceAccess, resourceCategories, resourceLanguage
 import type { Locale } from '../../i18n/navigation';
 import { formatDate, isPublic, publicHref } from '../../lib/institutional';
 import type { Resource } from '../../types/institutional';
+import Card from '../ui/Card.astro';
 import EditorialLink from '../ui/EditorialLink.astro';
 
 interface Props { locale: Locale; resource: Resource; headingLevel?: 'h2' | 'h3' }
@@ -14,10 +15,10 @@ const packages = resource.workPackages ?? (resource.workPackage ? [resource.work
 ---
 
 {href && (
-	<article class="h-full py-5">
-		<p class="editorial-label text-accent">{resource.categoryLabel ?? resourceCategories[locale][resource.category]}</p>
-		<Heading class="mt-2 font-editorial text-2xl wrap-anywhere text-primary">{resource.title}</Heading>
-		<p class="mt-2 text-sm wrap-anywhere text-muted">{resource.summary}</p>
+	<Card class="flex h-full flex-col items-start">
+		<p class="editorial-label rounded-pill bg-tint px-3 py-1.5 text-accent">{resource.categoryLabel ?? resourceCategories[locale][resource.category]}</p>
+		<Heading class="mt-3 text-card leading-tight font-semibold tracking-tight wrap-anywhere text-primary">{resource.title}</Heading>
+		<p class="mt-2 text-base leading-relaxed wrap-anywhere text-ink">{resource.summary}</p>
 		<dl class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm wrap-anywhere">
 			{resource.authors.length > 0 && <div><dt class="font-bold text-primary">{text.authors}</dt><dd>{resource.authors.join(', ')}</dd></div>}
 			{resource.date && <div><dt class="font-bold text-primary">{text.date}</dt><dd><time datetime={resource.date}>{formatDate(resource.date, locale)}</time></dd></div>}
@@ -26,9 +27,11 @@ const packages = resource.workPackages ?? (resource.workPackage ? [resource.work
 			<div><dt class="font-bold text-primary">{text.language}</dt><dd>{resourceLanguages[locale][resource.language]}</dd></div>
 			{resource.format && <div><dt class="font-bold text-primary">Format</dt><dd>{resource.format}</dd></div>}
 		</dl>
-		<EditorialLink {href} class="mt-3" icon={resource.access.type === 'download' ? 'download' : undefined}
-			download={resource.access.type === 'download' && href.startsWith('/') ? true : undefined} aria-label={linkText + ' — ' + resource.title}>
-			{linkText}
-		</EditorialLink>
-	</article>
+		<div class="mt-auto pt-3">
+			<EditorialLink {href} icon={resource.access.type === 'download' ? 'download' : undefined}
+				download={resource.access.type === 'download' && href.startsWith('/') ? true : undefined} aria-label={linkText + ' — ' + resource.title}>
+				{linkText}
+			</EditorialLink>
+		</div>
+	</Card>
 )}

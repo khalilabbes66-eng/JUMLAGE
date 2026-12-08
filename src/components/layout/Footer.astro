@@ -22,24 +22,24 @@ const year = new Date().getUTCFullYear();
 const linkClass = 'site-link site-link--inverse tap-target inline-flex items-center text-sm font-medium';
 ---
 
-<footer class="bg-primary text-surface">
-	<Container class="py-block">
-		<div class="grid gap-6 md:grid-cols-3">
+<footer class="mt-block rounded-t-xl bg-primary text-surface">
+	<Container class="py-block md:py-section">
+		<div class="grid gap-x-grid gap-y-7 md:grid-cols-3">
 			<div class="min-w-0">
-				<a href={localizedPath(locale)} class="site-link site-link--inverse tap-target inline-flex items-center font-editorial text-2xl">
+				<a href={localizedPath(locale)} class="site-link site-link--inverse tap-target inline-flex items-center text-2xl leading-tight font-semibold tracking-tight">
 					{projectName[locale]}
 				</a>
-				<p class="text-sm text-tint">{projectPeriod}</p>
-				{support && <p class="mt-2 whitespace-pre-line text-sm text-tint">{support}</p>}
+				<p class="text-sm text-footer-muted">{projectPeriod}</p>
+				{support && <p class="mt-2 max-w-prose whitespace-pre-line text-sm text-footer-muted">{support}</p>}
 			</div>
 			<nav aria-labelledby="footer-navigation">
-				<h2 id="footer-navigation" class="editorial-label">{locale === 'fr' ? 'Navigation' : 'Site navigation'}</h2>
+				<h2 id="footer-navigation" class="mb-1 text-sm font-semibold text-footer-muted">{locale === 'fr' ? 'Navigation' : 'Site navigation'}</h2>
 				<ul class="grid grid-cols-2 gap-x-4 md:grid-cols-1 xl:grid-cols-2">
 					{[home, ...sections.filter(section => section !== contact)].map(section => <li><a href={localizedPath(locale, section[locale].slug)} class={linkClass}>{section[locale].label}</a></li>)}
 				</ul>
 			</nav>
 			<div class="min-w-0">
-				<h2 class="editorial-label">{locale === 'fr' ? 'Contact et partenaires' : 'Contact and partners'}</h2>
+				<h2 class="mb-1 text-sm font-semibold text-footer-muted">{locale === 'fr' ? 'Contact et partenaires' : 'Contact and partners'}</h2>
 				{projectEmail ? <a class={linkClass + ' wrap-anywhere'} href={'mailto:' + projectEmail}>{projectEmail}</a>
 					: <a class={linkClass} href={localizedPath(locale, contact[locale].slug)}>{contact[locale].label}</a>}
 				{institutionalLinks.length > 0 && <ul aria-label={text.institutionalLinks} class="flex flex-wrap gap-x-4">
@@ -52,8 +52,8 @@ const linkClass = 'site-link site-link--inverse tap-target inline-flex items-cen
 				</ul>}
 			</div>
 		</div>
-		<div class="mt-5 flex flex-wrap items-center gap-x-4 border-t border-surface/30 pt-2">
-			<p class="text-sm text-tint">© {year} · {projectName[locale]}</p>
+		<div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-surface/20 pt-3">
+			<p class="text-sm text-footer-muted">© {year} · {projectName[locale]}</p>
 			{legalLinks.map(item => <a class={linkClass} href={localizedPath(locale, item[locale].slug)}>{item[locale].label}</a>)}
 		</div>
 	</Container>

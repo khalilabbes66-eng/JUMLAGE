@@ -9,11 +9,11 @@ interface Props { locale: Locale; item: WorkPackage; headingLevel?: 'h2' | 'h3' 
 const { locale, item, headingLevel: Heading = 'h2' } = Astro.props;
 ---
 
-<a href={packagePath(locale, item.id)} class="group tap-target interactive-color flex h-full flex-col border border-divider border-t-2 border-t-accent bg-surface px-4 py-5 hover:bg-canvas md:px-5">
-	<p class="editorial-label text-accent">{item.code}</p>
-	<Heading class="mt-2 font-editorial text-2xl leading-tight tracking-tight wrap-anywhere text-primary lg:text-3xl">{item.title[locale]}</Heading>
-	{item.description && <p class="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>}
-	<span class="interactive-color mt-auto inline-flex items-center gap-2 pt-3 text-sm font-semibold text-accent group-hover:text-accent-hover">
+<a href={packagePath(locale, item.id)} class="soft-card soft-card-interactive group flex h-full flex-col" data-reveal>
+	<p class="editorial-label w-fit rounded-pill bg-tint px-3 py-1.5 text-accent">{item.code}</p>
+	<Heading class="mt-4 text-card leading-tight font-semibold tracking-tight wrap-anywhere text-primary">{item.title[locale]}</Heading>
+	{item.description && <p class="mt-3 text-base leading-relaxed text-ink">{item.description}</p>}
+	<span class="interactive-color mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-accent group-hover:text-accent-hover">
 		{institutionalText[locale].seeActivities}<EditorialIcon name="arrow-right" />
 	</span>
 </a>

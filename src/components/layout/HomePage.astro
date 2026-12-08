@@ -6,7 +6,7 @@ import {
 	sections, workProgramme, type Locale,
 } from '../../i18n/navigation';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { articlePath, formatDate, publicArticles, publicResources, resultTopics, topicPath } from '../../lib/institutional';
+import { publicArticles, publicResources, resultTopics, topicPath } from '../../lib/institutional';
 import { listPublications } from '../../lib/publications';
 import HeroSection from '../sections/HeroSection.astro';
 import KeyFigures from '../sections/KeyFigures.astro';
@@ -14,8 +14,8 @@ import LatestNewsSection from '../sections/LatestNewsSection.astro';
 import ResourcesSection from '../sections/ResourcesSection.astro';
 import WorkPackagesSection from '../sections/WorkPackagesSection.astro';
 import Section from '../ui/Section.astro';
+import EditorialIcon from '../ui/EditorialIcon.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import EditorialImage from '../ui/EditorialImage.astro';
 
 interface Props {
 	locale: Locale;
@@ -29,13 +29,7 @@ const programme = data.programme;
 const description = page?.description ?? '';
 const resources = publicResources(data.resources).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).slice(0, 3);
 const library = resultTopics.find((topic) => topic.id === 'library');
-const latestNews = publicArticles(locale, await listPublications(locale)).filter(article => !article.eventDate).slice(0, 3).map((article) => ({
-	title: article.title,
-	href: articlePath(article),
-	summary: article.summary,
-	image: article.featuredImage,
-	date: { iso: article.publicationDate, label: formatDate(article.publicationDate, locale) },
-}));
+const latestNews = publicArticles(locale, await listPublications(locale)).filter(article => !article.eventDate).slice(0, 3);
 ---
 
 <BaseLayout {locale} title={page?.title ?? home[locale].label} {description}>
@@ -47,13 +41,12 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 		period={projectPeriod}
 		href={localizedPath(locale, project[locale].slug)}
 		linkLabel={text.exploreProject}
-		showMedia={Boolean(page?.image)}
+		image={page?.image}
+		photoPlaceholder={text.photoUnavailable}
+		editorialReview={data.editorialReview}
 	>
-		<Fragment slot="media">
-			<EditorialImage image={page?.image} variant="group" editorialReview={data.editorialReview} priority />
-		</Fragment>
+		<KeyFigures slot="figures" heading={text.figures} figures={getKeyFigures(locale)} />
 	</HeroSection>
-	<KeyFigures heading={text.figures} figures={getKeyFigures(locale)} />
 	{programme.length > 0 && <WorkPackagesSection
 		heading={text.workPackages}
 		{locale}
@@ -84,11 +77,13 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 	<Section aria-labelledby="site-index" class="border-t border-divider bg-canvas">
 		<div class="editorial-grid">
 			<SectionHeading headingId="site-index" heading={text.exploreSite} class="md:col-span-4" />
-			<ul class="grid gap-x-grid md:col-span-8 md:grid-cols-2" role="list">
+			<ul class="grid gap-3 sm:grid-cols-2 md:col-span-8" role="list">
 				{sections.map((section) => (
-					<li class="min-w-0 border-t border-divider">
-						<a href={localizedPath(locale, section[locale].slug)} class="site-link tap-target flex items-center py-3 text-sm font-semibold wrap-anywhere">
-							{section[locale].label}
+					<li class="min-w-0">
+						<a href={localizedPath(locale, section[locale].slug)}
+							class="soft-card soft-card-interactive site-link tap-target flex h-full items-center justify-between gap-3 text-sm font-semibold wrap-anywhere"
+							data-card-size="compact">
+							<span>{section[locale].label}</span><EditorialIcon name="arrow-right" />
 						</a>
 					</li>
 				))}

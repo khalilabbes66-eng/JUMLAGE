@@ -84,7 +84,7 @@ async function verifyPhoto(scope, id, source, locale, responses, loading) {
 	assert.equal(Number(await image.getAttribute('width')), source.width, `${id} intrinsic width`);
 	assert.equal(Number(await image.getAttribute('height')), source.height, `${id} intrinsic height`);
 	assert.equal(await image.getAttribute('loading'), loading, `${id} loading policy`);
-	const figure = image.locator('xpath=..');
+	const figure = image.locator('xpath=ancestor::figure[1]');
 	await assertCopy(figure.locator('figcaption'), source.caption[locale], `${id} caption`);
 	const decoded = await image.evaluate(element => element.decode().then(() => {
 		const bounds = element.getBoundingClientRect();
@@ -182,12 +182,12 @@ test('the explicit local review displays supplied institutional copy and protect
 					await assertCopy(main.locator('#funding-scope p'), workPackage.funding_scope, `${path} funding restriction`);
 					for (const [id, activity] of Object.entries(activities).filter(([, item]) => item.wp === name)) {
 						const item = main.locator(`#activity-${id}`);
-						const title = item.locator(':scope > :is(details, div) > :is(summary, p):first-child');
-						await assertCopy(title.locator('span').last(), activity.title, `${path} ${id} title`);
+						const title = item.locator(':scope > p, :scope > details > summary');
+						await assertCopy(title.getByText(activity.title, { exact: true }), activity.title, `${path} ${id} title`);
 						if (activity.body) {
 							const details = item.locator('details');
 							assert.notEqual(await details.getAttribute('open'), null, `${path} ${id} source paragraph defaults to visible`);
-							await assertCopy(details.locator(':scope > p').first(), activity.body, `${path} ${id} description`);
+							await assertCopy(details.locator('.accordion-body > p').first(), activity.body, `${path} ${id} description`);
 						}
 					}
 				}

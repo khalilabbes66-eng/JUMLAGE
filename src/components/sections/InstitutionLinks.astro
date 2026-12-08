@@ -10,13 +10,13 @@ const { locale } = Astro.props;
 const items = Astro.props.items ?? contentFor(locale).institutions.filter(item => item.website);
 ---
 
-<ul class="grid gap-x-grid sm:grid-cols-2" role="list">
+<ul class="grid gap-grid sm:grid-cols-2" role="list">
 	{items.map((institution) => (
-		<li class="min-w-0 border-b border-divider py-3">
+		<li class="soft-card min-w-0" data-card-size="compact">
 			{institution.logo && isPublic(institution.logo) && publicHref(institution.logo.src) && <img src={institution.logo.src} width={institution.logo.width} height={institution.logo.height}
 				alt={institution.acronym ?? institution.name} loading="lazy" class="mb-2 max-h-12 w-auto object-contain" />}
 			{institution.website ? <EditorialLink href={institution.website}>{institution.name}</EditorialLink>
-				: <h3 class="font-bold text-primary">{institution.name}</h3>}
+				: <h3 class="font-semibold wrap-anywhere text-primary">{institution.name}</h3>}
 			{institution.country[locale] && <p class="text-sm text-muted">{institution.country[locale]}</p>}
 			{institution.description && <p class="text-sm text-muted">{institution.description}</p>}
 		</li>

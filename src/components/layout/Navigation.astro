@@ -33,7 +33,7 @@ const groups = [
 			<li class="border-t border-divider"><NavigationLink {locale} {pathname} {...contact[locale]} /></li>
 		</ul>
 	) : (
-		<ul class="flex items-center gap-4 xl:gap-8" role="list">
+		<ul class="flex items-center gap-1 whitespace-nowrap xl:gap-2" role="list">
 			<li><NavigationLink {locale} {pathname} {...home[locale]} compact /></li>
 			{groups.map(({ label, sections }) => {
 				const active = sections.some((section) => pathname.startsWith(localizedPath(locale, section[locale].slug)));
@@ -41,15 +41,15 @@ const groups = [
 					<li>
 						<details data-nav-disclosure="desktop" class="group relative">
 							<summary class:list={[
-								'site-link tap-target flex cursor-pointer list-none items-center gap-2 rounded-lg border px-2 py-2 text-sm font-semibold hover:bg-canvas group-open:border-divider group-open:bg-canvas [&::-webkit-details-marker]:hidden',
-								active ? 'border-divider bg-canvas text-accent-hover' : 'border-transparent text-primary',
+								'site-link tap-target flex cursor-pointer list-none items-center gap-2 rounded-pill border px-3 py-2 text-sm font-medium hover:bg-tint group-open:border-divider group-open:bg-tint [&::-webkit-details-marker]:hidden',
+								active ? 'border-divider bg-tint text-accent' : 'border-transparent text-primary',
 							]}>
 								{label}
-								<EditorialIcon name="chevron-down" class="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" />
+								<EditorialIcon name="chevron-down" class="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-(--transition-fast)" />
 							</summary>
-							<ul class="absolute end-0 top-full z-20 min-w-68 rounded-lg border border-divider border-t-2 border-t-accent bg-surface p-2 shadow-md" role="list">
+							<ul class="absolute end-0 top-full z-20 mt-3 min-w-72 rounded-lg border border-divider bg-surface p-3 whitespace-normal shadow-lg" role="list">
 								{sections.map((section) => (
-									<li><NavigationLink {locale} {pathname} {...section[locale]} /></li>
+									<li><NavigationLink {locale} {pathname} {...section[locale]} directional /></li>
 								))}
 							</ul>
 						</details>

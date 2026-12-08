@@ -12,8 +12,8 @@ const { locale, item, href, editorialReview } = Astro.props;
 const text = institutionalText[locale];
 ---
 
-<Card class="h-full">
-	<h3 class="text-xl font-extrabold wrap-anywhere text-primary">{item.title}</h3>
+<Card class="h-full" size={item.kind === 'gallery' ? 'feature' : undefined}>
+	<h3 class="text-card leading-tight font-semibold tracking-tight wrap-anywhere text-primary">{item.title}</h3>
 	{item.summary && <p class="mt-2 text-sm wrap-anywhere text-muted">{item.summary}</p>}
 	<div class="mt-4">
 		{item.kind === 'gallery' && <PhotoGallery {locale} id={'gallery-' + item.id} label={item.title} photos={item.photos} {editorialReview} />}

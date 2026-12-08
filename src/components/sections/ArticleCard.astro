@@ -2,27 +2,34 @@
 import { articleCategories, institutionalText } from '../../i18n/institutional';
 import { articlePath, formatDate } from '../../lib/institutional';
 import type { Article } from '../../types/institutional';
+import EditorialIcon from '../ui/EditorialIcon.astro';
 import EditorialImage from '../ui/EditorialImage.astro';
 
-interface Props { article: Article }
-const { article } = Astro.props;
+interface Props { article: Article; headingLevel?: 'h2' | 'h3' }
+const { article, headingLevel: Heading = 'h2' } = Astro.props;
 const locale = article.language;
 const text = institutionalText[locale];
 const packages = article.workPackages ?? (article.workPackage ? [article.workPackage] : []);
 ---
 
-<article class="h-full border-t border-divider py-5">
-	<EditorialImage image={article.featuredImage} variant="cover" sizes="(min-width: 80rem) 26rem, (min-width: 48rem) 44vw, 90vw" />
-	<p class="editorial-label my-2 text-accent">
-		{article.categoryLabel ?? articleCategories[locale][article.category]}{packages.length > 0 && ' · ' + packages.join(', ').toUpperCase()}
-	</p>
-	<h2 class="font-editorial text-2xl leading-tight text-primary">
-		<a href={articlePath(article)} class="site-link tap-target inline-flex items-center font-semibold wrap-anywhere">{article.title}</a>
-	</h2>
-	<p class="mt-2 text-sm wrap-anywhere text-muted">{article.summary}</p>
-	<dl class="mt-4 space-y-1 text-sm wrap-anywhere text-muted">
-		<div><dt class="inline font-bold">{text.publicationDate} · </dt><dd class="inline"><time datetime={article.publicationDate}>{formatDate(article.publicationDate, locale)}</time></dd></div>
-		{article.eventDate && <div><dt class="inline font-bold">{text.eventDate} · </dt><dd class="inline"><time datetime={article.eventDate}>{formatDate(article.eventDate, locale)}</time></dd></div>}
-		{article.location && <div><dt class="inline font-bold">{text.location} · </dt><dd class="inline">{article.location}</dd></div>}
-	</dl>
+<article class="h-full" data-reveal>
+	<a href={articlePath(article)} aria-label={article.title + ' · ' + text.readMore}
+		class="soft-card soft-card-interactive group flex h-full flex-col items-start">
+		<div class="w-full">
+			<EditorialImage image={article.featuredImage} variant="cover" sizes="(min-width: 80rem) 26rem, (min-width: 48rem) 44vw, 90vw" />
+		</div>
+		<p class="editorial-label mt-4 rounded-pill bg-tint px-3 py-1.5 text-accent">
+			{article.categoryLabel ?? articleCategories[locale][article.category]}{packages.length > 0 && ' · ' + packages.join(', ').toUpperCase()}
+		</p>
+		<Heading class="interactive-color mt-3 text-card leading-tight font-semibold tracking-tight wrap-anywhere text-primary group-hover:text-accent-hover">{article.title}</Heading>
+		<p class="mt-2 text-base leading-relaxed wrap-anywhere text-ink">{article.summary}</p>
+		<dl class="mt-4 space-y-1 text-sm wrap-anywhere text-muted">
+			<div><dt class="inline font-semibold">{text.publicationDate} · </dt><dd class="inline"><time datetime={article.publicationDate}>{formatDate(article.publicationDate, locale)}</time></dd></div>
+			{article.eventDate && <div><dt class="inline font-semibold">{text.eventDate} · </dt><dd class="inline"><time datetime={article.eventDate}>{formatDate(article.eventDate, locale)}</time></dd></div>}
+			{article.location && <div><dt class="inline font-semibold">{text.location} · </dt><dd class="inline">{article.location}</dd></div>}
+		</dl>
+		<span class="interactive-color mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-accent group-hover:text-accent-hover">
+			{text.readMore} <EditorialIcon name="arrow-right" />
+		</span>
+	</a>
 </article>

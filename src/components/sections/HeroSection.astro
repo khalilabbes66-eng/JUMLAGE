@@ -1,5 +1,8 @@
 ---
+import type { ImageAsset } from '../../types/institutional';
 import Button from '../ui/Button.astro';
+import EditorialImage from '../ui/EditorialImage.astro';
+import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
@@ -11,25 +14,121 @@ interface Props {
 	period: string;
 	href: string;
 	linkLabel: string;
-	showMedia?: boolean;
+	image?: ImageAsset;
+	photoPlaceholder: string;
+	editorialReview?: boolean;
 }
 
-const { heading, kicker, description, introduction, period, href, linkLabel } = Astro.props;
-const hasMedia = Astro.props.showMedia ?? Astro.slots.has('media');
+const { heading, kicker, description, introduction, period, href, linkLabel, image, photoPlaceholder, editorialReview } = Astro.props;
 ---
 
-<Section as="header" class="border-b border-divider bg-canvas">
-	<div class="editorial-grid items-center lg:gap-x-12">
-		<div class:list={['min-w-0', hasMedia ? 'md:col-span-6 lg:col-span-6' : 'md:col-span-9']}>
-			<p class="editorial-label mb-4 flex flex-wrap gap-x-3 gap-y-1 text-accent">
+<Section as="header" class="home-hero paper-texture border-b border-divider bg-canvas" data-home-hero>
+	<div class="hero-layout">
+		<div class="hero-copy min-w-0">
+			<p class="editorial-label mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
 				{kicker && <span>{kicker}</span>}
-				{period && <span class="text-muted">{period}</span>}
+				{period && <span class="rounded-pill bg-sage px-3 py-1.5 text-accent">{period}</span>}
 			</p>
-			<SectionHeading as="h1" {heading} />
-			{description && <p class="mt-5 max-w-[43ch] text-body text-pretty text-muted lg:mt-6">{description}</p>}
-			{introduction && <div class="editorial-prose mt-3 text-pretty" set:html={introduction} />}
-			<Button {href} variant="accent" icon="arrow-right" class="mt-6 lg:mt-8">{linkLabel}</Button>
+			<SectionHeading as="h1" size="display" {heading} />
+			{description && <p class="mt-5 max-w-[49ch] text-body text-pretty text-ink lg:mt-7">{description}</p>}
+			{introduction && <div class="editorial-prose mt-4 max-w-[55ch] text-pretty" set:html={introduction} />}
+			<Button {href} icon="arrow-right" class="mt-6 lg:mt-8">{linkLabel}</Button>
 		</div>
-		{hasMedia && <div class="min-w-0 self-center md:col-span-6"><slot name="media" /></div>}
+		<div class="hero-media" data-hero-media>
+			<EditorialImage {image} variant="group" sizes="(min-width: 90rem) 39rem, (min-width: 64rem) 42vw, (min-width: 40rem) 41rem, 90vw"
+				{editorialReview} priority>
+				<PhotoPlaceholder slot="fallback" label={photoPlaceholder} />
+			</EditorialImage>
+		</div>
+		<div class="hero-figures min-w-0">
+			<slot name="figures" />
+		</div>
 	</div>
 </Section>
+
+<style>
+	.home-hero {
+		overflow: clip;
+	}
+
+	.hero-layout {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-areas: "copy" "media" "figures";
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--spacing-block);
+	}
+
+	.hero-layout::before,
+	.hero-layout::after {
+		position: absolute;
+		z-index: -1;
+		inline-size: clamp(13rem, 36vi, 34rem);
+		aspect-ratio: 1;
+		border-radius: var(--radius-pill);
+		filter: blur(100px);
+		pointer-events: none;
+		content: '';
+	}
+
+	.hero-layout::before {
+		inset-block-start: 5%;
+		inset-inline-end: -5%;
+		background: var(--color-sage);
+		opacity: 0.66;
+	}
+
+	.hero-layout::after {
+		inset-block-end: 0;
+		inset-inline-end: 16%;
+		background: var(--color-lavender);
+		opacity: 0.5;
+	}
+
+	.hero-copy {
+		grid-area: copy;
+	}
+
+	.hero-figures {
+		grid-area: figures;
+	}
+
+	.hero-media {
+		--radius-photo: var(--radius-xl);
+		--shadow-photo: var(--shadow-lg);
+		grid-area: media;
+		align-self: center;
+		min-inline-size: 0;
+		inline-size: 100%;
+		max-inline-size: 42rem;
+	}
+
+	.hero-media :global([data-photo-placeholder]) {
+		aspect-ratio: 4 / 3;
+		block-size: auto;
+	}
+
+	@media (min-width: 64rem) {
+		.hero-layout {
+			grid-template-areas: "copy media" "figures media";
+			grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+			gap: var(--spacing-grid) clamp(2rem, 4vi, 4.5rem);
+		}
+
+		.hero-copy {
+			align-self: end;
+		}
+
+		.hero-figures {
+			align-self: start;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.hero-layout::before,
+		.hero-layout::after {
+			display: none;
+		}
+	}
+</style>

@@ -21,11 +21,11 @@ const { heading, locale, resources, emptyMessage, href, linkLabel, library } = A
 
 <section aria-labelledby="resources-title" class="min-w-0 border-t border-divider pt-5 md:col-span-5 md:border-t-0 md:border-s md:ps-grid md:pt-0 lg:ps-10">
 	<SectionHeading headingId="resources-title" {heading} />
-	{resources.length > 0 && <ul class="mt-4 divide-y divide-divider border-y border-divider">
-		{resources.map(resource => <li class="py-3">
+	{resources.length > 0 && <ul class="mt-5 grid gap-3">
+		{resources.map(resource => <li class="soft-card min-w-0" data-card-size="compact">
 			<p class="text-sm text-muted">{resource.categoryLabel ?? resourceCategories[locale][resource.category]}
 				{resource.date && <> · <time datetime={resource.date}>{formatDate(resource.date, locale)}</time></>}</p>
-			<h3 class="font-bold text-primary">{resource.title}</h3>
+			<h3 class="mt-1 text-card leading-tight font-semibold wrap-anywhere text-primary">{resource.title}</h3>
 			{resource.summary && <p class="text-sm text-muted">{resource.summary}</p>}
 		</li>)}
 	</ul>}

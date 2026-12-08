@@ -1,12 +1,10 @@
 import type { Locale } from './navigation';
-import type { ImageAsset } from '../types/institutional';
 
-export interface NewsEntry {
-	title: string;
-	href: string;
-	summary?: string;
-	image?: ImageAsset;
-	date?: { iso: string; label: string };
+export interface KeyFigure {
+	value: number;
+	label: string;
+	detail?: string;
+	icon: 'calendar' | 'globe' | 'graduation-cap' | 'layers';
 }
 
 export const projectPeriod = '2025–2028';
@@ -23,6 +21,7 @@ export const homepageText = {
 		theme: 'Formation vétérinaire',
 		countries: 'Tunisie · France',
 		exploreProject: 'Découvrir le projet',
+		photoUnavailable: 'Photographie à venir',
 		figures: 'Le projet en chiffres',
 		figureLabels: { years: 'ans', countries: 'pays', schools: 'écoles vétérinaires', packages: 'volets de travail' },
 		aboutHeading: 'À propos du jumelage',
@@ -42,6 +41,7 @@ export const homepageText = {
 		theme: 'Veterinary education',
 		countries: 'Tunisia · France',
 		exploreProject: 'Explore the project',
+		photoUnavailable: 'Photograph forthcoming',
 		figures: 'The project in figures',
 		figureLabels: { years: 'years', countries: 'countries', schools: 'veterinary schools', packages: 'work packages' },
 		aboutHeading: 'About the twinning project',
@@ -58,13 +58,13 @@ export const homepageText = {
 	},
 };
 
-export function getKeyFigures(locale: Locale) {
+export function getKeyFigures(locale: Locale): readonly KeyFigure[] {
 	const labels = homepageText[locale].figureLabels;
 
 	return [
-		{ value: 3, label: labels.years, detail: projectPeriod },
-		{ value: 2, label: labels.countries },
-		{ value: 5, label: labels.schools },
-		{ value: workPackages.length, label: labels.packages },
+		{ value: 3, label: labels.years, detail: projectPeriod, icon: 'calendar' },
+		{ value: 2, label: labels.countries, icon: 'globe' },
+		{ value: 5, label: labels.schools, icon: 'graduation-cap' },
+		{ value: workPackages.length, label: labels.packages, icon: 'layers' },
 	];
 }

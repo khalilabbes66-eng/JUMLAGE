@@ -9,13 +9,13 @@ const { label, ancestors, current } = Astro.props;
 ---
 
 <nav aria-label={label}>
-	<ol class="flex flex-wrap items-center gap-x-3 text-sm" role="list">
+	<ol class="flex flex-wrap items-center gap-x-2 text-sm sm:gap-x-3" role="list">
 		{ancestors.map((item) => (
-			<li class="inline-flex items-center gap-3">
-				<a href={item.href} class="site-link tap-target inline-flex items-center font-semibold">{item.label}</a>
+			<li class="inline-flex min-w-0 items-center gap-2 sm:gap-3">
+				<a href={item.href} class="site-link tap-target inline-flex items-center rounded-pill px-2 font-medium wrap-anywhere hover:bg-tint">{item.label}</a>
 				<span aria-hidden="true" class="text-muted">/</span>
 			</li>
 		))}
-		<li aria-current="page" class="font-semibold text-muted">{current}</li>
+		<li aria-current="page" class="min-w-0 font-medium wrap-anywhere text-muted">{current}</li>
 	</ol>
 </nav>

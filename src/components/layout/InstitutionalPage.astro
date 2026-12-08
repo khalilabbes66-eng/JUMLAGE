@@ -31,10 +31,10 @@ const breadcrumbs = [{ label: home[locale].label, href: localizedPath(locale) },
 	<InternalPageHero heading={title} {description}>
 		<Breadcrumbs slot="breadcrumbs" label={text.breadcrumb} ancestors={breadcrumbs} current={title} />
 	</InternalPageHero>
-	<div class="bg-surface">
+	<div class="bg-canvas">
 		<Container class:list={['py-block lg:pb-section', contents?.length && 'editorial-grid']}>
 			{contents?.length ? (
-				<div class="min-w-0 md:col-span-12 lg:sticky lg:top-6 lg:col-span-3 lg:self-start">
+				<div class="min-w-0 md:col-span-12 lg:sticky lg:top-sticky-offset lg:col-span-3 lg:self-start">
 					<PageContents label={text.contents} items={contents} />
 				</div>
 			) : null}

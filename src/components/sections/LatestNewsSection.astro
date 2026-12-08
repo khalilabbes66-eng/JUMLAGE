@@ -1,12 +1,12 @@
 ---
-import type { NewsEntry } from '../../i18n/homepage';
+import type { Article } from '../../types/institutional';
 import EditorialLink from '../ui/EditorialLink.astro';
-import EditorialImage from '../ui/EditorialImage.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import ArticleCard from './ArticleCard.astro';
 
 interface Props {
 	heading: string;
-	entries: readonly NewsEntry[];
+	entries: readonly Article[];
 	emptyMessage: string;
 	href: string;
 	linkLabel: string;
@@ -18,14 +18,9 @@ const { heading, entries, emptyMessage, href, linkLabel } = Astro.props;
 <section aria-labelledby="latest-news-title" class="min-w-0 md:col-span-7">
 	<SectionHeading headingId="latest-news-title" {heading} />
 	{entries.length ? (
-		<ul class="mt-4 divide-y divide-divider border-y border-divider" role="list">
-			{entries.map(({ title, href: articleHref, summary, date, image }) => (
-				<li class="py-3">
-					{image && <div class="mb-3 max-w-sm"><EditorialImage {image} variant="cover" sizes="(min-width: 30rem) 24rem, 90vw" /></div>}
-					{date && <time datetime={date.iso} class="text-sm text-muted">{date.label}</time>}
-					<h3><EditorialLink href={articleHref}>{title}</EditorialLink></h3>
-					{summary && <p class="max-w-prose text-sm wrap-anywhere text-muted">{summary}</p>}
-				</li>
+		<ul class="mt-5 grid gap-grid xl:grid-cols-2" role="list">
+			{entries.map(article => (
+				<li class="min-w-0"><ArticleCard {article} headingLevel="h3" /></li>
 			))}
 		</ul>
 	) : <p class="mt-4 max-w-prose text-muted">{emptyMessage}</p>}

@@ -44,7 +44,7 @@ const contents = item ? [
 	{item ? (
 		<>
 			{item.fundingScope && (
-				<aside id="funding-scope" aria-labelledby="funding-scope-title" class="scroll-mt-4 border-s-2 border-accent bg-canvas p-4">
+				<aside id="funding-scope" aria-labelledby="funding-scope-title" class="scroll-mt-4 rounded-lg border border-divider bg-sage p-card">
 					<h2 id="funding-scope-title" class="font-editorial text-xl font-semibold text-primary">{text.fundingTitle}</h2>
 					<p class="editorial-prose mt-2 whitespace-pre-line">{item.fundingScope}</p>
 				</aside>
@@ -60,7 +60,7 @@ const contents = item ? [
 				</EditorialPanel>
 			)}
 			{item.activities.length > 0 && <EditorialPanel id="activities" heading={text.activities}>
-				<ol class="border-t border-divider" role="list">
+				<ol class="grid gap-3" role="list">
 					{item.activities.map((activity) => <ActivityItem {locale} {activity} />)}
 				</ol>
 			</EditorialPanel>}

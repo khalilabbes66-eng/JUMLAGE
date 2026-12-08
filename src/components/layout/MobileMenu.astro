@@ -11,9 +11,9 @@ const { locale } = Astro.props;
 ---
 
 <details data-nav-disclosure="mobile" class="group shrink-0 lg:hidden">
-	<summary class="site-link tap-target flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg border border-transparent px-2 py-2 text-sm font-bold text-primary hover:bg-canvas group-open:border-divider group-open:bg-canvas [&::-webkit-details-marker]:hidden">
-		{layoutText[locale].menu}
-		<EditorialIcon name="chevron-down" class="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" />
+	<summary class="site-link tap-target flex cursor-pointer list-none items-center justify-center rounded-pill border border-transparent text-primary hover:bg-tint group-open:border-divider group-open:bg-tint [&::-webkit-details-marker]:hidden">
+		<span class="sr-only">{layoutText[locale].menu}</span>
+		<EditorialIcon name="menu" class="size-5" />
 	</summary>
-	<Navigation locale={locale} variant="mobile" class="absolute inset-x-gutter top-full z-20 max-h-[65dvh] overflow-y-auto rounded-lg border border-divider border-t-2 border-t-accent bg-surface p-2 shadow-md" />
+	<Navigation locale={locale} variant="mobile" class="absolute inset-x-0 top-full z-20 mt-3 max-h-[65dvh] overflow-y-auto rounded-lg border border-divider bg-surface p-3 shadow-lg" />
 </details>

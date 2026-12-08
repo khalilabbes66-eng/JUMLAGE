@@ -11,14 +11,14 @@ type Props = HTMLAttributes<'div'> & {
 
 const { heading, headingId, as: Heading = 'h2', description, size = 'section', class: className, ...attributes } = Astro.props;
 const sizes = {
-	display: 'font-editorial text-display font-normal -tracking-[0.055em]',
-	page: 'font-editorial text-page font-normal -tracking-[0.045em]',
-	section: 'font-editorial text-heading font-normal -tracking-[0.035em]',
+	display: 'text-display',
+	page: 'text-page',
+	section: 'text-heading',
 };
 ---
 
 <div {...attributes} class:list={['min-w-0 max-w-prose', className]}>
-	<Heading id={headingId} class:list={['text-balance wrap-break-word text-primary', sizes[size]]}>
+	<Heading id={headingId} class:list={['font-editorial font-semibold tracking-[-0.025em] text-balance wrap-break-word text-primary', sizes[size]]}>
 		{heading}
 	</Heading>
 	{description && <p class="mt-4 text-body text-pretty text-muted">{description}</p>}
