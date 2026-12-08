@@ -1,7 +1,9 @@
 ---
 import { contentFor } from '../../lib/site-content';
+import { institutionalPartners } from '../../content/shared/institutional-partners';
 import { institutionalText } from '../../i18n/institutional';
 import { partners, type Locale } from '../../i18n/navigation';
+import type { Institution } from '../../types/institutional';
 import InstitutionLinks from '../sections/InstitutionLinks.astro';
 import TeamDirectory from '../sections/TeamDirectory.astro';
 import EditorialPanel from '../ui/EditorialPanel.astro';
@@ -12,6 +14,15 @@ const { locale } = Astro.props;
 const text = institutionalText[locale];
 const { institutions, people, governance, committees: committeeList, programme, pages } = contentFor(locale);
 const schools = institutions.filter(item => item.partnerSchool);
+const primaryPartners = institutionalPartners(locale, institutions)
+	.filter(({ key }) => key !== 'omsa')
+	.map<Institution>(({ key, name, acronym, href }) => {
+		const institution = institutions.find(item => (item.key ?? item.id) === key);
+		if (institution) return { ...institution, website: institution.website ?? href };
+		return { id: key, key, name, acronym, country: { fr: '', en: '' }, website: href };
+	});
+const partnerCards = [...primaryPartners, ...schools.filter(school =>
+	!primaryPartners.some(partner => partner.id === school.id))];
 const support = institutions.find(item => item.key === 'omsa');
 const members = (group: string) => governance.filter(item => item.group === group);
 const copy = (group: string) => pages.get('partners-' + group)?.bodyHtml;
@@ -44,11 +55,11 @@ const contents = [
 <InstitutionalPage {locale} title={partners[locale].label} description={text.partnersIntro} {contents}>
 	<EditorialPanel id="institutions" heading={text.institutions}>
 		{copy('institutions') && <div class="editorial-prose mb-4" set:html={copy('institutions')} />}
-		<InstitutionLinks {locale} items={schools} />
+		<InstitutionLinks {locale} items={partnerCards} showPartnerLogos />
 	</EditorialPanel>
 	<EditorialPanel id="support" heading={text.support}>
 		{copy('support') && <div class="editorial-prose mb-4" set:html={copy('support')} />}
-		{support && <InstitutionLinks {locale} items={[support]} />}
+		{support && <InstitutionLinks {locale} items={[support]} showPartnerLogos />}
 	</EditorialPanel>
 	<EditorialPanel id="coordination" heading={text.coordination}>
 		{copy('coordination') && <div class="editorial-prose mb-4" set:html={copy('coordination')} />}

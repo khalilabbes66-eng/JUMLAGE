@@ -1,6 +1,8 @@
 ---
 import { contentFor } from '../../lib/site-content';
 import { getKeyFigures, homepageText, projectPeriod } from '../../i18n/homepage';
+import { institutionalText } from '../../i18n/institutional';
+import { institutionalPartners } from '../../content/shared/institutional-partners';
 import {
 	home, localizedPath, newsAndEvents, project, projectName, resultsAndResources,
 	sections, workProgramme, type Locale,
@@ -15,6 +17,7 @@ import ResourcesSection from '../sections/ResourcesSection.astro';
 import WorkPackagesSection from '../sections/WorkPackagesSection.astro';
 import Section from '../ui/Section.astro';
 import EditorialIcon from '../ui/EditorialIcon.astro';
+import InstitutionLogo from '../ui/InstitutionLogo.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 interface Props {
@@ -24,6 +27,7 @@ interface Props {
 const { locale } = Astro.props;
 const text = homepageText[locale];
 const data = contentFor(locale);
+const partnerLogos = institutionalPartners(locale, data.institutions);
 const page = data.pages.get('home');
 const programme = data.programme;
 const description = page?.description ?? '';
@@ -47,6 +51,16 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 	>
 		<KeyFigures slot="figures" heading={text.figures} figures={getKeyFigures(locale)} />
 	</HeroSection>
+	<Section id="institutional-partners" aria-labelledby="institutional-partners-title" class="border-t border-divider bg-canvas">
+		<SectionHeading headingId="institutional-partners-title" heading={institutionalText[locale].institutions} />
+		<ul class="mt-block grid grid-cols-2 gap-grid lg:grid-cols-4" role="list">
+			{partnerLogos.map(({ key, href }) => (
+				<li class="min-w-0">
+					<InstitutionLogo institution={key} {locale} variant="partner" {href} />
+				</li>
+			))}
+		</ul>
+	</Section>
 	{programme.length > 0 && <WorkPackagesSection
 		heading={text.workPackages}
 		{locale}

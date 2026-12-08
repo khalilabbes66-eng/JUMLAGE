@@ -1,8 +1,8 @@
 ---
-import { officialInstitutionWebsite } from '../../content/institutional';
+import { institutionalPartners } from '../../content/shared/institutional-partners';
 import { layoutText, type Locale } from '../../i18n/navigation';
 import { contentFor } from '../../lib/site-content';
-import { isPublic, publicHref } from '../../lib/institutional';
+import InstitutionLogo from '../ui/InstitutionLogo.astro';
 
 interface Props {
 	locale: Locale;
@@ -10,29 +10,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const { institutions } = contentFor(locale);
-const headerInstitutions = [
-	{ key: 'enmv', label: 'ENMV' },
-	{ key: 'envf', label: 'ENVF' },
-	{ key: 'envt', label: 'ENVT' },
-	{ key: 'omsa', label: 'OMSA' },
-].map(({ key, label }) => {
-	const institution = institutions.find(item => item.key === key);
-	const candidate = institution?.logo;
-	const logo = candidate && isPublic(candidate) && publicHref(candidate.src) ? candidate : undefined;
-	return { label, href: institution?.website ?? officialInstitutionWebsite(key, locale), logo };
-});
+const headerInstitutions = institutionalPartners(locale, institutions);
 ---
 
-<ul class="grid min-w-0 auto-cols-fr grid-flow-col items-center gap-2 sm:gap-5" aria-label={layoutText[locale].institutions} role="list">
-	{headerInstitutions.map(({ label, href, logo }) => (
+<ul class="grid w-full min-w-0 max-w-[40rem] grid-cols-4 items-center gap-2 sm:gap-5" aria-label={layoutText[locale].institutions} role="list">
+	{headerInstitutions.map(({ key, href }) => (
 		<li class="min-w-0">
-			<a {href} class="site-link tap-target flex items-center justify-center rounded-pill px-2 text-[0.8125rem] font-semibold tracking-wide text-muted hover:bg-tint">
-				{logo ? (
-					<img src={logo.src} width={logo.width} height={logo.height} alt={label} decoding="async" class="max-h-8 w-auto max-w-full object-contain sm:max-w-24" />
-				) : (
-					label
-				)}
-			</a>
+			<InstitutionLogo institution={key} {locale} {href} variant="header" />
 		</li>
 	))}
 </ul>

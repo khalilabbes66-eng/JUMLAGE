@@ -32,7 +32,7 @@ Outfit is self-hosted as variable Latin and Latin Extended WOFF2 subsets. The ba
 
 ## Institutional assets
 
-Load official ENMV, ENVF, ENVT and OMSA/WOAH logo files on the light masthead once they are available. Keep their intrinsic proportions and colors. Declare their dimensions in `InstitutionalBanner.astro` and place public files in `public/logos/`. Use text acronyms while the files are pending.
+The approved ENMV, ENVF, ENVT and OMSA/WOAH WebP logos live in `src/assets/logos/` and are referenced centrally in `src/content/shared/institutional-partners.ts`. `InstitutionLogo` uses their intrinsic proportions and colors in the warm-white masthead, homepage and governance cards, and light footer tiles. The full OMSA/WOAH wordmark is used in all four placements. The supplied compact icon is available for a layout with explicit branding clearance.
 
 Use authentic, rights-cleared institutional photography. Supply a localized caption, meaningful alt text, the credit and any license terms. Provide responsive sources and intrinsic dimensions. Use an eager image for the homepage lead when supplied, and lazy-load photos below the fold. The hero’s `media` slot accepts the image and caption without changing project content.
 

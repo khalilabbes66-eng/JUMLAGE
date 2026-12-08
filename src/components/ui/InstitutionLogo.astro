@@ -1,0 +1,145 @@
+---
+import { institutionLogo } from '../../content/shared/institutional-partners';
+import type { Locale } from '../../i18n/navigation';
+import { publicHref } from '../../lib/institutional';
+import EditorialIcon from './EditorialIcon.astro';
+
+interface Props {
+	institution: string;
+	locale: Locale;
+	variant?: 'header' | 'partner' | 'footer' | 'inline';
+	href?: string;
+	alt?: string;
+}
+
+const { institution, locale, variant = 'inline', href, alt } = Astro.props;
+const logo = institutionLogo(institution);
+const destination = href && publicHref(href);
+const Tag = destination ? 'a' : 'span';
+const acronym = institution === 'omsa' && locale === 'en' ? 'WOAH' : institution.toUpperCase();
+const card = variant === 'partner';
+---
+
+{logo && (
+	<Tag href={destination} data-logo-variant={variant} class:list={[
+		'institution-logo', destination && 'site-link', variant === 'header' && 'tap-target',
+		card && 'soft-card', card && destination && 'soft-card-interactive',
+	]}>
+		<span class="logo-frame">
+			<img src={logo.image.src} width={logo.image.width} height={logo.image.height}
+				alt={alt ?? logo.name[locale]} loading={variant === 'header' ? 'eager' : 'lazy'} decoding="async"
+				data-institution-logo={institution} />
+		</span>
+		{(variant === 'header' || card) && <span class="logo-label" aria-hidden="true">
+			{acronym}
+			{card && destination && <EditorialIcon name="arrow-up-right" />}
+		</span>}
+	</Tag>
+)}
+
+<style>
+	.institution-logo {
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: 0.5rem;
+		min-inline-size: 0;
+		inline-size: 100%;
+	}
+
+	.logo-frame {
+		display: grid;
+		place-items: center;
+		min-inline-size: 0;
+		inline-size: 100%;
+		min-block-size: var(--logo-height);
+	}
+
+	img {
+		display: block;
+		inline-size: auto;
+		block-size: auto;
+		max-inline-size: 100%;
+		max-block-size: var(--logo-height);
+		object-fit: contain;
+	}
+
+	.logo-label {
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.15;
+	}
+
+	[data-logo-variant='header'] {
+		--logo-height: 1.85rem;
+		gap: 0.125rem;
+		min-block-size: 3rem;
+		padding-inline: 0.125rem;
+		border-radius: var(--radius-sm);
+	}
+
+	[data-logo-variant='header'] .logo-label {
+		color: var(--color-ink);
+		font-size: 0.75rem;
+	}
+
+	a[data-logo-variant='header']:hover {
+		background: var(--color-sage);
+	}
+
+	[data-logo-variant='partner'] {
+		--logo-height: clamp(3.5rem, 6vi, 5.25rem);
+		gap: 0.875rem;
+		block-size: 100%;
+	}
+
+	[data-logo-variant='partner'] .logo-label {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		inline-size: 100%;
+	}
+
+	[data-logo-variant='footer'] {
+		--logo-height: 2.75rem;
+		min-block-size: 4.25rem;
+		padding: 0.625rem;
+		border: 1px solid var(--color-divider);
+		border-radius: var(--radius-md);
+		background: var(--color-soft-surface);
+	}
+
+	a[data-logo-variant='footer']:hover {
+		background: var(--color-surface);
+	}
+
+	[data-logo-variant='footer']:focus-visible {
+		outline-color: var(--color-surface);
+		box-shadow: none;
+	}
+
+	[data-logo-variant='inline'] {
+		--logo-height: 4.25rem;
+		margin-block-end: 0.5rem;
+	}
+
+	[data-logo-variant='inline'] .logo-frame {
+		justify-items: start;
+	}
+
+	[data-logo-variant='inline'] img {
+		max-inline-size: min(100%, 13rem);
+	}
+
+	@media (min-width: 40rem) {
+		[data-logo-variant='header'] {
+			--logo-height: 2.75rem;
+			padding-inline: 0.25rem;
+		}
+
+		[data-logo-variant='header'] .logo-label {
+			display: none;
+		}
+	}
+</style>
