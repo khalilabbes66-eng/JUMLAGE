@@ -2,7 +2,7 @@
 
 ## Se connecter
 
-Ouvrez l’adresse de Directus communiquée par le responsable technique. Connectez-vous avec votre compte personnel et activez la double authentification dans votre profil. Choisissez **Français** comme langue de l’interface.
+Ouvrez Directus Studio et connectez-vous avec votre compte personnel, après avoir accepté votre invitation. Activez la double authentification dans votre profil et choisissez **Français** comme langue de l’interface. [Ouvrir Directus Studio](https://jumlage-cms.onrender.com/admin/)
 
 Les captures illustrent le site de vérification. Le responsable technique vous indiquera quand les fonctions de publication seront disponibles sur le site institutionnel.
 
@@ -30,6 +30,8 @@ Dans **Insights**, ouvrez **Tableau de bord éditorial JUMLAGE**. Il présente l
 Dans **Personnes**, recherchez la fiche avant d’en créer une. Renseignez le nom, l’établissement et les éléments professionnels validés. Pour remplacer le portrait, sélectionnez une seule fiche d’autorisation dans **Portrait**.
 
 Dans **Comités**, ouvrez l’instance concernée et sélectionnez une personne existante. Indiquez l’établissement représenté et la fonction dans les langues disponibles. Pour une double représentation, créez une seconde association avec l’autre établissement. Dans **Volets de travail**, utilisez **Équipe** pour sélectionner les personnes et préciser leur affectation. Activez la visibilité d’une association après validation.
+
+Dans **Volets de travail**, ouvrez la traduction du volet pour modifier sa présentation. Dans **Activités**, ouvrez la fiche rattachée au volet et renseignez la traduction concernée. Sélectionnez les personnes, établissements et volets dans les listes de recherche. Directus attribue les identifiants techniques.
 
 ## Relire, publier et retirer
 

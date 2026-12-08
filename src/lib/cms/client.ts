@@ -28,7 +28,8 @@ export async function readCms() {
   const sdk = createDirectus(url, {
     globals: {
       fetch: async (input, init) => {
-        const signal = AbortSignal.timeout(8000);
+        // Give the hosted CMS time to respond when Render is slow to wake.
+        const signal = AbortSignal.timeout(25000);
         let response: Response;
         try {
           response = await fetch(input, {

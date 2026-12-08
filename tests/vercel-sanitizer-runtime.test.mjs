@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { setTimeout } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
 test('The packaged Vercel function sanitizes CMS HTML with require(ESM) disabled', async t => {
@@ -30,11 +31,14 @@ test('The packaged Vercel function sanitizes CMS HTML with require(ESM) disabled
     body: '<p onclick="blockedEvent()">Sanitized <strong>editorial copy</strong></p>' +
       '<script>blockedScript()</script><a href="javascript:blockedUrl()">Unsafe link</a>',
   }));
-  const cms = createServer((request, response) => {
+  let deliveryRequests = 0;
+  const cms = createServer(async (request, response) => {
     if (request.url !== '/jumlage-delivery/content' || request.headers['x-jumlage-delivery'] !== token) {
       response.writeHead(404).end();
       return;
     }
+    // A slow first request used to exceed the eight-second CMS timeout on Vercel.
+    if (++deliveryRequests === 1) await setTimeout(8500);
     response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({
       data: { rows, links: [], gallery: [], files: [] },
     }));
