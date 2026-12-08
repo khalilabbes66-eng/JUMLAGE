@@ -28,23 +28,21 @@ const fields = [
 ];
 ---
 
-{visibleInstitutionalRecord(person, editorialReview) && (
-	<Card class="h-full">
-		<div class="grid items-start gap-4 grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[5rem_minmax(0,1fr)]">
-			{portrait && visibleInstitutionalRecord(portrait, editorialReview) && publicHref(portrait.src)
-				? <EditorialImage image={portrait} {editorialReview} sizes="(min-width: 64rem) 12rem, 40vw" />
-				: <span aria-hidden="true" class="grid aspect-square place-items-center border border-divider bg-canvas font-editorial text-xl text-primary">{initials}</span>}
-			<div class="min-w-0">
-				<Heading class="font-editorial text-xl leading-tight font-semibold wrap-anywhere text-primary">{person.fullName || text.namePending}</Heading>
-				<dl class="mt-2 min-w-0 divide-y divide-divider text-sm">
-					{fields.filter(field => field.value).map(({ label, value, href }) => (
-						<div class="py-1.5 first:pt-0 last:pb-0 wrap-anywhere">
-							<dt class="font-bold text-primary">{label}</dt>
-							<dd>{href ? <a class="underline" {href}>{value}</a> : value}</dd>
-						</div>
-					))}
-				</dl>
-			</div>
+<Card class="h-full">
+	<div class="grid items-start gap-4 grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[5rem_minmax(0,1fr)]">
+		{portrait && visibleInstitutionalRecord(portrait, editorialReview) && publicHref(portrait.src)
+			? <EditorialImage image={portrait} {editorialReview} sizes="(min-width: 64rem) 12rem, 40vw" />
+			: <span aria-hidden="true" class="grid aspect-square place-items-center border border-divider bg-canvas font-editorial text-xl text-primary">{initials}</span>}
+		<div class="min-w-0">
+			<Heading class="font-editorial text-xl leading-tight font-semibold wrap-anywhere text-primary">{person.fullName || text.namePending}</Heading>
+			<dl class="mt-2 min-w-0 divide-y divide-divider text-sm">
+				{fields.filter(field => field.value).map(({ label, value, href }) => (
+					<div class="py-1.5 first:pt-0 last:pb-0 wrap-anywhere">
+						<dt class="font-bold text-primary">{label}</dt>
+						<dd>{href ? <a class="underline" {href}>{value}</a> : value}</dd>
+					</div>
+				))}
+			</dl>
 		</div>
-	</Card>
-)}
+	</div>
+</Card>

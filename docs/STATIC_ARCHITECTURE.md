@@ -17,7 +17,7 @@ The OAuth callback requires the exact JUMLAGE repository to be private. Configur
 
 Use an authenticated Vercel preview for review. Repository privacy and `noindex` are different controls. Each static build skips unapproved entries and copies only referenced approved media. Protected previews therefore also show only the public-eligible data set. Review unapproved text and media inside the authorized Git or Decap workflow.
 
-Permanent institutional drafts can also be reviewed on the developer's machine with `npm run review:institutional`. The command binds to `127.0.0.1`. The development server reads the ignored review manifest and delivers the two allowlisted images as responsive WebP variants. Production builds and hosted previews always use the approved static data set, including when the local review flag is present. [Static content guide](STATIC_CONTENT_GUIDE.md#private-review)
+`npm run dev` opens the permanent institutional drafts for review on the developer's machine. The command binds to `127.0.0.1`. The development server reads the ignored review manifest and delivers the two allowlisted images as responsive WebP variants. `npm run dev:public`, production builds and hosted previews use the approved static data set. [Static content guide](STATIC_CONTENT_GUIDE.md#private-review)
 
 ## Release and rollback
 

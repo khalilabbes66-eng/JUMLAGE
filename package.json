@@ -6,7 +6,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "node scripts/review-institutional.mjs",
+    "dev:public": "astro dev",
     "review:institutional": "node scripts/review-institutional.mjs",
     "build": "astro build",
     "check": "astro check && tsc --noEmit",

@@ -31,7 +31,7 @@ function sourceLink(item: Extract<Media, { kind: 'press' | 'communication' }>) {
 }
 
 const entries = data.media
-	.filter((item) => item.language === locale && visibleInstitutionalRecord(item, data.editorialReview))
+	.filter((item) => item.language === locale)
 	.flatMap((item): { item: Media; href?: string }[] => {
 		if (item.kind === 'press' || item.kind === 'communication') {
 			const href = sourceLink(item);
@@ -40,33 +40,24 @@ const entries = data.media
 		if (item.kind === 'gallery') return item.photos.some((photo) => visibleInstitutionalRecord(photo, data.editorialReview) && publicHref(photo.src)) ? [{ item }] : [];
 		return videoLinks(item) || publicHref(item.externalHref ?? '') ? [{ item }] : [];
 	});
-const sections = (['gallery', 'video', 'press', 'communication'] as const).map((id) => ({ id, heading: text.mediaKinds[id], entries: entries.filter(({ item }) => item.kind === id) }));
+const sections = (['gallery', 'video', 'press', 'communication'] as const)
+	.map(id => ({ id, heading: text.mediaKinds[id], entries: entries.filter(({ item }) => item.kind === id) }))
+	.filter(section => section.entries.length > 0);
 ---
 
-<InstitutionalPage {locale} title={communicationAndMedia[locale].label} description={text.mediaIntro} contents={entries.length ? sections : undefined}>
-	{entries.length === 0 && (
-		<div>
-			<EmptyState message={text.mediaEmpty} />
-			<ul class="mt-4 grid gap-x-grid sm:grid-cols-2" role="list">
-				{sections.map(({ id, heading }) => (
-					<li {id} class="border-b border-divider py-3 text-sm font-semibold text-primary">{heading}</li>
+<InstitutionalPage {locale} title={communicationAndMedia[locale].label} description={text.mediaIntro} contents={sections}>
+	{sections.length === 0 && !data.pages.get('communication-and-media')?.bodyHtml && <EmptyState message={text.mediaEmpty} />}
+	{sections.map(({ id, heading, entries: items }) => (
+		<EditorialPanel {id} {heading}>
+			<ul class="grid gap-grid lg:grid-cols-2" role="list">
+				{items.map(({ item, href }) => (
+					<li id={'media-' + item.id} class:list={['min-w-0 scroll-mt-4', item.kind === 'gallery' && 'lg:col-span-2']}>
+						{item.kind === 'press'
+							? href && <PressCard {locale} {item} {href} />
+							: <MediaCard {locale} {item} {href} editorialReview={data.editorialReview} />}
+					</li>
 				))}
 			</ul>
-		</div>
-	)}
-	{entries.length > 0 && sections.map(({ id, heading, entries: items }) => (
-		<EditorialPanel {id} {heading}>
-			{items.length > 0 ? (
-				<ul class="grid gap-grid lg:grid-cols-2" role="list">
-					{items.map(({ item, href }) => (
-						<li id={'media-' + item.id} class:list={['min-w-0 scroll-mt-4', item.kind === 'gallery' && 'lg:col-span-2']}>
-							{item.kind === 'press'
-								? href && <PressCard {locale} {item} {href} />
-								: <MediaCard {locale} {item} {href} editorialReview={data.editorialReview} />}
-						</li>
-					))}
-				</ul>
-			) : <EmptyState message={text.mediaEmpty} />}
 		</EditorialPanel>
 	))}
 </InstitutionalPage>

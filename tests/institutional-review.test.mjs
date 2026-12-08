@@ -18,8 +18,13 @@ const widths = [390, 768, 1024, 1440, 1920];
 const photos = ['homepage-group', 'coordinator-portrait'];
 const imageTypes = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']);
 const textTypes = new Set(['.html', '.css', '.js', '.mjs', '.cjs', '.json', '.map', '.txt', '.xml', '.yml']);
-const usualSections = [project, partners, workProgramme, newsAndEvents, events, resultsAndResources,
-	communicationAndMedia, contact, ...legalSections];
+const overviewSections = [
+	[project, 'project'], [partners, 'partners-and-governance'], [workProgramme, 'work-programme'],
+	[newsAndEvents], [events], [resultsAndResources, 'results-and-resources'],
+	[communicationAndMedia, 'communication-and-media'], [contact, 'contact'],
+	...legalSections.map(section => [section, section.key]),
+];
+const resultKeys = ['competencies', 'curriculum', 'programme', 'pedagogy', 'clinical', 'library'];
 const resultSlugs = {
 	fr: ['referentiel-de-competences', 'analyse-curriculaire', 'evolution-du-cursus-et-de-l-internat',
 		'innovation-pedagogique', 'modernisation-clinique', 'bibliotheque-documentaire'],
@@ -27,24 +32,25 @@ const resultSlugs = {
 		'teaching-innovation', 'clinical-modernisation', 'document-library'],
 };
 const routes = locales.flatMap(locale => [
-	{ locale, path: localizedPath(locale), name: 'home' },
-	...usualSections.map(section => ({ locale, path: localizedPath(locale, section[locale].slug), name: section[locale].slug })),
+	{ locale, path: localizedPath(locale), name: 'home', copyKey: 'home' },
+	...overviewSections.map(([section, copyKey]) => ({ locale, path: localizedPath(locale, section[locale].slug), name: section[locale].slug, copyKey })),
 	...['wp1', 'wp2', 'wp3'].map(name => ({ locale, path: localizedPath(locale, `${workProgramme[locale].slug}/${name}`), name })),
-	...resultSlugs[locale].map(name => ({ locale, path: localizedPath(locale, `${resultsAndResources[locale].slug}/${name}`), name })),
+	...resultSlugs[locale].map((name, index) => ({ locale, path: localizedPath(locale, `${resultsAndResources[locale].slug}/${name}`),
+		name, copyKey: 'result-' + resultKeys[index], resultTopic: true })),
 ]);
-const screenshots = new Set(['home', 'projet', 'project', 'partenaires-et-gouvernance', 'partners-and-governance', 'contact',
-	'referentiel-de-competences', 'competency-framework']);
+const captureWidths = [390, 1440];
 const captureStyle = 'astro-dev-toolbar { display: none !important; }';
 const reviewManifest = async () => JSON.parse(await readFile(join(privateRoot, 'institutional-review.json'), 'utf8'));
-const assertContains = (actual, text, label) => assert.ok(actual.includes(text), label);
+const normalize = text => text.replace(/\s+/gu, ' ').trim().normalize('NFC');
 
 function plainText(markup) {
 	const entities = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
-	return markup.replace(/<[^>]*>/gu, ' ').replace(/&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/giu, (value, entity) => {
+	return normalize(markup.replace(/<\/?(?:p|h[1-6]|ol|ul|li|table|tr|th|td|div|section|blockquote|br)\b[^>]*>/giu, ' ')
+		.replace(/<\/?[a-z][^>]*>/giu, '').replace(/&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/giu, (value, entity) => {
 		if (entity[0] !== '#') return entities[entity.toLowerCase()] ?? value;
 		const code = entity[1].toLowerCase() === 'x' ? Number.parseInt(entity.slice(2), 16) : Number(entity.slice(1));
 		return code <= 0x10ffff ? String.fromCodePoint(code) : value;
-	}).replace(/\s+/gu, ' ').trim().normalize('NFC');
+	}));
 }
 
 function openingLine(value) {
@@ -53,17 +59,41 @@ function openingLine(value) {
 	return text.slice(0, 72);
 }
 
-async function verifyPhoto(page, id) {
-	const image = page.locator(`main img[src*="/__editorial-preview/image/${id}/"]`).first();
+async function assertCopy(locator, source, label) {
+	const expected = plainText(source ?? '');
+	if (!expected) return;
+	assert.ok(await locator.isVisible(), `${label} is not visible`);
+	const rendered = normalize(await locator.innerText());
+	assert.ok(rendered === expected, `${label} differs from the complete source text`);
+}
+
+async function assertDescription(headingArea, source, label) {
+	const expected = normalize(source ?? '');
+	if (!expected) return;
+	const paragraphs = await headingArea.locator('p').evaluateAll(elements => elements
+		.filter(element => element.getClientRects().length > 0 && getComputedStyle(element).visibility === 'visible')
+		.map(element => element.innerText));
+	assert.ok(paragraphs.some(paragraph => normalize(paragraph) === expected), `${label} omits the complete source paragraph`);
+}
+
+async function verifyPhoto(scope, id, source, locale, responses, loading) {
+	const image = scope.locator(`img[src*="/__editorial-preview/image/${id}/"]`).first();
 	await image.waitFor({ state: 'visible', timeout: 8000 });
-	await image.evaluate(element => element.scrollIntoView({ block: 'nearest' }));
-	assert.ok((await image.getAttribute('alt'))?.trim(), `${id} should have alternative text`);
-	for (const attribute of ['width', 'height']) {
-		assert.ok(Number(await image.getAttribute(attribute)) > 0, `${id} should have an explicit ${attribute}`);
-	}
-	const decoded = await image.evaluate(element => element.decode().then(() => ({ width: element.naturalWidth, src: element.currentSrc })));
-	assert.ok(decoded.width > 0, `${id} should decode in Chromium`);
-	const response = await page.request.get(decoded.src);
+	await image.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+	assert.ok(normalize(await image.getAttribute('alt') ?? '') === normalize(source.alt[locale]), `${id} should have the source alternative text`);
+	assert.equal(Number(await image.getAttribute('width')), source.width, `${id} intrinsic width`);
+	assert.equal(Number(await image.getAttribute('height')), source.height, `${id} intrinsic height`);
+	assert.equal(await image.getAttribute('loading'), loading, `${id} loading policy`);
+	const figure = image.locator('xpath=..');
+	await assertCopy(figure.locator('figcaption'), source.caption[locale], `${id} caption`);
+	const decoded = await image.evaluate(element => element.decode().then(() => {
+		const bounds = element.getBoundingClientRect();
+		return { width: element.naturalWidth, height: element.naturalHeight, src: element.currentSrc,
+			inViewport: bounds.top < innerHeight && bounds.bottom > 0 && bounds.left < innerWidth && bounds.right > 0 };
+	}));
+	assert.ok(decoded.width > 0 && decoded.height > 0 && decoded.inViewport, `${id} should decode and paint in the viewport`);
+	const response = responses.get(decoded.src);
+	assert.ok(response, `${id} must have an observed browser image response`);
 	assert.equal(response.status(), 200, `${id} response`);
 	assert.equal(response.headers()['content-type']?.split(';')[0], 'image/webp');
 	assert.match(response.headers()['cache-control'], /no-store/u);
@@ -71,12 +101,12 @@ async function verifyPhoto(page, id) {
 }
 
 test('the explicit local review displays supplied institutional copy and protected photos at five widths',
-	{ skip: !reviewUrl, timeout: 180000 }, async t => {
+	{ skip: !reviewUrl, timeout: 240000 }, async t => {
 		const origin = new URL(reviewUrl);
 		assert.ok(['127.0.0.1', 'localhost'].includes(origin.hostname) && origin.protocol === 'http:' && origin.pathname === '/',
 			'Run the institutional review browser test only against the loopback development server');
 		const manifest = await reviewManifest();
-		const folder = join(privateRoot, 'institutional-review-screenshots');
+		const folder = join(privateRoot, 'institutional-review-full-screenshots');
 		await mkdir(folder, { recursive: true });
 		const browser = await chromium.launch();
 		t.after(() => browser.close());
@@ -84,8 +114,12 @@ test('the explicit local review displays supplied institutional copy and protect
 		const page = await context.newPage();
 		const errors = [];
 		const offsite = [];
+		const responses = new Map();
 		page.on('pageerror', () => errors.push('pageerror'));
 		page.on('console', message => { if (message.type() === 'error') errors.push('console error'); });
+		page.on('response', response => {
+			if (response.request().resourceType() === 'image') responses.set(response.url(), response);
+		});
 		await context.route('**/*', route => {
 			if (new URL(route.request().url()).origin === origin.origin) return route.continue();
 			offsite.push('external request');
@@ -93,74 +127,134 @@ test('the explicit local review displays supplied institutional copy and protect
 		});
 
 		let captures = 0;
+		let portraitCrops = 0;
 		let images = 0;
 		for (const width of widths) {
 			await page.setViewportSize({ width, height: 950 });
-			for (const { locale, path, name } of routes) {
-				const { pages: docs, workPackages, contacts } = manifest.editorReview[locale];
+			for (const { locale, path, name, copyKey, resultTopic } of routes) {
+				const { pages: docs, workPackages, activities, contacts } = manifest.editorReview[locale];
+				responses.clear();
 				const response = await page.goto(new URL(path, origin).href, { waitUntil: 'load' });
 				assert.equal(response.status(), 200, path);
 				assert.equal(await page.locator('html').getAttribute('lang'), locale, path);
-				assert.equal(await page.locator('main h1').count(), 1, path);
+				const heading = page.locator('main h1');
+				await heading.first().waitFor({ state: 'visible', timeout: 8000 });
+				assert.equal(await heading.count(), 1, path);
 				assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /noindex/u);
 				assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${path} at ${width}px overflows`);
-				const text = plainText(await page.locator('main').innerText());
+				const main = page.locator('main');
+				const hero = main.locator('header').first();
+				if (copyKey) {
+					const source = docs[copyKey];
+					assert.ok(source, `Private source record missing: ${copyKey}`);
+					await assertCopy(hero.locator('h1'), source.title, `${path} headline`);
+					await assertDescription(hero, source.description, `${path} introduction`);
+					await assertCopy(main.locator('.editorial-prose').first(), source.body, `${path} body copy`);
+				}
 				if (name === 'home') {
-					assertContains(text, plainText(docs.home.title), 'Private homepage headline missing');
-					assertContains(text, openingLine(docs.home.body), 'Private homepage introduction missing');
-					if (locale === 'en') assert.ok(!text.includes(openingLine(manifest.editorReview.fr.pages.home.body)),
+					const heroText = normalize(await hero.innerText());
+					if (locale === 'en') assert.ok(!heroText.includes(plainText(manifest.editorReview.fr.pages.home.body)),
 						'The English homepage should use its English draft');
-					const hero = await verifyPhoto(page, 'homepage-group');
-					assert.equal(await hero.getAttribute('loading'), 'eager');
+					await assertDescription(page.locator('footer'), manifest.footers[locale].footer_text, `${path} footer`);
+					await verifyPhoto(hero, 'homepage-group', manifest.photographs['homepage-group'], locale, responses, 'eager');
 					images++;
+				}
+				if (name === 'home' || name === workProgramme[locale].slug) {
+					for (const [id, workPackage] of Object.entries(workPackages)) {
+						const card = main.locator(`a[href="${localizedPath(locale, `${workProgramme[locale].slug}/${id}`)}"]`).first();
+						await assertCopy(card.locator('h2,h3'), workPackage.title, `${path} ${id} card title`);
+						await assertDescription(card, workPackage.description, `${path} ${id} card`);
+					}
 				}
 				if (name === project[locale].slug) {
-					for (const section of ['overview', 'cooperation', 'objectives', 'methodology', 'impact']) {
-						assertContains(text, openingLine(docs['project-' + section].body), 'Private project section missing: ' + section);
+					for (const id of ['overview', 'cooperation', 'objectives', 'methodology', 'impact']) {
+						const section = main.locator(`#${id}`);
+						const source = docs[`project-${id}`];
+						await assertCopy(section.locator('h2'), source.title, `${path} ${id} title`);
+						await assertDescription(section, source.description, `${path} ${id}`);
+						await assertCopy(section.locator('.editorial-prose'), source.body, `${path} ${id} paragraphs`);
 					}
 				}
-				if (workPackages[name]?.description) {
-					assertContains(text, openingLine(workPackages[name].description), 'Private Work Package description missing: ' + name);
-				}
-				if (name === 'wp2' && workPackages.wp2.funding_scope) {
-					assertContains(text, plainText(workPackages.wp2.funding_scope), 'The complete institutional funding restriction should render');
-				}
-				if (name === partners[locale].slug || name === contact[locale].slug) {
-					const portrait = await verifyPhoto(page, 'coordinator-portrait');
-					assert.equal(await portrait.getAttribute('loading'), 'lazy');
-					if (name === partners[locale].slug) {
-						for (const group of ['institutions', 'support', 'coordination', 'coordinators', 'team', 'restricted', 'extended']) {
-							assert.ok(await page.locator('#' + group).isVisible(), 'Governance section missing: ' + group);
-							assertContains(text, openingLine(docs['partners-' + group].body), 'Private governance paragraph missing: ' + group);
+				if (workPackages[name]) {
+					const workPackage = workPackages[name];
+					await assertCopy(hero.locator('h1'), `${name.toUpperCase()} — ${workPackage.title}`, `${path} title`);
+					await assertDescription(hero, workPackage.description || plainText(workPackage.body ?? ''), `${path} overview`);
+					await assertCopy(main.locator('#funding-scope p'), workPackage.funding_scope, `${path} funding restriction`);
+					for (const [id, activity] of Object.entries(activities).filter(([, item]) => item.wp === name)) {
+						const item = main.locator(`#activity-${id}`);
+						const title = item.locator(':scope > :is(details, div) > :is(summary, p):first-child');
+						await assertCopy(title.locator('span').last(), activity.title, `${path} ${id} title`);
+						if (activity.body) {
+							const details = item.locator('details');
+							assert.notEqual(await details.getAttribute('open'), null, `${path} ${id} source paragraph defaults to visible`);
+							await assertCopy(details.locator(':scope > p').first(), activity.body, `${path} ${id} description`);
 						}
-						for (const [group, count] of [['team', manifest.sourceCounts.team], ['restricted', manifest.sourceCounts.restricted],
-							['extended', manifest.sourceCounts.extendedRepresentations]]) {
-							assert.equal(await page.locator(`#${group} ul[role="list"] > li`).count(), count, `Source membership count for ${group}`);
-						}
-						const extended = manifest.sourceCounts.extendedPeople + (locale === 'fr' ? ' personnes' : ' people');
-						assert.ok(await page.locator('#extended').getByText(extended, { exact: false }).isVisible(), 'The distinct extended committee count should render');
-						await portrait.screenshot({ path: join(folder, `${locale}-portrait-${width}.png`), animations: 'disabled', style: captureStyle });
-						captures++;
-					} else {
-						const addresses = await page.locator('main a[href^="mailto:"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
-						assert.ok(Object.values(contacts).every(record => addresses.includes('mailto:' + record.email)), 'The source contact addresses should be clickable');
 					}
+				}
+				if (name === partners[locale].slug) {
+					for (const group of ['institutions', 'support', 'coordination', 'coordinators', 'team', 'restricted', 'extended']) {
+						const section = main.locator(`#${group}`);
+						assert.ok(await section.isVisible(), 'Governance section missing: ' + group);
+						await assertCopy(section.locator('.editorial-prose'), docs[`partners-${group}`].body, `${path} ${group} paragraphs`);
+					}
+					for (const [group, count] of [['team', manifest.sourceCounts.team], ['restricted', manifest.sourceCounts.restricted],
+						['extended', manifest.sourceCounts.extendedRepresentations]]) {
+						assert.equal(await main.locator(`#${group} ul[role="list"] > li`).count(), count, `Source membership count for ${group}`);
+					}
+					const extended = manifest.sourceCounts.extendedPeople + (locale === 'fr' ? ' personnes' : ' people');
+					assert.ok(await main.locator('#extended').getByText(extended, { exact: false }).isVisible(), 'The distinct extended committee count should render');
+					const portrait = await verifyPhoto(main.locator('#coordination'), 'coordinator-portrait',
+						manifest.photographs['coordinator-portrait'], locale, responses, 'lazy');
+					await portrait.screenshot({ path: join(folder, `${locale}-portrait-${width}.png`), animations: 'disabled', style: captureStyle });
+					portraitCrops++;
 					images++;
 				}
-				if (name === legalSections[0][locale].slug) assertContains(text, openingLine(docs['legal-notice'].body), 'Private legal notice missing');
-				if (name === legalSections[1][locale].slug) assertContains(text, openingLine(docs['privacy-policy'].body), 'Private privacy policy missing');
-				if (name === resultSlugs[locale][0]) {
-					const facts = await page.locator('main dl dd').allTextContents();
-					assert.ok([7, 33, 136].every(count => facts.includes(String(count))), 'Source competency counts should be visible');
-					assert.equal(await page.locator('#result-competencies-macro li').count(), 7, 'Seven source macro-competencies should render');
+				if (name === contact[locale].slug) {
+					await assertCopy(main.locator('#general-contact .editorial-prose'), docs['contact-general'].body, `${path} contact copy`);
+					const addresses = await main.locator('a[href^="mailto:"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
+					assert.ok(Object.values(contacts).every(record => addresses.includes('mailto:' + record.email)), 'The source contact addresses should be clickable');
+					const contactCards = main.locator('#general-contact, #institutional-contacts');
+					for (const [id, record] of Object.entries(contacts)) {
+						const card = contactCards.locator(':scope > ul > li').filter({ has: page.locator('a[href^="mailto:"]').filter({ hasText: record.email }) });
+						await assertCopy(card.locator('h3'), record.title, `${path} ${id} contact title`);
+						await assertDescription(card, record.description, `${path} ${id} contact`);
+					}
+					await verifyPhoto(main.locator('#institutional-contacts'), 'coordinator-portrait',
+						manifest.photographs['coordinator-portrait'], locale, responses, 'lazy');
+					images++;
 				}
-				if (screenshots.has(name)) {
+				if (name === communicationAndMedia[locale].slug) {
+					await verifyPhoto(main.locator('#gallery'), 'homepage-group', manifest.photographs['homepage-group'], locale, responses, 'lazy');
+					images++;
+				}
+				if (name === resultsAndResources[locale].slug) {
+					for (const [index, id] of resultKeys.entries()) {
+						const card = main.locator(`a[href="${localizedPath(locale, `${resultsAndResources[locale].slug}/${resultSlugs[locale][index]}`)}"]`).first();
+						assert.ok(await card.isVisible(), `${path} ${id} result card`);
+						await assertDescription(card, docs[`result-${id}`].description, `${path} ${id} result card`);
+					}
+				}
+				if (resultTopic) {
+					for (const [id, source] of Object.entries(docs).filter(([key]) => key.startsWith(`${copyKey}-`))) {
+						const section = main.locator(`#${id}`);
+						await assertCopy(section.locator('h2'), source.title, `${path} ${id} title`);
+						await assertDescription(section, source.description, `${path} ${id}`);
+						await assertCopy(section.locator(id === 'result-competencies-macro' ? 'ol' : '.editorial-prose'), source.body, `${path} ${id} paragraphs`);
+					}
+				}
+				if (copyKey === 'result-competencies') {
+					const facts = await main.locator('dl dd').allTextContents();
+					const { macroCompetencies, subCompetencies, capacities } = manifest.competencies;
+					assert.ok([macroCompetencies, subCompetencies, capacities].every(count => facts.includes(String(count))), 'Source competency counts should be visible');
+					assert.equal(await main.locator('#result-competencies-macro li').count(), macroCompetencies, 'All source macro-competencies should render');
+				}
+				if (captureWidths.includes(width)) {
 					await page.evaluate(async () => {
 						window.scrollTo(0, 0);
 						await document.fonts.ready;
 					});
 					await page.screenshot({ path: join(folder, `${locale}-${name}-${width}.png`), animations: 'disabled',
-						fullPage: name === 'home', style: captureStyle });
+						fullPage: true, style: captureStyle });
 					captures++;
 				}
 			}
@@ -176,12 +270,13 @@ test('the explicit local review displays supplied institutional copy and protect
 		const denied = await page.request.get(new URL('/__editorial-preview/image/homepage-group/768.webp', origin).href,
 			{ headers: { Host: 'unrelated-review.invalid' } });
 		assert.ok([403, 404].includes(denied.status()), 'A non-loopback Host must not receive review images');
-			const originDenied = await page.request.get(new URL('/__editorial-preview/image/homepage-group/768.webp', origin).href,
-				{ headers: { Origin: 'https://unrelated-review.invalid' } });
-			assert.ok([403, 404].includes(originDenied.status()), 'An unrelated origin must not receive review images');
+		const originDenied = await page.request.get(new URL('/__editorial-preview/image/homepage-group/768.webp', origin).href,
+			{ headers: { Origin: 'https://unrelated-review.invalid' } });
+		assert.ok([403, 404].includes(originDenied.status()), 'An unrelated origin must not receive review images');
 		assert.deepEqual(offsite, []);
 		assert.deepEqual(errors, []);
-		t.diagnostic(`${routes.length * widths.length} route and viewport visits, ${images} verified photo decodes, ${captures} private screenshots`);
+		assert.equal(captures, routes.length * captureWidths.length);
+		t.diagnostic(`${routes.length * widths.length} route and viewport visits, ${images} verified photo decodes, ${captures} full-page screenshots and ${portraitCrops} private portrait crops`);
 	});
 
 function collectFiles(directory) {

@@ -24,4 +24,4 @@ Adressez au responsable technique les modifications des pages institutionnelles,
 
 ## Relire les pages institutionnelles
 
-Sur le poste de travail qui contient les sources institutionnelles, lancez `npm run review:institutional` depuis le dossier du site. Consultez les versions française et anglaise sur `http://127.0.0.1:4388/` et transmettez vos corrections au responsable technique. Les textes et les images en cours de validation restent dans le dossier privé du poste. [Préparer la relecture et intégrer les contenus validés](STATIC_CONTENT_GUIDE.md#private-review)
+Sur le poste de travail qui contient les sources institutionnelles, lancez `npm run dev` depuis le dossier du site. Consultez les versions française et anglaise sur `http://127.0.0.1:4321/` et transmettez vos corrections au responsable technique. Les textes et les images en cours de validation restent dans le dossier privé du poste. [Préparer la relecture et intégrer les contenus validés](STATIC_CONTENT_GUIDE.md#private-review)

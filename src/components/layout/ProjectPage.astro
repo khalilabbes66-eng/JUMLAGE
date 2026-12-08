@@ -18,7 +18,7 @@ const record = data.pages.get('project');
 const title = record?.title ?? project[locale].label;
 const sections = projectSectionOrder.flatMap(id => {
 	const entry = data.pages.get('project-' + id);
-	if (entry) return [{ id, heading: entry.title, bodyHtml: entry.bodyHtml,
+	if (entry && (entry.bodyHtml || entry.description || entry.image)) return [{ id, heading: entry.title, bodyHtml: entry.bodyHtml,
 		paragraphs: entry.bodyHtml || !entry.description ? [] : [entry.description], image: entry.image }];
 	if (id === 'overview' && record?.image) return [{ id, heading: text.overview, paragraphs: [], bodyHtml: undefined, image: record.image }];
 	return [];

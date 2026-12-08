@@ -54,26 +54,31 @@ function privateFile(project, filename, maxBytes) {
 }
 
 function previewServer(server, project) {
+	const manifest = 'institutional-review.json';
 	const scope = new AsyncLocalStorage();
 	const key = Symbol.for(readerKey);
 	let model;
 	let version;
 	const images = new Map();
-	const read = () => {
-		if (scope.getStore() !== true) return;
-		const file = privateFile(project, 'institutional-review.json', 5_000_000);
-		if (!file) return;
+	const readModel = () => {
+		const file = privateFile(project, manifest, 5_000_000);
+		if (!file) {
+			throw new Error(`Local review requires private-inputs/${manifest}. Prepare it with node private-inputs/prepare-institutional-review.mjs or run npm run dev:public.`);
+		}
 		if (file.version !== version) {
 			try {
 				const value = JSON.parse(readFileSync(file.path, 'utf8').replace(/^\uFEFF/u, ''));
-				model = value && typeof value === 'object' && !Array.isArray(value) ? value : undefined;
+				model = value?.editorReview?.fr && value.editorReview.en ? value : undefined;
 			} catch {
 				model = undefined;
 			}
 			version = file.version;
 		}
+		if (!model) throw new Error(`Local review requires French and English copy in private-inputs/${manifest}. Regenerate the review manifest.`);
 		return model;
 	};
+	readModel();
+	const read = () => scope.getStore() === true ? readModel() : undefined;
 
 	globalThis[key] = read;
 	server.httpServer?.once('close', () => {
@@ -91,10 +96,10 @@ function previewServer(server, project) {
 		const [, id] = match;
 		return scope.run(true, async () => {
 			const filename = `institutional-review-media/${id}.webp`;
-			if (read()?.photographs?.[id]?.derivative !== filename) return reply(response, 404);
-			const file = privateFile(project, filename, 8_000_000);
-			if (!file) return reply(response, 404);
 			try {
+				if (read()?.photographs?.[id]?.derivative !== filename) return reply(response, 404);
+				const file = privateFile(project, filename, 8_000_000);
+				if (!file) return reply(response, 404);
 				let cached = images.get(url);
 				if (cached?.version !== file.version) {
 					const { default: sharp } = await import('sharp');

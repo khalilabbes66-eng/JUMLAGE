@@ -25,7 +25,7 @@ const relatedMedia = item ? data.media.filter(media => (media.kind !== 'gallery'
 const contents = item ? [
 	...(item.fundingScope ? [{ id: 'funding-scope', heading: text.fundingTitle }] : []),
 	...(item.leaderIds?.length ? [{ id: 'leaders', heading: text.coordinators }] : []),
-	{ id: 'activities', heading: text.activities },
+	...(item.activities.length ? [{ id: 'activities', heading: text.activities }] : []),
 	...(related?.articles.length ? [{ id: 'related-news', heading: text.relatedNews }] : []),
 	...(related?.resources.length ? [{ id: 'related-resources', heading: text.relatedResources }] : []),
 	...(relatedMedia.length ? [{ id: 'media', heading: communicationAndMedia[locale].label }] : []),
@@ -59,13 +59,11 @@ const contents = item ? [
 					</ul>
 				</EditorialPanel>
 			)}
-			<EditorialPanel id="activities" heading={text.activities}>
-				{item.activities.length > 0 ? (
-					<ol class="border-t border-divider" role="list">
-						{item.activities.map((activity) => <ActivityItem {locale} {activity} />)}
-					</ol>
-				) : <p class="text-muted">{locale === 'fr' ? 'Aucune activité publiée.' : 'No activities have been published.'}</p>}
-			</EditorialPanel>
+			{item.activities.length > 0 && <EditorialPanel id="activities" heading={text.activities}>
+				<ol class="border-t border-divider" role="list">
+					{item.activities.map((activity) => <ActivityItem {locale} {activity} />)}
+				</ol>
+			</EditorialPanel>}
 			{related && <RelatedEntries {locale} {...related} sections />}
 			{relatedMedia.length > 0 && <EditorialPanel id="media" heading={communicationAndMedia[locale].label}>
 				<ul>{relatedMedia.map(media => <li><EditorialLink href={localizedPath(locale, communicationAndMedia[locale].slug) + '#media-' + media.id}>

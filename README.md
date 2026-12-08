@@ -31,7 +31,8 @@ All commands are run from the root of the project, from a terminal:
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
 | `npm ci`                  | Installs the locked dependencies on Node 24      |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run dev`             | Review the V1.9 institutional copy and photos at `http://127.0.0.1:4321/` |
+| `npm run dev:public`      | Preview public content in the development server |
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run check`           | Check Astro and TypeScript files                  |
@@ -39,5 +40,7 @@ All commands are run from the root of the project, from a terminal:
 ## Content and CMS integration
 
 Astro prerenders the public website from approved repository data, including Markdown news and events and their eligible assets. Decap CMS edits news and events through GitHub. Only the OAuth start and callback run on demand. Keep private institutional sources and credentials in restricted storage outside Git.
+
+Local V1.9 review uses the supplied manifest and photos in `private-inputs/`. [Local review setup](docs/STATIC_CONTENT_GUIDE.md#private-review)
 
 See [static architecture](docs/STATIC_ARCHITECTURE.md), [GitHub CMS setup](docs/GITHUB_CMS_SETUP.md), [maintaining static content](docs/STATIC_CONTENT_GUIDE.md), and the [French editorial guide](docs/GUIDE_EDITORIAL_FR.md).
