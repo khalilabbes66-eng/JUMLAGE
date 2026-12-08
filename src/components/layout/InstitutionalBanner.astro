@@ -26,12 +26,12 @@ const headerInstitutions = [
 <ul class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-6" aria-label={layoutText[locale].institutions} role="list">
 	{headerInstitutions.map(({ label, href, logo }) => (
 		<li>
-			<a {href} class="tap-target inline-flex items-center justify-center text-xs font-bold text-muted underline-offset-4 hover:underline">
-			{logo ? (
-				<img src={logo.src} width={logo.width} height={logo.height} alt={label} decoding="async" class="h-9 w-auto max-w-24 object-contain" />
-			) : (
-				label
-			)}
+			<a {href} class="site-link tap-target inline-flex items-center justify-center text-xs font-bold">
+				{logo ? (
+					<img src={logo.src} width={logo.width} height={logo.height} alt={label} decoding="async" class="h-9 w-auto max-w-24 object-contain" />
+				) : (
+					label
+				)}
 			</a>
 		</li>
 	))}

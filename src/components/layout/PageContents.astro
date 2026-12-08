@@ -1,4 +1,6 @@
 ---
+import EditorialIcon from '../ui/EditorialIcon.astro';
+
 interface Props {
 	label: string;
 	items: ReadonlyArray<{ id: string; heading: string }>;
@@ -7,8 +9,11 @@ interface Props {
 const { label, items } = Astro.props;
 ---
 
-<details open data-page-contents class="border border-divider lg:border-0">
-	<summary class="tap-target cursor-pointer px-3 py-3 text-sm font-semibold text-primary lg:hidden">{label}</summary>
+<details open data-page-contents class="group border border-divider lg:border-0">
+	<summary class="site-link tap-target flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-3 text-sm font-semibold text-primary hover:bg-canvas [&::-webkit-details-marker]:hidden lg:hidden">
+		{label}
+		<EditorialIcon name="chevron-down" class="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" />
+	</summary>
 	<nav aria-label={label}>
 	<p aria-hidden="true" class="editorial-label mb-3 hidden text-primary lg:block">{label}</p>
 	<ul class="border-t border-divider px-3 sm:grid sm:grid-cols-2 sm:gap-x-grid lg:block lg:px-0" role="list">
@@ -16,7 +21,7 @@ const { label, items } = Astro.props;
 			<li class="border-b border-divider">
 				<a
 					href={`#${id}`}
-					class="tap-target interactive-color flex items-center border-s-2 border-transparent py-2 ps-3 text-sm font-semibold text-primary underline-offset-4 hover:text-accent hover:underline aria-[current=location]:border-accent aria-[current=location]:bg-canvas aria-[current=location]:text-accent"
+					class="site-link tap-target flex items-center border-s-2 border-transparent py-2 ps-3 text-sm font-semibold text-primary hover:bg-canvas aria-[current=location]:border-accent aria-[current=location]:bg-canvas aria-[current=location]:text-accent"
 				>
 					<span class="wrap-anywhere">{heading}</span>
 				</a>

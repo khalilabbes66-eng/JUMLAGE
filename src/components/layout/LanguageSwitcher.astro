@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { locale, alternatePath } = Astro.props;
-const itemClass = 'tap-target inline-flex items-center justify-center px-1.5 text-xs font-bold sm:px-3 sm:text-sm';
+const itemClass = 'tap-target inline-flex items-center justify-center rounded-md border px-1.5 text-xs font-bold sm:px-3 sm:text-sm';
 ---
 
 <nav aria-label={layoutText[locale].languages}>
@@ -15,14 +15,14 @@ const itemClass = 'tap-target inline-flex items-center justify-center px-1.5 tex
 		{locales.map((language) => (
 			<li>
 				{language === locale ? (
-					<span lang={language} aria-current="true" class:list={[itemClass, 'text-primary underline decoration-accent decoration-2 underline-offset-5 forced-colors:decoration-current']}>
+					<span lang={language} aria-current="true" class:list={[itemClass, 'border-divider bg-tint text-primary forced-colors:border-current']}>
 						{languageNames[language]}
 					</span>
 				) : (
 					<a
 						href={alternatePath ?? localizedPath(language)}
 						hreflang={language}
-						class:list={[itemClass, 'interactive-color text-muted underline-offset-5 hover:bg-surface hover:text-primary hover:underline active:bg-primary/10']}
+						class:list={[itemClass, 'site-link border-transparent hover:bg-surface active:bg-tint']}
 					>
 						<span lang={language}>{languageNames[language]}</span>
 						{!alternatePath && <span class="sr-only"> ({layoutText[locale].languageHome[language]})</span>}

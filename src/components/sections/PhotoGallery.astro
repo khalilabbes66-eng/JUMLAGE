@@ -11,19 +11,21 @@ interface Props { locale: Locale; id: string; label: string; photos: readonly Im
 const { locale, id, label, photos, editorialReview } = Astro.props;
 const text = institutionalText[locale];
 const approved = photos.filter((photo) => visibleInstitutionalRecord(photo, editorialReview) && Boolean(publicHref(photo.src)));
+const hasMultiple = approved.length > 1;
+const sizes = hasMultiple ? '(min-width: 48rem) 42vw, 90vw' : '(min-width: 56rem) 48rem, 90vw';
 const photoId = (index: number) => id + '-photo-' + (index + 1);
 ---
 
 {approved.length > 0 && (
-	<ol aria-label={label} class="grid items-start gap-grid md:grid-cols-2" role="list">
+	<ol aria-label={label} class:list={['grid items-start gap-grid', hasMultiple ? 'md:grid-cols-2' : 'max-w-3xl']} role="list">
 		{approved.map((photo, index) => (
-			<li id={photoId(index)} tabindex="-1" class="min-w-0 scroll-mt-4 border-b border-divider pb-3">
-				<EditorialImage image={photo} {editorialReview} />
-				{approved.length > 1 && (
+			<li id={photoId(index)} tabindex="-1" class="min-w-0 scroll-mt-4">
+				<EditorialImage image={photo} {editorialReview} {sizes} />
+				{hasMultiple && (
 					<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
 						<span class="text-sm text-muted">{text.photo} {index + 1} {text.of} {approved.length}</span>
-						{index > 0 && <EditorialLink href={'#' + encodeURIComponent(photoId(index - 1))} aria-label={text.previous + ' · ' + text.photo + ' ' + index}>{text.previous}</EditorialLink>}
-						{index < approved.length - 1 && <EditorialLink href={'#' + encodeURIComponent(photoId(index + 1))} aria-label={text.next + ' · ' + text.photo + ' ' + (index + 2)}>{text.next}</EditorialLink>}
+						{index > 0 && <EditorialLink href={'#' + encodeURIComponent(photoId(index - 1))} icon="arrow-left" aria-label={text.previous + ' · ' + text.photo + ' ' + index}>{text.previous}</EditorialLink>}
+						{index < approved.length - 1 && <EditorialLink href={'#' + encodeURIComponent(photoId(index + 1))} icon="arrow-right" aria-label={text.next + ' · ' + text.photo + ' ' + (index + 2)}>{text.next}</EditorialLink>}
 					</div>
 				)}
 			</li>

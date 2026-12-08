@@ -28,7 +28,7 @@ const hasMedia = Astro.props.showMedia ?? Astro.slots.has('media');
 			<SectionHeading as="h1" {heading} />
 			{description && <p class="mt-5 max-w-[43ch] text-body text-pretty text-muted lg:mt-6">{description}</p>}
 			{introduction && <div class="editorial-prose mt-3 text-pretty" set:html={introduction} />}
-			<Button {href} variant="accent" class="mt-6 lg:mt-8">{linkLabel}</Button>
+			<Button {href} variant="accent" icon="arrow-right" class="mt-6 lg:mt-8">{linkLabel}</Button>
 		</div>
 		{hasMedia && <div class="min-w-0 self-center md:col-span-6"><slot name="media" /></div>}
 	</div>

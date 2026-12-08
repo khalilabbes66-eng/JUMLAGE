@@ -4,6 +4,7 @@ import { contact, home, layoutText, legalSections, localizedPath, projectName, s
 import { contentFor } from '../../lib/site-content';
 import { officialInstitutionWebsite } from '../../content/institutional';
 import Container from '../ui/Container.astro';
+import EditorialIcon from '../ui/EditorialIcon.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -18,14 +19,14 @@ const institutionalLinks = ['enmv', 'envf', 'envt', 'omsa'].flatMap(key => {
 });
 const legalLinks = legalSections.filter(item => data.pages.has(item.key));
 const year = new Date().getUTCFullYear();
-const linkClass = 'tap-target inline-flex items-center text-sm underline underline-offset-4 hover:decoration-2';
+const linkClass = 'site-link site-link--inverse tap-target inline-flex items-center text-sm font-medium';
 ---
 
-<footer class="bg-primary text-surface [&_a:focus-visible]:outline-surface [&_a:focus-visible]:shadow-none">
+<footer class="bg-primary text-surface">
 	<Container class="py-block">
 		<div class="grid gap-6 md:grid-cols-3">
 			<div class="min-w-0">
-				<a href={localizedPath(locale)} class="tap-target inline-flex items-center font-editorial text-2xl underline-offset-4 hover:underline">
+				<a href={localizedPath(locale)} class="site-link site-link--inverse tap-target inline-flex items-center font-editorial text-2xl">
 					{projectName[locale]}
 				</a>
 				<p class="text-sm text-tint">{projectPeriod}</p>
@@ -42,7 +43,12 @@ const linkClass = 'tap-target inline-flex items-center text-sm underline underli
 				{projectEmail ? <a class={linkClass + ' wrap-anywhere'} href={'mailto:' + projectEmail}>{projectEmail}</a>
 					: <a class={linkClass} href={localizedPath(locale, contact[locale].slug)}>{contact[locale].label}</a>}
 				{institutionalLinks.length > 0 && <ul aria-label={text.institutionalLinks} class="flex flex-wrap gap-x-4">
-					{institutionalLinks.map(({ label, href }) => <li><a {href} class={linkClass}>{label}</a></li>)}
+					{institutionalLinks.map(({ label, href }) => (
+						<li><a {href} class:list={[linkClass, 'gap-1']}>
+							{label}
+							<EditorialIcon name="arrow-up-right" />
+						</a></li>
+					))}
 				</ul>}
 			</div>
 		</div>

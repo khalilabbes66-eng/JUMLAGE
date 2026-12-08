@@ -1,10 +1,17 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import EditorialIcon from './EditorialIcon.astro';
 
-type Props = HTMLAttributes<'a'> & { href: string };
-const { class: className, ...attributes } = Astro.props;
+type Props = HTMLAttributes<'a'> & { href: string; icon?: 'arrow-right' | 'arrow-left' | 'arrow-up-right' | 'download' | false };
+const { class: className, icon, ...attributes } = Astro.props;
+const site = Astro.site ?? Astro.url;
+const destination = URL.parse(attributes.href, site);
+const isExternal = Boolean(destination && ['https:', 'http:'].includes(destination.protocol) && destination.origin !== site.origin);
+const direction = icon ?? (attributes.download != null && attributes.download !== false ? 'download' : isExternal ? 'arrow-up-right' : undefined);
 ---
 
-<a {...attributes} class:list={['tap-target interactive-color inline-flex max-w-full items-center text-sm font-bold wrap-anywhere text-accent underline decoration-accent/55 underline-offset-4 hover:text-accent-hover hover:decoration-2', className]}>
-	<slot />
+<a {...attributes} class:list={['site-link tap-target inline-flex max-w-full items-center gap-2 text-sm font-semibold wrap-anywhere', className]}>
+	{direction === 'arrow-left' && <EditorialIcon name={direction} />}
+	<span class="min-w-0"><slot /></span>
+	{direction && direction !== 'arrow-left' && <EditorialIcon name={direction} />}
 </a>

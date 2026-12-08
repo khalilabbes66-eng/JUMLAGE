@@ -26,7 +26,8 @@ const packages = resource.workPackages ?? (resource.workPackage ? [resource.work
 			<div><dt class="font-bold text-primary">{text.language}</dt><dd>{resourceLanguages[locale][resource.language]}</dd></div>
 			{resource.format && <div><dt class="font-bold text-primary">Format</dt><dd>{resource.format}</dd></div>}
 		</dl>
-		<EditorialLink {href} class="mt-3" download={resource.access.type === 'download' && href.startsWith('/') ? true : undefined} aria-label={linkText + ' — ' + resource.title}>
+		<EditorialLink {href} class="mt-3" icon={resource.access.type === 'download' ? 'download' : undefined}
+			download={resource.access.type === 'download' && href.startsWith('/') ? true : undefined} aria-label={linkText + ' — ' + resource.title}>
 			{linkText}
 		</EditorialLink>
 	</article>

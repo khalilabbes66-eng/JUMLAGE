@@ -12,12 +12,12 @@ const packages = article.workPackages ?? (article.workPackage ? [article.workPac
 ---
 
 <article class="h-full border-t border-divider py-5">
-	<EditorialImage image={article.featuredImage} />
+	<EditorialImage image={article.featuredImage} variant="cover" sizes="(min-width: 80rem) 26rem, (min-width: 48rem) 44vw, 90vw" />
 	<p class="editorial-label my-2 text-accent">
 		{article.categoryLabel ?? articleCategories[locale][article.category]}{packages.length > 0 && ' · ' + packages.join(', ').toUpperCase()}
 	</p>
 	<h2 class="font-editorial text-2xl leading-tight text-primary">
-		<a href={articlePath(article)} class="tap-target inline-flex items-center wrap-anywhere underline decoration-accent/55 underline-offset-4 hover:text-accent hover:decoration-2">{article.title}</a>
+		<a href={articlePath(article)} class="site-link tap-target inline-flex items-center font-semibold wrap-anywhere">{article.title}</a>
 	</h2>
 	<p class="mt-2 text-sm wrap-anywhere text-muted">{article.summary}</p>
 	<dl class="mt-4 space-y-1 text-sm wrap-anywhere text-muted">

@@ -20,7 +20,7 @@ const { heading, locale, packages, href, linkLabel } = Astro.props;
 <Section aria-labelledby="work-packages-title" class="border-y border-divider bg-canvas">
 	<div class="flex flex-wrap items-end justify-between gap-x-grid gap-y-2">
 		<SectionHeading headingId="work-packages-title" {heading} />
-		<EditorialLink {href}>{linkLabel}</EditorialLink>
+		<EditorialLink {href} icon="arrow-right">{linkLabel}</EditorialLink>
 	</div>
 	<ul class="mt-3 grid gap-grid md:mt-block md:grid-cols-3" role="list">
 		{packages.map((item) => (

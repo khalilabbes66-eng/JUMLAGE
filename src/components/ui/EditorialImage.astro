@@ -6,12 +6,13 @@ import { Image } from 'astro:assets';
 
 interface Props {
 	image?: ImageAsset;
+	variant?: 'institutional' | 'group' | 'portrait' | 'cover';
 	sizes?: string;
 	priority?: boolean;
 	editorialReview?: boolean;
 }
 
-const { image, sizes = '(min-width: 64rem) 42vw, 90vw', priority = false, editorialReview } = Astro.props;
+const { image, variant = 'institutional', sizes = '(min-width: 48rem) 42vw, 90vw', priority = false, editorialReview } = Astro.props;
 const src = image && visibleInstitutionalRecord(image, editorialReview) ? publicHref(image.src) : undefined;
 const srcset = src && image?.sources?.flatMap((source) => {
 	const url = publicHref(source.src);
@@ -21,16 +22,50 @@ const widths = image?.local && [...new Set([320, 480, 720, 960, 1280, image.loca
 ---
 
 {image && src && (
-	<figure class="min-w-0">
-		{image.local ? <Image src={image.local} alt={image.alt} {widths} {sizes} format="webp"
-			loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" class="block h-auto w-full border border-divider" /> :
-			<img {src} srcset={srcset || undefined} sizes={srcset ? sizes : undefined} width={image.width} height={image.height} alt={image.alt}
-				loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" class="block h-auto w-full border border-divider" />}
+	<figure class="min-w-0" data-photo-variant={variant}>
+		<div class="photo-frame">
+			{image.local ? <Image src={image.local} alt={image.alt} {widths} {sizes} format="webp"
+				loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" /> :
+				<img {src} srcset={srcset || undefined} sizes={srcset ? sizes : undefined} width={image.width} height={image.height} alt={image.alt}
+					loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />}
+		</div>
 		{(image.caption || image.credit) && (
-			<figcaption class="mt-2 flex flex-wrap gap-x-3 text-sm wrap-anywhere text-muted">
+			<figcaption class="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-sm leading-snug wrap-anywhere text-muted">
 				{image.caption && <span>{image.caption}</span>}
 				{image.credit && <span>{image.credit}</span>}
 			</figcaption>
 		)}
 	</figure>
 )}
+
+<style>
+	.photo-frame {
+		overflow: hidden;
+		border: 1px solid var(--border-photo);
+		border-radius: var(--radius-photo);
+		background: var(--color-canvas);
+		box-shadow: var(--shadow-photo);
+	}
+
+	.photo-frame > :global(img) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		object-fit: contain;
+		object-position: center;
+	}
+
+	[data-photo-variant='portrait'] .photo-frame {
+		aspect-ratio: 3 / 4;
+		box-shadow: none;
+	}
+
+	[data-photo-variant='cover'] .photo-frame {
+		aspect-ratio: 16 / 9;
+	}
+
+	[data-photo-variant='portrait'] .photo-frame > :global(img),
+	[data-photo-variant='cover'] .photo-frame > :global(img) {
+		block-size: 100%;
+	}
+</style>

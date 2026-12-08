@@ -32,6 +32,6 @@ const { heading, locale, resources, emptyMessage, href, linkLabel, library } = A
 	{emptyMessage && <p class="mt-4 max-w-prose text-muted">{emptyMessage}</p>}
 	<div class="mt-2 flex flex-col items-start">
 		{library && <EditorialLink href={library.href}>{library.label}</EditorialLink>}
-		<EditorialLink {href}>{linkLabel}</EditorialLink>
+		<EditorialLink {href} icon="arrow-right">{linkLabel}</EditorialLink>
 	</div>
 </section>

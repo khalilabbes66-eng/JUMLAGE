@@ -47,7 +47,7 @@ const topics = resultTopics.map(item => ({
 			{topics.map(({ href, title, description }) => (
 				<li class="min-w-0">
 					<a {href} class="interactive-color group block h-full border border-divider border-t-2 border-t-accent bg-surface p-4 hover:bg-canvas sm:p-5">
-						<h2 class="font-editorial text-xl leading-tight font-semibold wrap-anywhere text-primary underline-offset-4 group-hover:underline sm:text-2xl">{title}</h2>
+						<h2 class="interactive-color font-editorial text-xl leading-tight font-semibold wrap-anywhere text-primary group-hover:text-accent-hover sm:text-2xl">{title}</h2>
 						{description && <p class="mt-2 max-w-prose text-sm text-muted">{description}</p>}
 					</a>
 				</li>
@@ -76,7 +76,7 @@ const topics = resultTopics.map(item => ({
 					</ul>
 				</section>
 			) : null}
-			<EditorialLink href={topicPath(locale, library)}>{library[locale].title}</EditorialLink>
+			<EditorialLink href={topicPath(locale, library)} icon="arrow-right">{library[locale].title}</EditorialLink>
 		</>
 	)}
 </InstitutionalPage>

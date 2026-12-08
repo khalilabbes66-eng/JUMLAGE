@@ -3,6 +3,7 @@ import { institutionalText } from '../../i18n/institutional';
 import type { Locale } from '../../i18n/navigation';
 import { packagePath } from '../../lib/institutional';
 import type { WorkPackage } from '../../types/institutional';
+import EditorialIcon from '../ui/EditorialIcon.astro';
 
 interface Props { locale: Locale; item: WorkPackage; headingLevel?: 'h2' | 'h3' }
 const { locale, item, headingLevel: Heading = 'h2' } = Astro.props;
@@ -12,5 +13,7 @@ const { locale, item, headingLevel: Heading = 'h2' } = Astro.props;
 	<p class="editorial-label text-accent">{item.code}</p>
 	<Heading class="mt-2 font-editorial text-2xl leading-tight tracking-tight wrap-anywhere text-primary lg:text-3xl">{item.title[locale]}</Heading>
 	{item.description && <p class="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>}
-	<span class="mt-auto pt-3 text-sm font-semibold text-accent underline underline-offset-4 group-hover:decoration-2">{institutionalText[locale].seeActivities}</span>
+	<span class="interactive-color mt-auto inline-flex items-center gap-2 pt-3 text-sm font-semibold text-accent group-hover:text-accent-hover">
+		{institutionalText[locale].seeActivities}<EditorialIcon name="arrow-right" />
+	</span>
 </a>

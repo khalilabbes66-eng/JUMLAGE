@@ -1,5 +1,6 @@
 ---
 import { layoutText, type Locale } from '../../i18n/navigation';
+import EditorialIcon from '../ui/EditorialIcon.astro';
 import Navigation from './Navigation.astro';
 
 interface Props {
@@ -10,9 +11,9 @@ const { locale } = Astro.props;
 ---
 
 <details data-nav-disclosure="mobile" class="group shrink-0 lg:hidden">
-	<summary class="tap-target interactive-color flex cursor-pointer list-none items-center justify-between gap-2 px-2 py-2 text-sm font-bold text-primary underline-offset-4 hover:text-accent hover:underline group-open:text-accent [&::-webkit-details-marker]:hidden">
+	<summary class="site-link tap-target flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg border border-transparent px-2 py-2 text-sm font-bold text-primary hover:bg-canvas group-open:border-divider group-open:bg-canvas [&::-webkit-details-marker]:hidden">
 		{layoutText[locale].menu}
-		<span aria-hidden="true" class="-mt-1 size-2 rotate-45 border-r-2 border-b-2 group-open:mt-1 group-open:rotate-225"></span>
+		<EditorialIcon name="chevron-down" class="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" />
 	</summary>
-	<Navigation locale={locale} variant="mobile" class="absolute inset-x-gutter top-full z-20 max-h-[65dvh] overflow-y-auto border border-divider border-t-2 border-t-accent bg-surface p-2 shadow-md" />
+	<Navigation locale={locale} variant="mobile" class="absolute inset-x-gutter top-full z-20 max-h-[65dvh] overflow-y-auto rounded-lg border border-divider border-t-2 border-t-accent bg-surface p-2 shadow-md" />
 </details>

@@ -3,6 +3,7 @@ import { institutionalText } from '../../i18n/institutional';
 import type { Locale } from '../../i18n/navigation';
 import { isPublic, publicHref, videoLinks } from '../../lib/institutional';
 import type { Media } from '../../types/institutional';
+import EditorialIcon from '../ui/EditorialIcon.astro';
 import EditorialLink from '../ui/EditorialLink.astro';
 
 interface Props { locale: Locale; video: Extract<Media, { kind: 'video' }> }
@@ -15,8 +16,10 @@ const transcript = video.transcriptHref && publicHref(video.transcriptHref);
 
 {watch && (
 	<div class="space-y-2">
-		{links && <details class="border border-divider px-3">
-			<summary class="tap-target flex cursor-pointer items-center text-sm font-bold text-primary underline underline-offset-4">{text.playVideo}</summary>
+		{links && <details class="group border border-divider px-3">
+			<summary class="site-link tap-target flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+				{text.playVideo}<EditorialIcon name="chevron-down" class="group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" />
+			</summary>
 			<iframe src={links.embed} title={video.title} class="mb-3 aspect-video w-full" loading="lazy" allow="fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 		</details>}
 		<div class="flex flex-wrap gap-x-4">

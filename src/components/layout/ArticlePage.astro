@@ -52,7 +52,7 @@ const activities = data.programme.flatMap(item => item.activities
 			<ul>{activities.map(item => <li><EditorialLink href={item.href}>{item.label}</EditorialLink></li>)}</ul>
 		</dd></div>}
 		</dl>
-		<EditorialImage image={article.featuredImage} sizes="(min-width: 64rem) 56rem, 90vw" />
+		<EditorialImage image={article.featuredImage} variant="cover" sizes="(min-width: 64rem) 56rem, 90vw" />
 		{article.bodyHtml && <div class="editorial-prose" set:html={article.bodyHtml} />}
 		{paragraphs.map(({ id, heading, value }) => (
 			<EditorialPanel {id} {heading}>

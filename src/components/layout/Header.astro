@@ -22,7 +22,7 @@ const { locale, alternatePath } = Astro.props;
 		</Container>
 	</div>
 	<Container class="relative flex items-center justify-between gap-3 py-3 lg:py-5">
-	<a href={localizedPath(locale)} class="tap-target inline-flex min-w-0 flex-col justify-center text-primary underline-offset-4 hover:underline">
+		<a href={localizedPath(locale)} class="site-link tap-target inline-flex min-w-0 flex-col justify-center text-primary">
 			<span class="font-editorial text-masthead tracking-tight">{projectName[locale]}</span>
 			<span class="editorial-label mt-1 text-muted">{layoutText[locale].projectType}</span>
 		</a>

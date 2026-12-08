@@ -36,6 +36,10 @@
 	--container-content: 81rem;
 	--container-prose: 65ch;
 	--radius-panel: 0.25rem;
+	--radius-photo: 0.875rem;
+	--border-photo: var(--color-divider);
+	--shadow-photo: 0 0.65rem 1.45rem -0.85rem color-mix(in srgb, var(--color-primary) 32%, transparent);
+	--duration-interaction: 200ms;
 	--spacing-gutter: clamp(1.125rem, 0.55rem + 2.8vi, 4rem);
 	--spacing-grid: clamp(1rem, 0.5rem + 1.6vi, 2rem);
 	--spacing-block: clamp(1.5rem, 1rem + 2vi, 3rem);
@@ -67,7 +71,7 @@
 
 @utility interactive-color {
 	@media (prefers-reduced-motion: no-preference) {
-		transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+		transition: color var(--duration-interaction) ease-out, background-color var(--duration-interaction) ease-out, border-color var(--duration-interaction) ease-out;
 	}
 }
 
@@ -108,7 +112,7 @@
 	}
 
 	& :where(a[href]):not([class]) {
-		@apply text-primary underline underline-offset-4 hover:decoration-2;
+		@apply interactive-color text-accent underline underline-offset-4 hover:text-accent-hover;
 	}
 
 	& :where(figure) {
@@ -141,6 +145,52 @@
 
 	& :where(img) {
 		@apply h-auto max-w-full;
+	}
+}
+
+@layer components {
+	.site-link {
+		@apply interactive-color;
+		color: var(--site-link-color, var(--color-accent));
+		text-decoration: none;
+	}
+
+	.site-link--inverse {
+		--site-link-color: var(--color-surface);
+		--site-link-hover: var(--color-tint);
+	}
+
+	.site-link--inverse:focus-visible {
+		outline-color: var(--color-surface);
+		box-shadow: none;
+	}
+
+	.link-icon {
+		flex: none;
+		inline-size: 1em;
+		block-size: 1em;
+	}
+}
+
+.site-link:is(:hover, :active) {
+	color: var(--site-link-hover, var(--color-accent-hover));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.link-icon[data-icon^='arrow-'] {
+		transition: translate var(--duration-interaction) ease-out;
+	}
+
+	:where(a, button):is(:hover, :focus-visible) .link-icon[data-icon='arrow-right'] {
+		translate: 3px 0;
+	}
+
+	:where(a, button):is(:hover, :focus-visible) .link-icon[data-icon='arrow-left'] {
+		translate: -3px 0;
+	}
+
+	:where(a, button):is(:hover, :focus-visible) .link-icon[data-icon='arrow-up-right'] {
+		translate: 2px -2px;
 	}
 }
 

@@ -55,9 +55,9 @@ const inputClass = 'tap-target w-full min-w-0 rounded-panel border border-muted 
 	</div>
 	<div data-pagination hidden class="mt-block">
 		<nav aria-label={text.pagination} class="flex flex-wrap items-center gap-3">
-			<Button data-page-step="-1" variant="secondary">{text.previous}</Button>
+			<Button data-page-step="-1" variant="secondary" icon="arrow-left">{text.previous}</Button>
 			<span data-page-number class="text-sm font-bold text-primary"></span>
-			<Button data-page-step="1" variant="secondary">{text.next}</Button>
+			<Button data-page-step="1" variant="secondary" icon="arrow-right">{text.next}</Button>
 		</nav>
 	</div>
 </div>

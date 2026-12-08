@@ -3,6 +3,7 @@ import {
 	contact, home, layoutText, localizedPath, projectSections,
 	publicationSections, withTrailingSlash, type Locale,
 } from '../../i18n/navigation';
+import EditorialIcon from '../ui/EditorialIcon.astro';
 import NavigationLink from './NavigationLink.astro';
 
 interface Props {
@@ -40,13 +41,13 @@ const groups = [
 					<li>
 						<details data-nav-disclosure="desktop" class="group relative">
 							<summary class:list={[
-							'tap-target interactive-color flex cursor-pointer list-none items-center gap-2 px-2 py-2 text-sm font-semibold underline-offset-4 hover:text-accent hover:underline group-open:text-accent [&::-webkit-details-marker]:hidden',
-								active ? 'text-accent underline decoration-2' : 'text-primary',
+								'site-link tap-target flex cursor-pointer list-none items-center gap-2 rounded-lg border px-2 py-2 text-sm font-semibold hover:bg-canvas group-open:border-divider group-open:bg-canvas [&::-webkit-details-marker]:hidden',
+								active ? 'border-divider bg-canvas text-accent-hover' : 'border-transparent text-primary',
 							]}>
 								{label}
-								<span aria-hidden="true" class="-mt-1 size-1.5 rotate-45 border-e border-b group-open:mt-1 group-open:rotate-225"></span>
+								<EditorialIcon name="chevron-down" class="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" />
 							</summary>
-							<ul class="absolute end-0 top-full z-20 min-w-68 border border-divider border-t-2 border-t-accent bg-surface p-2 shadow-md" role="list">
+							<ul class="absolute end-0 top-full z-20 min-w-68 rounded-lg border border-divider border-t-2 border-t-accent bg-surface p-2 shadow-md" role="list">
 								{sections.map((section) => (
 									<li><NavigationLink {locale} {pathname} {...section[locale]} /></li>
 								))}

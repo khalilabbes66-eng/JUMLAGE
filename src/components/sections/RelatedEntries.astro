@@ -32,7 +32,7 @@ const Heading = sections ? 'h2' : 'p';
 				<ul role="list">
 					{resources.map((resource) => {
 						const href = publicHref(resource.access.href);
-						return href && <li><EditorialLink {href}>{resourceAccess[locale][resource.access.type]} — {resource.title}</EditorialLink></li>;
+						return href && <li><EditorialLink {href} icon={resource.access.type === 'download' ? 'download' : undefined}>{resourceAccess[locale][resource.access.type]} — {resource.title}</EditorialLink></li>;
 					})}
 				</ul>
 			</Group>

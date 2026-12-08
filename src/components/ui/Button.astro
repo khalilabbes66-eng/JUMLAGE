@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import EditorialIcon from './EditorialIcon.astro';
 
 const variants = {
 	primary: 'border-primary bg-primary text-surface not-disabled:hover:bg-primary/90 not-disabled:active:bg-primary/85',
@@ -9,21 +10,30 @@ const variants = {
 
 type Props = {
 	variant?: keyof typeof variants;
+	icon?: 'arrow-right' | 'arrow-left';
 } & (
 	| (HTMLAttributes<'a'> & { href: string })
 	| (HTMLAttributes<'button'> & { href?: never })
 );
 
-const { variant = 'primary', class: className, ...attributes } = Astro.props;
+const { variant = 'primary', class: className, icon, ...attributes } = Astro.props;
 const classes = [
-	'tap-target interactive-color inline-flex max-w-full items-center justify-center gap-4 rounded-panel border px-5 py-3 text-center text-sm leading-snug font-bold wrap-break-word no-underline disabled:cursor-not-allowed disabled:opacity-60',
+	'tap-target interactive-color inline-flex max-w-full items-center justify-center gap-2.5 rounded-panel border px-5 py-3 text-center text-sm leading-snug font-bold wrap-break-word no-underline disabled:cursor-not-allowed disabled:opacity-60',
 	variants[variant],
 	className,
 ];
 ---
 
 {attributes.href !== undefined ? (
-	<a {...attributes} class:list={classes}><slot /></a>
+	<a {...attributes} class:list={classes}>
+		{icon === 'arrow-left' && <EditorialIcon name={icon} />}
+		<slot />
+		{icon === 'arrow-right' && <EditorialIcon name={icon} />}
+	</a>
 ) : (
-	<button {...attributes} type={attributes.type ?? 'button'} class:list={classes}><slot /></button>
+	<button {...attributes} type={attributes.type ?? 'button'} class:list={classes}>
+		{icon === 'arrow-left' && <EditorialIcon name={icon} />}
+		<slot />
+		{icon === 'arrow-right' && <EditorialIcon name={icon} />}
+	</button>
 )}
