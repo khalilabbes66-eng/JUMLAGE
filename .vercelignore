@@ -1,0 +1,7 @@
+/private-inputs/
+/infrastructure/
+/artifacts/
+/dist/
+/.astro/
+/.env
+/.env.*

@@ -1,28 +1,36 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import { articleCategories, institutionalText } from '../../i18n/institutional';
-import { newsAndEvents, type Locale } from '../../i18n/navigation';
-import { publicArticles } from '../../lib/institutional';
+import { events, localizedPath, newsAndEvents, type Locale } from '../../i18n/navigation';
+import { alternateLocale, publicArticles } from '../../lib/institutional';
+import { listPublications } from '../../lib/publications';
 import ArticleCard from '../sections/ArticleCard.astro';
 import FilterCatalogue from '../ui/FilterCatalogue.astro';
+import EditorialLink from '../ui/EditorialLink.astro';
 import InstitutionalPage from './InstitutionalPage.astro';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; eventsOnly?: boolean }
+const { locale, eventsOnly = false } = Astro.props;
 const text = institutionalText[locale];
-const data = contentFor(Astro.locals, locale);
+const data = contentFor(locale);
 const programme = data.programme;
-const articles = publicArticles(locale, data.articles);
+const articles = publicArticles(locale, await listPublications(locale)).filter(item => !eventsOnly || item.eventDate);
+const heading = eventsOnly ? events[locale].label : newsAndEvents[locale].label;
+const other = alternateLocale(locale);
+const link = eventsOnly ? newsAndEvents[locale] : events[locale];
 const years = [...new Set(articles.map((item) => (item.eventDate || item.publicationDate).slice(0, 4)))].sort().reverse();
 const fields = [
 	{ name: 'year', label: text.year, options: years.map((value) => ({ value, label: value })) },
 	{ name: 'workpackage', label: text.workPackage, options: programme.map((item) => ({ value: item.id, label: item.code + ' — ' + item.title[locale] })) },
-	{ name: 'category', label: text.category, options: Object.entries(articleCategories[locale]).map(([value, label]) => ({ value, label })) },
+	...eventsOnly ? [] : [{ name: 'category', label: text.category, options: Object.entries(articleCategories[locale]).map(([value, label]) => ({ value, label })) }],
 ];
 ---
 
-<InstitutionalPage {locale} title={newsAndEvents[locale].label} description={text.newsIntro}>
-	<FilterCatalogue {locale} id="news-results" {fields} itemCount={articles.length} emptyMessage={text.newsEmpty} pageSize={9}>
+<InstitutionalPage {locale} title={heading} description={eventsOnly ? '' : text.newsIntro}
+	alternatePath={eventsOnly ? localizedPath(other, events[other].slug) : undefined}>
+	<EditorialLink href={localizedPath(locale, link.slug)}>{link.label}</EditorialLink>
+	<FilterCatalogue {locale} id="news-results" {fields} itemCount={articles.length}
+		emptyMessage={eventsOnly ? (locale === 'fr' ? 'Aucun événement publié.' : 'No events have been published.') : text.newsEmpty} pageSize={9}>
 		<ul class="grid gap-x-grid md:grid-cols-2 xl:grid-cols-3" role="list">
 			{articles.map((article) => (
 				<li data-catalogue-entry

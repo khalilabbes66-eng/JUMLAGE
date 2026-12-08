@@ -2,23 +2,23 @@
 
 | Service | Address and responsibility |
 | --- | --- |
-| Website | [jumlage.vercel.app](https://jumlage.vercel.app). Vercel runs Astro SSR and renders the French and English routes. |
-| Editorial workspace | [Directus Studio](https://jumlage-cms.onrender.com/admin/). Directus runs on Render and manages institutional copy, translations, governance, publication and file permissions. |
-| Data and files | Supabase PostgreSQL stores records. A private Supabase S3 bucket stores originals. The Directus delivery extension checks publication, authorization, locale and file rights before Astro serves content or downloads. |
+| Website | [jumlage.vercel.app](https://jumlage.vercel.app). The static release serves approved French and English content from the Vercel CDN. |
+| Editorial workspace | [JUMLAGE administration](https://jumlage.vercel.app/admin/). Decap CMS manages articles, events, translations and their attachments in GitHub. |
+| Legacy services | [Directus Studio](https://jumlage-cms.onrender.com/admin/), its Supabase PostgreSQL database and private S3 bucket remain available during the migration and rollback window. |
 | Code | [JUMLAGE on GitHub](https://github.com/khalilabbes66-eng/JUMLAGE). Keep provider credentials, source documents, photos in review and backups in restricted storage. |
 
 ## Editorial handover
 
-The two permanent accounts have separate responsibilities. The technical administrator maintains provider access, schema, backups and releases. The coordinator uses a personal **JUMLAGE Editor** account for the site’s editorial workflow. Confirm the coordinator has accepted the invitation and can sign in before recording handover. The [French editorial guide](GUIDE_EDITORIAL_FR.md) covers news, pages, bilingual drafts, photos, PDFs, profiles and withdrawal. See [role boundaries](SECURITY.md) for technical permissions.
+The technical administrator maintains permanent institutional content, provider access, backups and releases. The coordinator uses a separate GitHub account to publish news and events. Confirm both accounts and the private repository before recording handover. [French editorial guide](GUIDE_EDITORIAL_FR.md) · [GitHub CMS setup](GITHUB_CMS_SETUP.md)
 
 ## Maintenance and recovery
 
-- Keep editorial changes in Directus. Astro reads eligible records on request. Recheck the affected language, listing, detail page and associated files after publishing or withdrawing content. Preserve stable record keys and reuse profiles across committees and Work Packages.
-- Confirm Directus health, the protected V1.9 editor readiness check, and both language homepages after a technical release. Check Vercel request and runtime logs for 5xx responses and CMS timeouts. Record the exact Git commit on the production deployment. Keep tests that include public eligibility separate from production editorial data. [Deployment and acceptance](DEPLOYMENT.md)
+- Publish or withdraw news and events through Decap. Check the replacement deployment, affected language, listings, detail and files. The developer maintains the permanent content. [Static content guide](STATIC_CONTENT_GUIDE.md)
+- Record the production deployment's Git commit. Check both homepages, the admin login, deployment protection and the editor's automatic deployment. Test synthetic material in a protected environment. [Static rollout](STATIC_ARCHITECTURE.md#release-and-rollback)
 - For a consistent hosted backup, pause editorial writes and capture a PostgreSQL custom dump and a copy of the private S3 bucket. Record checksums, restrict access and encrypt the archives. Restore into a separate hosted stack and check records, permissions and original file bytes before relying on the backup. [Hosted backup and restore](BACKUP_RESTORE.md#hosted-backup-and-restoration)
 
 ## Institutional release items
 
 - Obtain approval for the project designation, French copy, English translations, affiliations and representation roles, the Work Package and clinical funding wording, and the legal and privacy notices.
 - Collect the verified WP2 activity descriptions, approved news and event copy, public resources and gallery material, the four official logos, and the remaining 27 portraits. Confirm attribution and publication rights for the supplied group photograph and coordinator portrait.
-- Confirm institutional sign-off before granting authorization in Directus. Record the approval for each translation and each reusable file. [Editorial material status](EDITORIAL_CONTENT_STATUS.md)
+- Confirm institutional sign-off for each translation and file before changing its authorization state. [Migration report](MIGRATION_REPORT.md)

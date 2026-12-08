@@ -66,6 +66,11 @@ export const newsAndEvents = {
 	en: { slug: 'news-and-events', label: 'News and Events' },
 };
 
+export const events = {
+	fr: { slug: 'evenements', label: 'Événements' },
+	en: { slug: 'events', label: 'Events' },
+};
+
 export const resultsAndResources = {
 	fr: { slug: 'resultats-et-ressources', label: 'Résultats et ressources' },
 	en: { slug: 'results-and-resources', label: 'Results and Resources' },

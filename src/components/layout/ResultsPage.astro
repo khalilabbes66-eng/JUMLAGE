@@ -1,5 +1,5 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import { institutionalText } from '../../i18n/institutional';
 import { localizedPath, resultsAndResources, type Locale } from '../../i18n/navigation';
 import { alternateLocale, publicResources, resultTopics, topicPath } from '../../lib/institutional';
@@ -18,7 +18,7 @@ const intro = topic?.id === 'competencies' ? text.frameworkIntro
 	: topic?.id === 'curriculum' ? text.curriculumIntro
 	: topic?.id === 'library' ? text.libraryIntro
 	: topic ? text.topicIntroductions[topic.id] : text.resultsIntro;
-const data = contentFor(Astro.locals, locale);
+const data = contentFor(locale);
 const resources = topic && publicResources(data.resources).filter((item) => item.topic === topic.id);
 const library = resultTopics.find((item) => item.id === 'library')!;
 const detailPages = topic ? [...data.pages].filter(([key]) => key.startsWith('result-' + topic.id + '-')) : [];

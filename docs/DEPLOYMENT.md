@@ -1,5 +1,7 @@
 # JUMLAGE deployment
 
+For the static release, use the [static rollout and rollback order](STATIC_ARCHITECTURE.md#release-and-rollback) and [GitHub CMS setup](GITHUB_CMS_SETUP.md). The baseline instructions below document the retained Directus infrastructure and earlier releases.
+
 The prepared target uses Astro SSR on Vercel, a Directus Docker image on Render, and one dedicated Supabase project for PostgreSQL and a private Storage bucket. The repository contains provider configuration only. A production deployment requires explicit approval and access to the accounts below.
 
 V1.9 has a separate isolated rehearsal. The production instructions and acceptance history below describe the earlier baseline. Use the [V1.9 migration and rehearsal instructions](BACKEND.md#v19-isolated-rehearsal) during the approved stabilization phase. Production issues are tracked separately. [Known issues](KNOWN_ISSUES.md)

@@ -1,8 +1,9 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import { articleCategories, institutionalText } from '../../i18n/institutional';
 import { localizedPath, newsAndEvents } from '../../i18n/navigation';
 import { alternateLocale, articlePath, formatDate, isPublic, packagePath, publicArticles, publicHref, relatedEntries } from '../../lib/institutional';
+import { listPublications } from '../../lib/publications';
 import type { Article } from '../../types/institutional';
 import PhotoGallery from '../sections/PhotoGallery.astro';
 import RelatedEntries from '../sections/RelatedEntries.astro';
@@ -16,8 +17,10 @@ const { article } = Astro.props;
 const locale = article.language;
 const text = institutionalText[locale];
 const parent = newsAndEvents[locale];
-const data = contentFor(Astro.locals, locale);
-const translation = publicArticles(alternateLocale(locale), data.articles).find((item) => item.translationKey === article.translationKey);
+const articles = await listPublications();
+const data = { ...contentFor(locale), articles };
+const other = alternateLocale(locale);
+const translation = publicArticles(other, articles).find((item) => item.translationKey === article.translationKey);
 const paragraphs = (['context', 'participants', 'workCompleted', 'outcomes', 'perspectives'] as const)
 	.flatMap((id) => {
 		const value = article[id];
@@ -59,6 +62,11 @@ const activities = data.programme.flatMap(item => item.activities
 			</EditorialPanel>
 		))}
 		{photos.length > 0 && <EditorialPanel id="article-gallery" heading={text.articleGallery}><PhotoGallery {locale} id="article" label={text.articleGallery} {photos} /></EditorialPanel>}
+		{article.attachments?.length ? <EditorialPanel id="article-attachments" heading={text.relatedResources}>
+			<ul class="space-y-2" role="list">
+				{article.attachments.map(file => <li><EditorialLink href={file.href} download>{file.label} (PDF)</EditorialLink></li>)}
+			</ul>
+		</EditorialPanel> : null}
 		<RelatedEntries {locale} articles={relatedArticles} resources={related.resources} />
 	</article>
 </InstitutionalPage>

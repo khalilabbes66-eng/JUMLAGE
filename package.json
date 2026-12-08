@@ -8,25 +8,32 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro check && tsc --noEmit",
+    "new:article": "node scripts/new-publication.mjs article",
+    "new:event": "node scripts/new-publication.mjs event",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/node": "11.1.14",
     "@astrojs/vercel": "11.0.22",
-    "@directus/sdk": "27.2.0",
     "astro": "^7.4.13",
-    "html-to-text": "10.0.1",
-    "sanitize-html": "2.18.2"
+    "sanitize-html": "2.18.2",
+    "sharp": "0.35.5",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/html-to-text": "9.0.4",
     "@types/node": "22.20.7",
     "@types/sanitize-html": "2.16.2",
     "axe-core": "4.14.1",
+    "decap-cms-app": "3.19.0",
     "playwright": "1.65.1",
-    "tailwindcss": "^4.3.5"
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0.3"
   },
   "overrides": {
     "@mapbox/node-pre-gyp": {
@@ -34,6 +41,17 @@
     },
     "@vercel/routing-utils": {
       "path-to-regexp": "6.3.0"
+    },
+    "trim": "0.0.3",
+    "react-split-pane": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "react-aria-menubutton": {
+      "react": "$react"
+    },
+    "react-codemirror2": {
+      "react": "$react"
     }
   }
 }

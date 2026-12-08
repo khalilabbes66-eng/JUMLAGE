@@ -19,7 +19,6 @@ export const workPackages = [
 
 export const homepageText = {
 	fr: {
-		heroDescription: 'Une coopération entre la Tunisie et la France dans le domaine de la formation vétérinaire.',
 		heroPhotoAlt: 'Sculpture à tête de cheval devant la façade blanche d’un bâtiment.',
 		theme: 'Formation vétérinaire',
 		countries: 'Tunisie · France',
@@ -27,7 +26,6 @@ export const homepageText = {
 		figures: 'Le projet en chiffres',
 		figureLabels: { years: 'ans', countries: 'pays', schools: 'écoles vétérinaires', packages: 'volets de travail' },
 		aboutHeading: 'À propos du jumelage',
-		aboutDescription: 'Le jumelage ENMV–ENVF porte sur la formation vétérinaire. Son programme de travail couvre la formation initiale, l’enseignement clinique ainsi que l’organisation et la communication.',
 		partnersLink: 'Voir les partenaires et la gouvernance',
 		workPackages: 'Volets de travail',
 		programmeLink: 'Voir le programme de travail',
@@ -40,7 +38,6 @@ export const homepageText = {
 		exploreSite: 'Explorer le site',
 	},
 	en: {
-		heroDescription: 'A partnership between Tunisia and France in veterinary education.',
 		heroPhotoAlt: 'Horse-head sculpture in front of a white building.',
 		theme: 'Veterinary education',
 		countries: 'Tunisia · France',
@@ -48,7 +45,6 @@ export const homepageText = {
 		figures: 'The project in figures',
 		figureLabels: { years: 'years', countries: 'countries', schools: 'veterinary schools', packages: 'work packages' },
 		aboutHeading: 'About the twinning project',
-		aboutDescription: 'The ENMV–ENVF twinning project focuses on veterinary education. Its work programme covers initial veterinary training, clinical teaching, and organisation and communication.',
 		partnersLink: 'See partners and governance',
 		workPackages: 'Work packages',
 		programmeLink: 'See the work programme',

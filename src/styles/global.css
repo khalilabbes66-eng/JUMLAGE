@@ -1,4 +1,9 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+
+/* Editorial Markdown and staged uploads are outside the CSS source set. */
+@source '../components';
+@source '../layouts';
+@source '../pages';
 
 @font-face {
 	font-family: Inter;

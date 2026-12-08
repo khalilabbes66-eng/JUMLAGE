@@ -1,10 +1,9 @@
 ---
 import ContactPage from '../../components/layout/ContactPage.astro';
 import InstitutionalPage from '../../components/layout/InstitutionalPage.astro';
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import { alternateLocale } from '../../lib/institutional';
 import MediaPage from '../../components/layout/MediaPage.astro';
-import NewsPage from '../../components/layout/NewsPage.astro';
 import PartnersPage from '../../components/layout/PartnersPage.astro';
 import ProgrammePage from '../../components/layout/ProgrammePage.astro';
 import ProjectPage from '../../components/layout/ProjectPage.astro';
@@ -12,10 +11,17 @@ import ResultsPage from '../../components/layout/ResultsPage.astro';
 import Button from '../../components/ui/Button.astro';
 import Card from '../../components/ui/Card.astro';
 import {
-	communicationAndMedia, contact, layoutText, legalSections, locales, localizedPath, newsAndEvents, partners,
+	communicationAndMedia, contact, layoutText, legalSections, locales, localizedPath, partners,
 	project, resultsAndResources, sections, workProgramme,
 } from '../../i18n/navigation';
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+	return locales.flatMap(locale => [project, partners, workProgramme, resultsAndResources, communicationAndMedia, contact, ...legalSections]
+		.map(section => ({ params: { locale, section: section[locale].slug } })));
+}
 
 const locale = locales.find(value => value === Astro.params.locale);
 if (!locale) return new Response(null, { status: 404 });
@@ -25,21 +31,20 @@ const pages = new Map([
 	[project[locale].slug, ProjectPage],
 	[partners[locale].slug, PartnersPage],
 	[workProgramme[locale].slug, ProgrammePage],
-	[newsAndEvents[locale].slug, NewsPage],
 	[resultsAndResources[locale].slug, ResultsPage],
 	[communicationAndMedia[locale].slug, MediaPage],
 	[contact[locale].slug, ContactPage],
 ]);
 const Page = pages.get(Astro.params.section ?? '');
 const legal = legalSections.find(item => item[locale].slug === Astro.params.section);
-const legalPage = legal && contentFor(Astro.locals, locale).pages.get(legal.key);
+const legalPage = legal && contentFor(locale).pages.get(legal.key);
 const other = alternateLocale(locale);
-const legalAlternate = legal && contentFor(Astro.locals, other).pages.has(legal.key) ? localizedPath(other, legal[other].slug) : null;
-if (!Page && !legalPage) Astro.response.status = 404;
+const legalAlternate = legal && contentFor(other).pages.has(legal.key) ? localizedPath(other, legal[other].slug) : null;
+if (!Page && !legal) Astro.response.status = 404;
 ---
 
-{legal && legalPage ? (
-	<InstitutionalPage {locale} title={legal[locale].label} description="" pageKey={legal.key} alternatePath={legalAlternate} />
+{legal ? (
+	<InstitutionalPage {locale} title={legal[locale].label} description={legalPage ? '' : text.sectionEmpty} pageKey={legal.key} alternatePath={legalAlternate} />
 ) : Page ? (
 	<Page {locale} />
 ) : (

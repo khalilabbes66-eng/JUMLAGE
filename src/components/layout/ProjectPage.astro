@@ -1,11 +1,10 @@
 ---
-import { workPackages } from '../../i18n/homepage';
-import { contentFor } from '../../lib/cms/content';
-import type { ImageAsset } from '../../types/institutional';
-import type { Locale } from '../../i18n/navigation';
-import { projectPageCopy, projectSectionOrder } from '../../i18n/project';
+import { contentFor } from '../../lib/site-content';
+import { project, type Locale } from '../../i18n/navigation';
+import { projectText, projectSectionOrder } from '../../i18n/project';
 import InternalContentSection from '../sections/InternalContentSection.astro';
 import EditorialImage from '../ui/EditorialImage.astro';
+import EmptyState from '../ui/EmptyState.astro';
 import InstitutionalPage from './InstitutionalPage.astro';
 
 interface Props {
@@ -13,41 +12,25 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const page = projectPageCopy[locale];
-const data = contentFor(Astro.locals, locale);
+const text = projectText[locale];
+const data = contentFor(locale);
 const record = data.pages.get('project');
-const title = record?.title ?? page.title;
-const intro = data.fromCms ? record?.description ?? '' : page.intro;
-const sections = projectSectionOrder.flatMap<{ id: string; heading: string; paragraphs?: readonly string[]; bodyHtml?: string; pending?: string; image?: ImageAsset }>(id => {
-	const section = page.sections[id];
-	if (!data.fromCms) return [{ id, ...section, image: undefined }];
-	const entry = data.pages.get('project-' + id) ?? (id === 'overview' ? record : undefined);
-	return entry ? [{ id, heading: id === 'overview' && entry === record ? section.heading : entry.title,
-		bodyHtml: entry === record ? undefined : entry.bodyHtml,
-		paragraphs: entry !== record && !entry.bodyHtml && entry.description ? [entry.description] : [], image: entry.image }] : [];
+const title = record?.title ?? project[locale].label;
+const sections = projectSectionOrder.flatMap(id => {
+	const entry = data.pages.get('project-' + id);
+	if (entry) return [{ id, heading: entry.title, bodyHtml: entry.bodyHtml,
+		paragraphs: entry.bodyHtml || !entry.description ? [] : [entry.description], image: entry.image }];
+	if (id === 'overview' && record?.image) return [{ id, heading: text.overview, paragraphs: [], bodyHtml: undefined, image: record.image }];
+	return [];
 });
 ---
 
-<InstitutionalPage {locale} {title} description={intro} contents={sections}>
-				{sections.map(({ id, heading, paragraphs, bodyHtml, pending, image }) => (
-					<InternalContentSection
-						{id}
-						{heading}
-						{paragraphs}
-						pending={pending ? { label: page.pendingLabel, message: pending } : undefined}
-					>
-						{image && <EditorialImage slot="media" {image} />}
-						{bodyHtml && <div class="editorial-prose" set:html={bodyHtml} />}
-						{!data.fromCms && id === 'methodology' && (
-							<ol class="divide-y divide-divider border-y border-divider" role="list">
-								{workPackages.map((item) => (
-										<li class="flex items-baseline gap-3 py-3">
-											<span class="editorial-label shrink-0 text-muted">{item.code}</span>
-											<span class="min-w-0 font-bold wrap-anywhere text-primary">{item[locale]}</span>
-										</li>
-									))}
-							</ol>
-						)}
-					</InternalContentSection>
-				))}
+<InstitutionalPage {locale} {title} description={record?.description ?? ''} contents={sections}>
+	{sections.map(({ id, heading, paragraphs, bodyHtml, image }) => (
+		<InternalContentSection {id} {heading} {paragraphs}>
+			{image && <EditorialImage slot="media" {image} />}
+			{bodyHtml && <div class="editorial-prose" set:html={bodyHtml} />}
+		</InternalContentSection>
+	))}
+	{!sections.length && !record?.bodyHtml && <EmptyState message={text.pending} />}
 </InstitutionalPage>

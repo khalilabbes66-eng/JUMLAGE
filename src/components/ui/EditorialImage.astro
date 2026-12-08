@@ -1,6 +1,7 @@
 ---
 import { isPublic, publicHref } from '../../lib/institutional';
 import type { ImageAsset } from '../../types/institutional';
+import { Image } from 'astro:assets';
 
 interface Props {
 	image?: ImageAsset;
@@ -14,12 +15,15 @@ const srcset = src && image?.sources?.flatMap((source) => {
 	const url = publicHref(source.src);
 	return url && Number.isInteger(source.width) && source.width > 0 ? [url + ' ' + source.width + 'w'] : [];
 }).join(', ');
+const widths = image?.local && [...new Set([320, 480, 720, 960, 1280, image.local.width].filter(width => width <= image.local!.width))];
 ---
 
 {image && src && (
 	<figure class="min-w-0">
-		<img {src} srcset={srcset || undefined} sizes={srcset ? sizes : undefined} width={image.width} height={image.height} alt={image.alt}
-			loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" class="block h-auto w-full border border-divider" />
+		{image.local ? <Image src={image.local} alt={image.alt} {widths} {sizes} format="webp"
+			loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" class="block h-auto w-full border border-divider" /> :
+			<img {src} srcset={srcset || undefined} sizes={srcset ? sizes : undefined} width={image.width} height={image.height} alt={image.alt}
+				loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" class="block h-auto w-full border border-divider" />}
 		{(image.caption || image.credit) && (
 			<figcaption class="mt-2 flex flex-wrap gap-x-3 text-sm wrap-anywhere text-muted">
 				{image.caption && <span>{image.caption}</span>}

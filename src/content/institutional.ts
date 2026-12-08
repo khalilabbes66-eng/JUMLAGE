@@ -1,67 +1,38 @@
-import { workPackages as homepageWorkPackages } from '../i18n/homepage';
-import type {
-	Article, CompetencyFramework, ContactInformation, CurriculumAnalysis, Institution, Localized,
-	Media, Person, Resource, WorkPackage,
-} from '../types/institutional';
+import { pages as en } from './en/pages';
+import { pages as fr } from './fr/pages';
+import { governanceFor } from './shared/governance';
+import { institutionsFor } from './shared/institutions';
+import type { StaticPages } from './shared/pages';
+import { programmeFor } from './shared/programme';
+import type { Locale } from '../i18n/navigation';
+import type { SiteContent } from '../lib/site-content';
+import type { CompetencyFramework, CurriculumAnalysis, Localized } from '../types/institutional';
 
-const france = { fr: 'France', en: 'France' };
-export const institutions: readonly Institution[] = [
-	{ id: 'enmv', name: 'ENMV Sidi Thabet', country: { fr: 'Tunisie', en: 'Tunisia' }, website: 'https://uma.rnu.tn/fr/university-establishments' },
-	{ id: 'envt', name: 'ENVT Toulouse', country: france, website: 'https://envt.fr/' },
-	{ id: 'enva', name: 'EnvA', country: france, website: 'https://www.vet-alfort.fr/' },
-	{ id: 'oniris', name: 'Oniris VetAgroBio Nantes', country: france, website: 'https://www.oniris-nantes.fr/' },
-	{ id: 'vetagro', name: 'VetAgro Sup Lyon', country: france, website: 'https://www.vetagro-sup.fr/' },
-];
+export { officialInstitutionWebsite } from './shared/institutions';
 
-export const woah = {
-	fr: { name: 'Organisation mondiale de la santé animale (OMSA)', website: 'https://www.woah.org/fr/accueil/' },
-	en: { name: 'World Organisation for Animal Health (WOAH)', website: 'https://www.woah.org/en/home/' },
+const localizedPages: Localized<StaticPages> = { fr, en };
+const permanent: Localized<Pick<SiteContent, 'media' | 'resources' | 'contactInformation'>> = {
+	fr: { media: [], resources: [], contactInformation: [] },
+	en: { media: [], resources: [], contactInformation: [] },
 };
+const committees = [{ id: 'restricted' }, { id: 'extended' }];
 
-export function officialInstitutionWebsite(key: string, locale: keyof typeof woah): string | undefined {
-	if (key === 'omsa') return woah[locale].website;
-	if (key === 'envf') return 'https://envf.fr/';
-	return institutions.find(item => item.id === (key === 'vetagro-sup' ? 'vetagro' : key))?.website;
+function escapeParagraph(value: string) {
+	return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
-const [wp1, wp2, wp3] = homepageWorkPackages;
-export const programme: readonly WorkPackage[] = [
-	{
-		id: 'wp1', code: wp1.code, title: { fr: wp1.fr, en: wp1.en },
-		activities: [
-			{ id: '1.1', title: { fr: 'Analyse des besoins', en: 'Needs analysis' } },
-			{ id: '1.2', title: { fr: 'État des lieux de la formation', en: 'Review of current training' } },
-			{ id: '1.3', title: { fr: 'Réforme curriculaire selon l’approche par compétences', en: 'Competency-based curriculum reform' } },
-			{ id: '1.4', title: { fr: 'Nouvelles méthodes pédagogiques', en: 'New teaching methods' } },
-			{ id: '1.5', title: { fr: 'Étudiants acteurs de leur formation', en: 'Students as active participants in their education' } },
-			{ id: '1.6', title: { fr: 'Synthèse et restitution', en: 'Synthesis and presentation of findings' } },
-		],
-	},
-	{
-		id: 'wp2', code: wp2.code, title: { fr: wp2.fr, en: wp2.en },
-		activities: [
-			{ id: '2.1', title: { fr: 'Repenser les moyens et objectifs pédagogiques', en: 'Rethinking teaching resources and objectives' } },
-			{ id: '2.2', title: { fr: 'Environnement de formation clinique', en: 'Clinical training environment' } },
-			{ id: '2.3', title: { fr: 'Enseignement des urgences chez les animaux de compagnie et réflexion sur l’organisation des urgences', en: 'Teaching companion animal emergency care and reviewing how emergency services are organised' } },
-			{ id: '2.4', title: { fr: 'Synthèse', en: 'Synthesis' } },
-		],
-	},
-	{
-		id: 'wp3', code: wp3.code, title: { fr: wp3.fr, en: wp3.en },
-		focus: [
-			{ fr: 'Coordination', en: 'Coordination' },
-			{ fr: 'Gestion du projet', en: 'Project management' },
-			{ fr: 'Communication', en: 'Communication' },
-		],
-		activities: [{ id: '3.1', title: { fr: 'Restitution finale', en: 'Final presentation of findings' } }],
-	},
-];
+export function staticContent(locale: Locale): SiteContent {
+	const { people, governance, leadersFor } = governanceFor(locale);
+	const pages = new Map(Object.entries(localizedPages[locale]).map(([key, { title, description, paragraphs, image }]) => [key, {
+		title, description: description ?? '', image,
+		body: paragraphs?.join('\n\n'),
+		bodyHtml: paragraphs?.map(line => '<p>' + escapeParagraph(line) + '</p>').join('\n'),
+	}]));
+	return {
+		...permanent[locale], articles: [], institutions: institutionsFor(locale), people, governance, committees,
+		programme: programmeFor(locale, leadersFor), pages,
+	};
+}
 
-// Replace these server-side sources with approved records from the CMS.
-export const people: readonly Person[] = [];
-export const articles: readonly Article[] = [];
-export const resources: readonly Resource[] = [];
-export const media: readonly Media[] = [];
-export const contactInformation: readonly ContactInformation[] = [];
 export const competencyFramework: Localized<CompetencyFramework | undefined> = { fr: undefined, en: undefined };
 export const curriculumAnalysis: Localized<CurriculumAnalysis | undefined> = { fr: undefined, en: undefined };

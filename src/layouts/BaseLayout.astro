@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { contentFor } from '../lib/cms/content';
+import { contentFor } from '../lib/site-content';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import { layoutText, localizedPath, navigation, withTrailingSlash, type Locale } from '../i18n/navigation';
@@ -15,7 +15,7 @@ interface Props {
 
 const { locale, title, description, alternatePath } = Astro.props;
 const text = layoutText[locale];
-const siteName = contentFor(Astro.locals, locale).settings?.title ?? text.siteName;
+const siteName = contentFor(locale).settings?.title ?? text.siteName;
 const otherLocale = locale === 'fr' ? 'en' : 'fr';
 const pathname = withTrailingSlash(Astro.url.pathname);
 const section = navigation.find((item) => localizedPath(locale, item[locale].slug) === pathname);
@@ -33,16 +33,12 @@ const equivalentPath = alternatePath === undefined && section
 		<title>{title} | {siteName}</title>
 		{description && <meta name="description" content={description} />}
 		{equivalentPath && <link rel="alternate" hreflang={otherLocale} href={equivalentPath} />}
-		{Astro.locals.preview && <meta name="robots" content="noindex, nofollow" />}
 	</head>
 	<body class="flex min-h-screen flex-col">
 		<a href="#main-content" class="sr-only z-10 rounded-panel border border-primary bg-surface px-4 py-3 font-semibold text-primary focus:not-sr-only focus:absolute focus:inset-s-3 focus:top-3">
 			{text.skipLink}
 		</a>
 		<Header locale={locale} alternatePath={equivalentPath} />
-		{Astro.locals.preview && <p class="bg-primary px-4 py-2 text-center text-sm text-surface">
-			{locale === 'fr' ? 'Prévisualisation privée · Contenu de travail' : 'Private preview · Draft content'}
-		</p>}
 		<main id="main-content" tabindex="-1" class="min-w-0 grow">
 			<slot />
 		</main>

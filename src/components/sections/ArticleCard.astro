@@ -8,12 +8,13 @@ interface Props { article: Article }
 const { article } = Astro.props;
 const locale = article.language;
 const text = institutionalText[locale];
+const packages = article.workPackages ?? (article.workPackage ? [article.workPackage] : []);
 ---
 
 <article class="h-full border-t border-divider py-5">
 	<EditorialImage image={article.featuredImage} />
 	<p class="editorial-label my-2 text-accent">
-		{article.categoryLabel ?? articleCategories[locale][article.category]}{article.workPackage && ' · ' + article.workPackage.toUpperCase()}
+		{article.categoryLabel ?? articleCategories[locale][article.category]}{packages.length > 0 && ' · ' + packages.join(', ').toUpperCase()}
 	</p>
 	<h2 class="font-editorial text-2xl leading-tight text-primary">
 		<a href={articlePath(article)} class="tap-target inline-flex items-center wrap-anywhere underline decoration-accent/55 underline-offset-4 hover:text-accent hover:decoration-2">{article.title}</a>

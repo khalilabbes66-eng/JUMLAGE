@@ -1,5 +1,5 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import { institutionalText } from '../../i18n/institutional';
 import { contact, type Locale } from '../../i18n/navigation';
 import { isPublic } from '../../lib/institutional';
@@ -12,7 +12,7 @@ import InstitutionalPage from './InstitutionalPage.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = institutionalText[locale];
-const { contactInformation, institutions, people, governance, pages } = contentFor(Astro.locals, locale);
+const { contactInformation, institutions, people, governance, pages } = contentFor(locale);
 const contacts = contactInformation.filter(isPublic);
 const contactSections = [
 	{ id: 'general-contact', heading: text.generalContact, records: contacts.filter((item) => !item.institution) },

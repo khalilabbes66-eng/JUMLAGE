@@ -5,10 +5,12 @@ import node from '@astrojs/node';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
+const useVercel = Boolean(env.VERCEL || env.JUMLAGE_ADAPTER === 'vercel');
+
 // https://astro.build/config
 export default defineConfig({
-	output: 'server',
-	adapter: env.VERCEL || env.JUMLAGE_ADAPTER === 'vercel' ? vercel() : node({ mode: 'standalone' }),
+	output: 'static',
+	adapter: useVercel ? vercel() : node({ mode: 'standalone' }),
 	vite: {
 		plugins: [tailwindcss()],
 		ssr: {

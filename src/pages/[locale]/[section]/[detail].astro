@@ -1,21 +1,28 @@
 ---
-import ArticlePage from '../../../components/layout/ArticlePage.astro';
 import ProgrammePage from '../../../components/layout/ProgrammePage.astro';
 import ResultsPage from '../../../components/layout/ResultsPage.astro';
-import { contentFor } from '../../../lib/cms/content';
-import { locales, newsAndEvents, resultsAndResources, workProgramme } from '../../../i18n/navigation';
-import { publicArticles, resultTopics } from '../../../lib/institutional';
+import { staticContent } from '../../../content/institutional';
+import { contentFor } from '../../../lib/site-content';
+import { locales, resultsAndResources, workProgramme } from '../../../i18n/navigation';
+import { resultTopics } from '../../../lib/institutional';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+	return locales.flatMap(locale => [
+		...staticContent(locale).programme.map(item => ({ params: { locale, section: workProgramme[locale].slug, detail: item.id } })),
+		...resultTopics.map(topic => ({ params: { locale, section: resultsAndResources[locale].slug, detail: topic[locale].slug } })),
+	]);
+}
 
 const locale = locales.find(value => value === Astro.params.locale);
 if (!locale) return new Response(null, { status: 404 });
 const { section, detail } = Astro.params;
-const data = contentFor(Astro.locals, locale);
+const data = contentFor(locale);
 const item = section === workProgramme[locale].slug ? data.programme.find(value => value.id === detail) : undefined;
 const topic = section === resultsAndResources[locale].slug ? resultTopics.find(value => value[locale].slug === detail) : undefined;
-const article = section === newsAndEvents[locale].slug ? publicArticles(locale, data.articles).find(value => value.slug === detail) : undefined;
-if (!item && !topic && !article) return new Response(null, { status: 404 });
+if (!item && !topic) return new Response(null, { status: 404 });
 ---
 
 {item && <ProgrammePage {locale} {item} />}
 {topic && <ResultsPage {locale} {topic} />}
-{article && <ArticlePage {article} />}

@@ -18,7 +18,7 @@ results subsections, and published article pages use the nested locale routes.
 | `src/lib/` | Shared TypeScript utilities and service integrations. |
 | `src/styles/` | Global styles and design tokens. |
 | `src/types/` | Shared TypeScript types. |
-| `src/content/institutional.ts` | Local institutional records and Work Package activities. |
+| `src/content/` | Approved permanent data with localized records and reusable governance associations. |
 | `public/logos/`, `public/images/`, `public/fonts/` | Static assets served at their original paths. |
 | `docs/` | Project requirements and technical documentation. |
 
@@ -30,31 +30,14 @@ All commands are run from the root of the project, from a terminal:
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
+| `npm ci`                  | Installs the locked dependencies on Node 24      |
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run preview`         | Preview your build locally, before deploying     |
-| `npx astro check`         | Check Astro and TypeScript files                  |
+| `npm run check`           | Check Astro and TypeScript files                  |
 
 ## Content and CMS integration
 
-The TypeScript models live in `src/types/institutional.ts`. Deployed Astro
-routes read the private Directus delivery endpoint on each request. PostgreSQL
-applies publication and authorization rules before Astro receives records or
-file links. Article slugs are unique within each language. `translationKey`
-pairs published translations, and the homepage selects the latest three
-approved articles for its own locale. See [deployment](docs/DEPLOYMENT.md) for
-server-only configuration and [the production audit](docs/PRODUCTION_AUDIT.md)
-for the latest verification.
-Person records use one ID across directories. Work Package and activity links use
-stable IDs. Media can reference an existing article or document record.
+Astro prerenders the public website from approved repository data, including Markdown news and events and their eligible assets. Decap CMS edits news and events through GitHub. Only the OAuth start and callback run on demand. Keep private institutional sources and credentials in restricted storage outside Git.
 
-Approved downloads use the Astro asset proxy, which checks the current locale
-and authorization in Directus. Keep private files out of `public/`. The document
-library displays approved documents and supports filtering by language.
-The competency and curriculum views require approved data per locale.
-
-Approval is still needed for team profiles, contact details, news, resources, media,
-competency descriptions, and curriculum data. The official WP2 funding disclaimer
-wording is pending because `docs/REQUIREMENTS.md` was unavailable. Contact uses
-verified institution links pending approval of any form or delivery service.
+See [static architecture](docs/STATIC_ARCHITECTURE.md), [GitHub CMS setup](docs/GITHUB_CMS_SETUP.md), [maintaining static content](docs/STATIC_CONTENT_GUIDE.md), and the [French editorial guide](docs/GUIDE_EDITORIAL_FR.md).

@@ -1,18 +1,19 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import type { Locale } from '../../i18n/navigation';
 import type { Institution } from '../../types/institutional';
+import { isPublic, publicHref } from '../../lib/institutional';
 import EditorialLink from '../ui/EditorialLink.astro';
 
 interface Props { locale: Locale; items?: readonly Institution[] }
 const { locale } = Astro.props;
-const items = Astro.props.items ?? contentFor(Astro.locals, locale).institutions.filter(item => item.website);
+const items = Astro.props.items ?? contentFor(locale).institutions.filter(item => item.website);
 ---
 
 <ul class="grid gap-x-grid sm:grid-cols-2" role="list">
 	{items.map((institution) => (
 		<li class="min-w-0 border-b border-divider py-3">
-			{institution.logo && <img src={institution.logo.src} width={institution.logo.width} height={institution.logo.height}
+			{institution.logo && isPublic(institution.logo) && publicHref(institution.logo.src) && <img src={institution.logo.src} width={institution.logo.width} height={institution.logo.height}
 				alt={institution.acronym ?? institution.name} loading="lazy" class="mb-2 max-h-12 w-auto object-contain" />}
 			{institution.website ? <EditorialLink href={institution.website}>{institution.name}</EditorialLink>
 				: <h3 class="font-bold text-primary">{institution.name}</h3>}

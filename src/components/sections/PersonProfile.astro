@@ -1,5 +1,5 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import { institutionalText } from '../../i18n/institutional';
 import type { Locale } from '../../i18n/navigation';
 import { isPublic, publicHref } from '../../lib/institutional';
@@ -11,7 +11,7 @@ interface Props { locale: Locale; person: Person; institutionId?: string; role?:
 const { locale, person, institutionId = person.institution, role = person.institutionalRole?.[locale], headingLevel: Heading = 'h3' } = Astro.props;
 const text = institutionalText[locale];
 const initials = person.fullName?.trim().split(/\s+/u).slice(0, 2).map(word => Array.from(word)[0]).join('').toLocaleUpperCase(locale);
-const { institutions, committees } = contentFor(Astro.locals, locale);
+const { institutions, committees } = contentFor(locale);
 const portrait = person.portrait?.[locale];
 const fields = [
 	{ label: text.academicTitle, value: person.academicTitle?.[locale] },

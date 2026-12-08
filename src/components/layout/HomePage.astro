@@ -1,5 +1,5 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import { getKeyFigures, homepageText, projectPeriod } from '../../i18n/homepage';
 import {
 	home, localizedPath, newsAndEvents, project, projectName, resultsAndResources,
@@ -7,6 +7,7 @@ import {
 } from '../../i18n/navigation';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { articlePath, formatDate, publicArticles, publicResources, resultTopics, topicPath } from '../../lib/institutional';
+import { listPublications } from '../../lib/publications';
 import HeroSection from '../sections/HeroSection.astro';
 import KeyFigures from '../sections/KeyFigures.astro';
 import LatestNewsSection from '../sections/LatestNewsSection.astro';
@@ -22,13 +23,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const text = homepageText[locale];
-const data = contentFor(Astro.locals, locale);
+const data = contentFor(locale);
 const page = data.pages.get('home');
 const programme = data.programme;
-const description = data.fromCms ? page?.description ?? '' : text.aboutDescription;
+const description = page?.description ?? '';
 const resources = publicResources(data.resources).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).slice(0, 3);
 const library = resultTopics.find((topic) => topic.id === 'library');
-const latestNews = publicArticles(locale, data.articles).slice(0, 3).map((article) => ({
+const latestNews = publicArticles(locale, await listPublications(locale)).filter(article => !article.eventDate).slice(0, 3).map((article) => ({
 	title: article.title,
 	href: articlePath(article),
 	summary: article.summary,
@@ -41,7 +42,7 @@ const latestNews = publicArticles(locale, data.articles).slice(0, 3).map((articl
 	<HeroSection
 		heading={page?.title ?? projectName[locale]}
 		kicker={page?.title ? projectName[locale] : ''}
-		description={data.fromCms ? description : text.heroDescription}
+		{description}
 		introduction={page?.bodyHtml}
 		period={projectPeriod}
 		href={localizedPath(locale, project[locale].slug)}

@@ -1,5 +1,6 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
+import { listPublications } from '../../lib/publications';
 import type { Locale } from '../../i18n/navigation';
 import { relatedEntries } from '../../lib/institutional';
 import type { Activity } from '../../types/institutional';
@@ -7,7 +8,8 @@ import RelatedEntries from './RelatedEntries.astro';
 
 interface Props { locale: Locale; activity: Activity }
 const { locale, activity } = Astro.props;
-const related = relatedEntries(locale, contentFor(Astro.locals, locale), { activity: activity.id, articleIds: activity.relatedArticleIds, resourceIds: activity.relatedResourceIds });
+const related = relatedEntries(locale, { ...contentFor(locale), articles: await listPublications(locale) },
+	{ activity: activity.id, articleIds: activity.relatedArticleIds, resourceIds: activity.relatedResourceIds });
 const number = activity.id.replace(/^wp([1-3])-([0-9]+)$/u, '$1.$2');
 ---
 

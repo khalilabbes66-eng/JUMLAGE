@@ -1,14 +1,15 @@
 ---
 import { officialInstitutionWebsite } from '../../content/institutional';
 import { layoutText, type Locale } from '../../i18n/navigation';
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
+import { isPublic, publicHref } from '../../lib/institutional';
 
 interface Props {
 	locale: Locale;
 }
 
 const { locale } = Astro.props;
-const { institutions } = contentFor(Astro.locals, locale);
+const { institutions } = contentFor(locale);
 const headerInstitutions = [
 	{ key: 'enmv', label: 'ENMV' },
 	{ key: 'envf', label: 'ENVF' },
@@ -16,15 +17,16 @@ const headerInstitutions = [
 	{ key: 'omsa', label: 'OMSA' },
 ].map(({ key, label }) => {
 	const institution = institutions.find(item => item.key === key);
-	return { label, href: institution?.website ?? officialInstitutionWebsite(key, locale), logo: institution?.logo };
+	const candidate = institution?.logo;
+	const logo = candidate && isPublic(candidate) && publicHref(candidate.src) ? candidate : undefined;
+	return { label, href: institution?.website ?? officialInstitutionWebsite(key, locale), logo };
 });
 ---
 
 <ul class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-6" aria-label={layoutText[locale].institutions} role="list">
 	{headerInstitutions.map(({ label, href, logo }) => (
 		<li>
-			<a {href} class:list={['tap-target inline-flex items-center justify-center text-xs font-bold text-muted underline-offset-4 hover:underline',
-				Astro.locals.preview && !logo && 'my-1 min-h-9 border border-divider bg-surface px-2']}>
+			<a {href} class="tap-target inline-flex items-center justify-center text-xs font-bold text-muted underline-offset-4 hover:underline">
 			{logo ? (
 				<img src={logo.src} width={logo.width} height={logo.height} alt={label} decoding="async" class="h-9 w-auto max-w-24 object-contain" />
 			) : (

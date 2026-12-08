@@ -1,0 +1,189 @@
+backend:
+  name: github
+  repo: khalilabbes66-eng/JUMLAGE
+  branch: main
+  base_url: https://jumlage.vercel.app
+  auth_endpoint: api/auth/
+  site_domain: jumlage.vercel.app
+  open_authoring: false
+
+locale: fr
+site_url: https://jumlage.vercel.app
+display_url: https://jumlage.vercel.app/fr/
+publish_mode: editorial_workflow
+show_preview_links: false
+
+# Paths written into Markdown are repository references. Astro emits selected
+# files separately after it checks publication and authorization.
+media_folder: src/assets/editorial
+public_folder: /src/assets/editorial
+media_library:
+  config:
+    max_file_size: 10485760
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+collections:
+  - name: articles
+    label: Actualités
+    label_singular: Actualité
+    folder: src/content/articles
+    path: '{{fields.language}}/{{slug}}'
+    media_folder: /src/assets/editorial
+    public_folder: /src/assets/editorial
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    summary: '{{title}} · {{fields.language}}'
+    editor: { preview: false }
+    fields:
+      - &title { label: Titre, name: title, widget: string }
+      - &language
+        label: Langue
+        name: language
+        widget: select
+        default: fr
+        options:
+          - { label: Français, value: fr }
+          - { label: Anglais, value: en }
+      - &translationKey
+        label: Identifiant de traduction
+        name: translationKey
+        widget: string
+        required: false
+        hint: Laissez vide pour créer un identifiant. Copiez celui de la publication d’origine pour relier les deux langues.
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Utilisez des minuscules, des chiffres et des tirets.']
+      - &slug
+        label: Adresse courte personnalisée
+        name: slug
+        widget: string
+        required: false
+        hint: Par défaut, l’adresse est générée à partir du titre. Gardez l’adresse de la fiche après publication.
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Utilisez des minuscules, des chiffres et des tirets.']
+      - &summary { label: Résumé, name: summary, widget: text, required: false }
+      - &publicationDate
+        label: Date de publication
+        name: publicationDate
+        widget: datetime
+        required: false
+        default: ''
+        time_format: false
+        format: YYYY-MM-DD
+      - { label: Catégorie, name: category, widget: select, default: news, options: [{ label: Actualité, value: news }] }
+      - &workPackages
+        label: Volets de travail
+        name: workPackages
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: WP1 · Formation initiale, value: wp1 }
+          - { label: WP2 · Enseignement clinique, value: wp2 }
+          - { label: WP3 · Organisation et communication, value: wp3 }
+      - &cover
+        label: Photo de couverture
+        name: cover
+        widget: image
+        required: false
+        choose_url: false
+        hint: Sélectionnez une photo autorisée. Formats JPEG, PNG ou WebP, jusqu’à 5 Mio.
+        pattern: &imagePattern ['^/src/assets/editorial/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpe?g|png|webp)$', Sélectionnez une image de la bibliothèque au format autorisé.]
+        media_library: &imageLibrary { config: { max_file_size: 5242880 } }
+      - &coverAlt
+        label: Texte alternatif de la couverture
+        name: coverAlt
+        widget: string
+        required: false
+        hint: Décrivez en quelques mots ce que la photo montre. Ce texte est requis si vous choisissez une couverture.
+      - &gallery
+        label: Galerie de photos
+        name: gallery
+        widget: list
+        required: false
+        max: 20
+        fields:
+          - { label: Photo, name: image, widget: image, choose_url: false, pattern: *imagePattern, media_library: *imageLibrary }
+          - { label: Texte alternatif, name: alt, widget: string }
+          - { label: Légende, name: caption, widget: string, required: false }
+      - &attachments
+        label: Documents joints
+        name: attachments
+        widget: list
+        required: false
+        max: 12
+        fields:
+          - label: Document PDF
+            name: file
+            widget: file
+            choose_url: false
+            pattern: ['^/src/assets/editorial/[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$', Sélectionnez un PDF de la bibliothèque.]
+            media_library: { config: { max_file_size: 10485760 } }
+          - { label: Nom affiché, name: label, widget: string }
+          - &authorizationStatus
+            label: Autorisation de diffusion
+            name: authorizationStatus
+            widget: select
+            default: pending
+            options:
+              - { label: En attente, value: pending }
+              - { label: Autorisée, value: authorized }
+              - { label: Réservée, value: restricted }
+      - { label: Texte de l’actualité, name: body, widget: markdown, required: false }
+      - &publicationStatus
+        label: État de publication
+        name: publicationStatus
+        widget: select
+        default: draft
+        options:
+          - { label: Brouillon, value: draft }
+          - { label: En relecture, value: review }
+          - { label: Publié, value: published }
+          - { label: Archivé, value: archived }
+      - *authorizationStatus
+
+  - name: events
+    label: Événements
+    label_singular: Événement
+    folder: src/content/events
+    path: '{{fields.language}}/{{slug}}'
+    media_folder: /src/assets/editorial
+    public_folder: /src/assets/editorial
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    summary: '{{title}} · {{fields.language}}'
+    editor: { preview: false }
+    fields:
+      - *title
+      - *language
+      - *translationKey
+      - *slug
+      - *summary
+      - *publicationDate
+      - label: Date de l’événement
+        name: eventDate
+        widget: datetime
+        required: false
+        default: ''
+        time_format: false
+        format: YYYY-MM-DD
+      - { label: Lieu, name: location, widget: string, required: false }
+      - label: Catégorie
+        name: category
+        widget: select
+        default: event
+        options:
+          - { label: Événement, value: event }
+          - { label: Atelier, value: workshop }
+      - *workPackages
+      - *cover
+      - *coverAlt
+      - *gallery
+      - *attachments
+      - { label: Description de l’événement, name: body, widget: markdown, required: false }
+      - *publicationStatus
+      - *authorizationStatus

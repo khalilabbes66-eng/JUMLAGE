@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/navigation';
+import type { ImageMetadata } from 'astro';
 
 export type Localized<T> = Record<Locale, T>;
 export type WorkPackageId = string;
@@ -13,6 +14,7 @@ export interface Publication {
 
 export interface ImageAsset extends Publication {
 	src: string;
+	local?: ImageMetadata;
 	width: number;
 	height: number;
 	alt: string;
@@ -104,6 +106,7 @@ export interface Article extends Publication {
 	relatedResourceIds?: readonly string[];
 	relatedArticleIds?: readonly string[];
 	relatedMediaIds?: readonly string[];
+	attachments?: readonly { label: string; href: string }[];
 }
 
 export type ResourceCategory = 'reports' | 'frameworks' | 'methodology' | 'education' | 'publications' | 'communications' | 'international';

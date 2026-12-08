@@ -1,7 +1,7 @@
 ---
 import { home, localizedPath, type Locale } from '../../i18n/navigation';
 import { institutionalText } from '../../i18n/institutional';
-import { contentFor, overviewKey } from '../../lib/cms/content';
+import { contentFor, overviewKey } from '../../lib/site-content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../ui/Container.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
@@ -20,9 +20,9 @@ interface Props {
 
 const { locale, title: defaultTitle, description: defaultDescription, alternatePath, ancestors = [], contents, pageKey } = Astro.props;
 const key = pageKey ?? overviewKey(locale, Astro.url.pathname);
-const cmsPage = key ? contentFor(Astro.locals, locale).pages.get(key) : undefined;
-const title = cmsPage?.title ?? defaultTitle;
-const description = cmsPage?.description || defaultDescription;
+const page = key ? contentFor(locale).pages.get(key) : undefined;
+const title = page?.title ?? defaultTitle;
+const description = page?.description || defaultDescription;
 const text = institutionalText[locale];
 const breadcrumbs = [{ label: home[locale].label, href: localizedPath(locale) }, ...ancestors];
 ---
@@ -39,7 +39,7 @@ const breadcrumbs = [{ label: home[locale].label, href: localizedPath(locale) },
 				</div>
 			) : null}
 			<div class:list={['min-w-0 space-y-block', contents?.length && 'md:col-span-12 lg:col-span-9']}>
-				{cmsPage?.bodyHtml && <div class="editorial-prose" set:html={cmsPage.bodyHtml} />}
+				{page?.bodyHtml && <div class="editorial-prose" set:html={page.bodyHtml} />}
 				<slot />
 			</div>
 		</Container>

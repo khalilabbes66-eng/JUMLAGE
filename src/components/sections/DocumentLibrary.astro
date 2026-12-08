@@ -1,5 +1,5 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import { institutionalText, resourceCategories, resourceLanguages } from '../../i18n/institutional';
 import type { Locale } from '../../i18n/navigation';
 import { publicResources } from '../../lib/institutional';
@@ -9,7 +9,7 @@ import ResourceCard from './ResourceCard.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = institutionalText[locale];
-const data = contentFor(Astro.locals, locale);
+const data = contentFor(locale);
 const programme = data.programme;
 const resources = publicResources(data.resources).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 const years = [...new Set(resources.flatMap((item) => item.date ? [item.date.slice(0, 4)] : []))].sort().reverse();

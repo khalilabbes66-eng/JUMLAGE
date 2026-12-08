@@ -1,6 +1,7 @@
 ---
-import { contentFor } from '../../lib/cms/content';
+import { contentFor } from '../../lib/site-content';
 import { institutionalText } from '../../i18n/institutional';
+import { listPublications } from '../../lib/publications';
 import { communicationAndMedia, type Locale } from '../../i18n/navigation';
 import { articlePath, isPublic, publicArticles, publicHref, publicResources, videoLinks } from '../../lib/institutional';
 import type { Media } from '../../types/institutional';
@@ -13,8 +14,8 @@ import InstitutionalPage from './InstitutionalPage.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = institutionalText[locale];
-const data = contentFor(Astro.locals, locale);
-const articles = publicArticles(locale, data.articles);
+const data = contentFor(locale);
+const articles = publicArticles(locale, await listPublications(locale));
 const resources = publicResources(data.resources);
 
 function sourceLink(item: Extract<Media, { kind: 'press' | 'communication' }>) {

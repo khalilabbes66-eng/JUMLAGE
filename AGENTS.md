@@ -76,8 +76,9 @@ The website contains eight main sections:
 7. Communication and Media
 8. Contact
 
-Content must be manageable by non-technical editors
-through the CMS.
+News and events must be manageable by non-technical editors through Decap CMS.
+The private GitHub repository holds publication drafts. Public builds include
+only authorized content. See `docs/STATIC_ARCHITECTURE.md`.
 
 ## Internationalization
 

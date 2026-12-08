@@ -1,5 +1,7 @@
 # V1.9 editorial content status
 
+This page records the Directus review baseline. The Decap migration and remaining static release approvals are tracked in the [migration report](MIGRATION_REPORT.md).
+
 The original V1.9 Word document was verified against 738 extracted paragraphs, including table text, and reviewed alongside its 16 embedded screenshots. All four workbook sheets were verified against their extracts. The source files, photos and preview captures are kept under the ignored `private-inputs/` directory.
 
 | Material | Status and decision |
