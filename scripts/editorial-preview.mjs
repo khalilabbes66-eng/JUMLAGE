@@ -63,7 +63,7 @@ function previewServer(server, project) {
 	const readModel = () => {
 		const file = privateFile(project, manifest, 5_000_000);
 		if (!file) {
-			throw new Error(`Local review requires private-inputs/${manifest}. Prepare it with node private-inputs/prepare-institutional-review.mjs or run npm run dev:public.`);
+			throw new Error(`Local review requires private-inputs/${manifest}. Prepare it with node private-inputs/prepare-institutional-review.mjs or run npm run dev.`);
 		}
 		if (file.version !== version) {
 			try {
