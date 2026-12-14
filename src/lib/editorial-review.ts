@@ -45,7 +45,7 @@ function plainBody(html?: string | null) {
 }
 
 export function visibleInstitutionalRecord(record: Publication, editorialReview = false) {
-	return isPublic(record) || (import.meta.env.DEV && editorialReview &&
+	return isPublic(record) || (editorialReview &&
 		record.publicationStatus === staged.publicationStatus && record.authorizationStatus === staged.authorizationStatus);
 }
 
