@@ -13,6 +13,7 @@ import {
 
 const privateRoot = fileURLToPath(new URL('../private-inputs/', import.meta.url));
 const reviewUrl = process.env.JUMLAGE_REVIEW_URL;
+const approvedUrl = process.env.JUMLAGE_APPROVED_URL;
 const publicOutput = process.env.JUMLAGE_REVIEW_PUBLIC_OUTPUT;
 const widths = [390, 768, 1024, 1440, 1920];
 const photos = ['homepage-group', 'coordinator-portrait'];
@@ -41,7 +42,18 @@ const routes = locales.flatMap(locale => [
 const captureWidths = [390, 1440];
 const captureStyle = 'astro-dev-toolbar { display: none !important; }';
 const reviewManifest = async () => JSON.parse(await readFile(join(privateRoot, 'institutional-review.json'), 'utf8'));
+const approvedContent = async () => JSON.parse(await readFile(new URL('../src/content/institutional-content.json', import.meta.url), 'utf8'));
 const normalize = text => text.replace(/\s+/gu, ' ').trim().normalize('NFC');
+
+function approvedCounts(profiles) {
+	const peopleIn = group => profiles.filter(profile => profile.memberships.some(membership => membership.group === group)).length;
+	return {
+		team: peopleIn('team'),
+		restricted: peopleIn('restricted'),
+		extendedPeople: peopleIn('extended'),
+		extendedRepresentations: profiles.flatMap(profile => profile.memberships).filter(membership => membership.group === 'extended').length,
+	};
+}
 
 function plainText(markup) {
 	const entities = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
@@ -51,12 +63,6 @@ function plainText(markup) {
 		const code = entity[1].toLowerCase() === 'x' ? Number.parseInt(entity.slice(2), 16) : Number(entity.slice(1));
 		return code <= 0x10ffff ? String.fromCodePoint(code) : value;
 	}));
-}
-
-function openingLine(value) {
-	const text = plainText(value ?? '');
-	assert.ok(text.length >= 40, 'The private source draft should include an editorial paragraph');
-	return text.slice(0, 72);
 }
 
 async function assertCopy(locator, source, label) {
@@ -76,8 +82,9 @@ async function assertDescription(headingArea, source, label) {
 	assert.ok(paragraphs.some(paragraph => normalize(paragraph) === expected), `${label} omits the complete source paragraph`);
 }
 
-async function verifyPhoto(scope, id, source, locale, responses, loading) {
-	const image = scope.locator(`img[src*="/__editorial-preview/image/${id}/"]`).first();
+async function verifyPhoto(scope, id, source, locale, responses, loading, privateReview) {
+	const image = privateReview ? scope.locator(`img[src*="/__editorial-preview/image/${id}/"]`).first()
+		: scope.getByRole('img', { name: source.alt[locale], exact: true }).first();
 	await image.waitFor({ state: 'visible', timeout: 8000 });
 	await image.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
 	assert.ok(normalize(await image.getAttribute('alt') ?? '') === normalize(source.alt[locale]), `${id} should have the source alternative text`);
@@ -96,17 +103,20 @@ async function verifyPhoto(scope, id, source, locale, responses, loading) {
 	assert.ok(response, `${id} must have an observed browser image response`);
 	assert.equal(response.status(), 200, `${id} response`);
 	assert.equal(response.headers()['content-type']?.split(';')[0], 'image/webp');
-	assert.match(response.headers()['cache-control'], /no-store/u);
+	if (privateReview) assert.match(response.headers()['cache-control'], /no-store/u);
+	else assert.doesNotMatch(decoded.src, /__editorial-preview/u);
 	return image;
 }
 
-test('the explicit local review displays supplied institutional copy and protected photos at five widths',
-	{ skip: !reviewUrl, timeout: 240000 }, async t => {
-		const origin = new URL(reviewUrl);
+for (const [baseUrl, privateReview] of [[reviewUrl, true], [approvedUrl, false]]) test(
+	`the ${privateReview ? 'private review' : 'public site'} displays institutional copy and photographs at five widths`,
+	{ skip: !baseUrl, timeout: 240000 }, async t => {
+		const origin = new URL(baseUrl);
 		assert.ok(['127.0.0.1', 'localhost'].includes(origin.hostname) && origin.protocol === 'http:' && origin.pathname === '/',
-			'Run the institutional review browser test only against the loopback development server');
-		const manifest = await reviewManifest();
-		const folder = join(privateRoot, 'institutional-review-full-screenshots');
+			'Run the institutional browser test against a loopback server');
+		const approved = privateReview ? undefined : await approvedContent();
+		const manifest = approved ? { ...approved, editorReview: approved.copy } : await reviewManifest();
+		const folder = join(privateRoot, privateReview ? 'institutional-review-full-screenshots' : 'institutional-public-screenshots');
 		await mkdir(folder, { recursive: true });
 		const browser = await chromium.launch();
 		t.after(() => browser.close());
@@ -133,6 +143,7 @@ test('the explicit local review displays supplied institutional copy and protect
 			await page.setViewportSize({ width, height: 950 });
 			for (const { locale, path, name, copyKey, resultTopic } of routes) {
 				const { pages: docs, workPackages, activities, contacts } = manifest.editorReview[locale];
+				const counts = approved ? approvedCounts(approved.profiles.filter(profile => profile.locales.includes(locale))) : manifest.sourceCounts;
 				responses.clear();
 				const response = await page.goto(new URL(path, origin).href, { waitUntil: 'load' });
 				assert.equal(response.status(), 200, path);
@@ -140,7 +151,9 @@ test('the explicit local review displays supplied institutional copy and protect
 				const heading = page.locator('main h1');
 				await heading.first().waitFor({ state: 'visible', timeout: 8000 });
 				assert.equal(await heading.count(), 1, path);
-				assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /noindex/u);
+				const robots = page.locator('meta[name="robots"][content*="noindex"]');
+				assert.equal(await robots.count(), privateReview ? 1 : 0, path);
+				assert.equal(await page.locator('[data-editorial-preview]').count(), privateReview ? 1 : 0, path);
 				assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${path} at ${width}px overflows`);
 				const main = page.locator('main');
 				const hero = main.locator('header').first();
@@ -156,7 +169,7 @@ test('the explicit local review displays supplied institutional copy and protect
 					if (locale === 'en') assert.ok(!heroText.includes(plainText(manifest.editorReview.fr.pages.home.body)),
 						'The English homepage should use its English draft');
 					await assertDescription(page.locator('footer'), manifest.footers[locale].footer_text, `${path} footer`);
-					await verifyPhoto(hero, 'homepage-group', manifest.photographs['homepage-group'], locale, responses, 'eager');
+					await verifyPhoto(hero, 'homepage-group', manifest.photographs['homepage-group'], locale, responses, 'eager', privateReview);
 					images++;
 				}
 				if (name === 'home' || name === workProgramme[locale].slug) {
@@ -197,14 +210,14 @@ test('the explicit local review displays supplied institutional copy and protect
 						assert.ok(await section.isVisible(), 'Governance section missing: ' + group);
 						await assertCopy(section.locator('.editorial-prose'), docs[`partners-${group}`].body, `${path} ${group} paragraphs`);
 					}
-					for (const [group, count] of [['team', manifest.sourceCounts.team], ['restricted', manifest.sourceCounts.restricted],
-						['extended', manifest.sourceCounts.extendedRepresentations]]) {
+					for (const [group, count] of [['team', counts.team], ['restricted', counts.restricted],
+						['extended', counts.extendedRepresentations]]) {
 						assert.equal(await main.locator(`#${group} ul[role="list"] > li`).count(), count, `Source membership count for ${group}`);
 					}
-					const extended = manifest.sourceCounts.extendedPeople + (locale === 'fr' ? ' personnes' : ' people');
+					const extended = counts.extendedPeople + (locale === 'fr' ? ' personnes' : ' people');
 					assert.ok(await main.locator('#extended').getByText(extended, { exact: false }).isVisible(), 'The distinct extended committee count should render');
 					const portrait = await verifyPhoto(main.locator('#coordination'), 'coordinator-portrait',
-						manifest.photographs['coordinator-portrait'], locale, responses, 'lazy');
+						manifest.photographs['coordinator-portrait'], locale, responses, 'lazy', privateReview);
 					await portrait.screenshot({ path: join(folder, `${locale}-portrait-${width}.png`), animations: 'disabled', style: captureStyle });
 					portraitCrops++;
 					images++;
@@ -220,11 +233,11 @@ test('the explicit local review displays supplied institutional copy and protect
 						await assertDescription(card, record.description, `${path} ${id} contact`);
 					}
 					await verifyPhoto(main.locator('#institutional-contacts'), 'coordinator-portrait',
-						manifest.photographs['coordinator-portrait'], locale, responses, 'lazy');
+						manifest.photographs['coordinator-portrait'], locale, responses, 'lazy', privateReview);
 					images++;
 				}
 				if (name === communicationAndMedia[locale].slug) {
-					await verifyPhoto(main.locator('#gallery'), 'homepage-group', manifest.photographs['homepage-group'], locale, responses, 'lazy');
+					await verifyPhoto(main.locator('#gallery'), 'homepage-group', manifest.photographs['homepage-group'], locale, responses, 'lazy', privateReview);
 					images++;
 				}
 				if (name === resultsAndResources[locale].slug) {
@@ -294,21 +307,36 @@ test('the production artefact excludes private review text, media and endpoints'
 	{ skip: !publicOutput, timeout: 60000 }, async t => {
 		const root = resolve(publicOutput);
 		const manifest = await reviewManifest();
-		const needles = locales.flatMap(locale => ['home', 'project-overview', 'legal-notice', 'privacy-policy'].map(key =>
-			openingLine(manifest.editorReview[locale].pages[key].body)));
-		const filesToCheck = photos.flatMap(id => [manifest.photographs[id].original, manifest.photographs[id].derivative]);
+	const approved = await approvedContent();
+	const needles = locales.flatMap(locale => {
+		const approvedText = Object.values(approved.copy[locale].pages).map(page => plainText(page.body ?? ''));
+		return Object.values(manifest.editorReview[locale].pages).map(page => plainText(page.body ?? ''))
+			.filter(body => body.length >= 72 && !approvedText.some(text => text.includes(body.slice(0, 72))))
+			.map(body => body.slice(0, 72));
+	});
+	const filesToCheck = [];
+	const originalDigests = new Set();
+	for (const id of photos) {
+		const source = manifest.photographs[id];
+		originalDigests.add(source.sha256);
+		if (approved.photographs[id]) {
+			const released = await readFile(new URL(`../src/assets/institutional/${id}.webp`, import.meta.url));
+			if (digest(released) === source.derivativeSha256) continue;
+		}
+		filesToCheck.push(source.original, source.derivative);
+	}
 		const photoBytes = await Promise.all(filesToCheck.map(raw => {
 			const path = resolve(privateRoot, raw);
 			assert.ok(path.startsWith(privateRoot), 'Private review asset path must stay inside private-inputs');
 			return readFile(path);
 		}));
-		const photoDigests = new Set(photoBytes.map(digest));
+	const photoDigests = new Set([...originalDigests, ...photoBytes.map(digest)]);
 		const signatures = await Promise.all(photoBytes.map(imageSignature));
 		const files = await collectFiles(root);
 		assert.ok(files.some(path => relative(root, path).split(sep).slice(-2).join('/') === 'fr/index.html'), 'Expected a built French homepage');
 		for (const path of files) {
 			const label = basename(path);
-			assert.ok(!/institutional-review|__editorial-preview|homepage-group|coordinator-portrait/iu.test(label), 'A review-only filename reached public output');
+		assert.ok(!/institutional-review|__editorial-preview/iu.test(label), 'A review-only filename reached public output');
 			const ext = extname(path).toLowerCase();
 			assert.ok(!['.docx', '.xlsx'].includes(ext), 'An institutional source file reached public output');
 			if (textTypes.has(ext)) {
