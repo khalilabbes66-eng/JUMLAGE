@@ -77,6 +77,39 @@ test('the bilingual Vercel artefact works through a static server with no CMS', 
 		}
 	}
 	for (const [url, alternate] of alternates) assert.equal(alternates.get(alternate), url);
+	const dialog = page.locator('#reading-dialog');
+	for (const locale of locales) {
+		const index = base + localizedPath(locale, resultsAndResources[locale].slug);
+		await page.goto(index);
+		for (const width of [360, 1280]) {
+			await page.setViewportSize({ width, height: 760 });
+			for (const [i, slug] of results[locale].entries()) {
+				const href = new URL(slug + '/', index).pathname;
+				const card = page.locator('main a[href="' + href + '"]');
+				await card.click();
+				await dialog.locator('[data-body]:not(:empty)').waitFor({ timeout: 5000 });
+				assert.equal(page.url(), index);
+				assert.equal(await dialog.locator('a[data-permalink]').getAttribute('href'), base + href);
+				assert.ok(await dialog.locator('.reading-scroll').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+				if (screenshots && i === 0 && locale === 'fr') {
+					await page.screenshot({ path: resolve(screenshots, 'reading-' + width + '.png'), animations: 'disabled' });
+				}
+				if (i === 0) {
+					const library = dialog.locator('[data-body] a[aria-haspopup="dialog"]').last();
+					const libraryUrl = await library.getAttribute('href');
+					await library.click();
+					await dialog.locator('[data-body]:not(:empty)').waitFor({ timeout: 5000 });
+					assert.equal(await dialog.locator('a[data-permalink]').getAttribute('href'), new URL(libraryUrl, base).href);
+					assert.equal(page.url(), index);
+				}
+				if (i % 3 === 0) await page.keyboard.press('Escape');
+				else if (i % 3 === 1) await dialog.locator('button').first().click();
+				else await page.mouse.click(2, 2);
+				await dialog.waitFor({ state: 'hidden', timeout: 2000 });
+				assert.ok(await card.evaluate(el => el === document.activeElement));
+			}
+		}
+	}
 	await page.setViewportSize({ width: 740, height: 360 });
 	await page.goto(base + '/fr/');
 	const motion = page.locator('[data-partner-motion]');

@@ -1,0 +1,183 @@
+---
+import { localizedPath, newsAndEvents, resultsAndResources, type Locale } from '../../i18n/navigation';
+import EditorialIcon from './EditorialIcon.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const news = newsAndEvents[locale];
+const results = resultsAndResources[locale];
+const fr = locale === 'fr';
+---
+
+<dialog id="reading-dialog" aria-labelledby="reading-title"
+	data-results={localizedPath(locale, results.slug)} data-news={localizedPath(locale, news.slug)}
+	data-results-label={results.label} data-news-label={news.label}
+	data-loading={fr ? 'Chargement…' : 'Loading…'}
+	data-error={fr ? 'Impossible de charger ce contenu.' : 'This content could not be loaded.'}>
+	<div class="reading-panel">
+		<div class="reading-bar">
+			<span class="flex min-w-0 items-center gap-2 text-sm font-semibold text-accent">
+				<EditorialIcon name="layers" /><span data-category></span>
+			</span>
+			<a data-permalink target="_blank" rel="noopener" class="site-link ms-auto"
+				aria-label={fr ? 'Ouvrir dans un nouvel onglet' : 'Open in a new tab'}
+				title={fr ? 'Ouvrir dans un nouvel onglet' : 'Open in a new tab'}>
+				<EditorialIcon name="arrow-up-right" />
+			</a>
+			<button type="button" aria-label={fr ? 'Fermer' : 'Close'} autofocus>
+				<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M6 6l12 12M18 6 6 18" />
+				</svg>
+			</button>
+		</div>
+		<div class="reading-scroll" tabindex="0" role="region" aria-labelledby="reading-title">
+			<h2 id="reading-title" aria-live="polite" class="text-heading font-semibold tracking-tight text-primary"></h2>
+			<p data-summary class="mt-3 text-pretty text-muted-readable" hidden></p>
+			<div data-body class="space-y-6"></div>
+		</div>
+	</div>
+</dialog>
+
+<style>
+	:global(html:has(#reading-dialog[open])) { overflow: hidden; }
+	dialog {
+		margin: auto;
+		width: min(50rem, 94vw);
+		max-width: none;
+		max-height: none;
+		border: 0;
+		border-radius: clamp(1rem, 3vw, 1.75rem);
+		background: var(--color-surface);
+		color: var(--color-ink);
+		box-shadow: 0 24px 90px rgb(0 0 0 / 28%);
+	}
+	dialog::backdrop { background: rgb(16 24 20 / 56%); backdrop-filter: blur(4px); }
+	.reading-panel { display: flex; flex-direction: column; max-height: 90dvh; }
+	.reading-bar {
+		display: flex;
+		align-items: center;
+		gap: .375rem;
+		padding: .625rem clamp(.875rem, 4vw, 2rem);
+		border-bottom: 1px solid var(--color-divider);
+	}
+	.reading-bar :is(a, button) {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 50%;
+		cursor: pointer;
+	}
+	button { background: var(--color-soft-surface); }
+	.reading-bar :is(a, button):hover { background: var(--color-sage); color: var(--color-accent); }
+	.reading-scroll {
+		padding: clamp(1.25rem, 5vw, 2.5rem);
+		overflow: auto;
+		overscroll-behavior: contain;
+		overflow-wrap: anywhere;
+		outline-offset: -4px;
+	}
+	[data-body]:not(:empty) { margin-top: 1.5rem; }
+	[data-body] :global(h2) { font-size: clamp(1.25rem, 3vw, 1.6rem); }
+	[data-body] :global(section) { padding-top: 1.5rem; }
+	@media (prefers-reduced-motion: no-preference) {
+		dialog[open] { animation: enter .2s ease-out; }
+		@keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+	}
+</style>
+
+<script>
+	import { initCatalogue } from '../../lib/catalogue';
+
+	const dialog = document.querySelector<HTMLDialogElement>('#reading-dialog')!;
+	const title = dialog.querySelector<HTMLElement>('#reading-title')!;
+	const category = dialog.querySelector<HTMLElement>('[data-category]')!;
+	const summary = dialog.querySelector<HTMLElement>('[data-summary]')!;
+	const body = dialog.querySelector<HTMLElement>('[data-body]')!;
+	const scroll = dialog.querySelector<HTMLElement>('.reading-scroll')!;
+	const close = dialog.querySelector('button')!;
+	const permalink = dialog.querySelector<HTMLAnchorElement>('[data-permalink]')!;
+	let request: AbortController | undefined;
+
+	function section(link: HTMLAnchorElement) {
+		if (link.origin !== location.origin || link.target || link.hasAttribute('download')) return;
+		for (const key of ['results', 'news'] as const) {
+			const base = dialog.dataset[key]!;
+			if (link.pathname.startsWith(base) && /^[^/]+\/?$/.test(link.pathname.slice(base.length))) {
+				return dialog.dataset[key + 'Label'];
+			}
+		}
+	}
+
+	function markLinks(scope: Element) {
+		for (const link of scope.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+			if (section(link)) link.setAttribute('aria-haspopup', 'dialog');
+		}
+	}
+
+	async function read(link: HTMLAnchorElement, label: string) {
+		request?.abort();
+		request = new AbortController();
+		const { signal } = request;
+		const url = link.href;
+		permalink.href = url;
+		category.textContent = label;
+		title.textContent = dialog.dataset.loading!;
+		summary.hidden = true;
+		body.replaceChildren();
+		scroll.scrollTop = 0;
+		if (!dialog.open) dialog.showModal();
+		close.focus({ preventScroll: true });
+		try {
+			const response = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]), mode: 'same-origin', redirect: 'error' });
+			if (!response.ok) throw new Error('Unavailable');
+			const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+			if (signal.aborted) return;
+			const content = page.querySelector<HTMLElement>('main [data-reading-content]');
+			const heading = page.querySelector('main h1')?.textContent;
+			if (!content || !heading) throw new Error('Missing content');
+			content.querySelectorAll('script').forEach(node => node.remove());
+			title.textContent = heading;
+			summary.textContent = content.dataset.description ?? '';
+			summary.hidden = !summary.textContent;
+			body.replaceChildren(...content.childNodes);
+			body.querySelectorAll<HTMLElement>('[data-catalogue]').forEach(initCatalogue);
+			markLinks(body);
+		} catch {
+			if (!signal.aborted) title.textContent = dialog.dataset.error!;
+		}
+	}
+
+	if (typeof dialog.showModal === 'function') {
+		markLinks(document.querySelector('main')!);
+		document.addEventListener('click', event => {
+			if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+			const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
+			if (!link) return;
+			if (body.contains(link) && link.getAttribute('href')?.startsWith('#')) {
+				const target = body.querySelector<HTMLElement>('#' + CSS.escape(link.hash.slice(1)));
+				if (target) {
+					event.preventDefault();
+					target.scrollIntoView({ block: 'nearest' });
+					target.focus({ preventScroll: true });
+				}
+				return;
+			}
+			if (link.getAttribute('aria-haspopup') !== 'dialog') return;
+			const label = section(link);
+			if (!label) return;
+			event.preventDefault();
+			void read(link, label);
+		});
+		close.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('click', event => {
+			if (event.target === dialog) dialog.close();
+		});
+		dialog.addEventListener('close', () => {
+			if (dialog.open) return;
+			request?.abort();
+			body.replaceChildren();
+		});
+	}
+</script>

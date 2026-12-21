@@ -38,7 +38,7 @@ const breadcrumbs = [{ label: home[locale].label, href: localizedPath(locale) },
 					<PageContents label={text.contents} items={contents} />
 				</div>
 			) : null}
-			<div class="min-w-0 space-y-block">
+			<div data-reading-content data-description={description} class="min-w-0 space-y-block">
 				{page?.bodyHtml && <div class="editorial-prose" set:html={page.bodyHtml} />}
 				<slot />
 			</div>

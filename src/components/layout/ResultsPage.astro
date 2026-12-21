@@ -56,9 +56,9 @@ const topics = resultTopics.map(item => ({
 			))}
 		</ul>
 	)}
-	{framework && <dl class="grid grid-cols-3 gap-2 sm:gap-4">
-		{counts.map((value, index) => <div class="soft-card flex min-w-0 flex-col-reverse justify-end" data-card-size="compact">
-			<dt class="text-xs wrap-anywhere text-muted sm:text-sm">{facts[index]}</dt><dd class="text-3xl font-medium tracking-tight text-accent sm:text-4xl">{value}</dd>
+	{framework && <dl class="grid gap-2 sm:grid-cols-3 sm:gap-4">
+		{counts.map((value, index) => <div class="soft-card flex min-w-0 flex-row-reverse items-center justify-end gap-3 sm:flex-col-reverse sm:items-start sm:gap-1" data-card-size="compact">
+			<dt class="text-sm wrap-anywhere text-muted-readable">{facts[index]}</dt><dd class="min-w-14 text-2xl font-medium tracking-tight text-accent sm:text-4xl">{value}</dd>
 		</div>)}
 	</dl>}
 	{detailPages.map(([id, page]) => <EditorialPanel {id} heading={page.title}>

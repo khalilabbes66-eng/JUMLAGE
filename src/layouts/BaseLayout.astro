@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { contentFor } from '../lib/site-content';
+import ReadingDialog from '../components/ui/ReadingDialog.astro';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import { layoutText, localizedPath, navigation, withTrailingSlash, type Locale } from '../i18n/navigation';
@@ -65,5 +66,6 @@ const equivalentPath = alternatePath === undefined && section
 			<slot />
 		</main>
 		<Footer locale={locale} />
+		<ReadingDialog {locale} />
 	</body>
 </html>
