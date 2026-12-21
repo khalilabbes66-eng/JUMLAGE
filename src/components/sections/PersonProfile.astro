@@ -14,6 +14,7 @@ const text = institutionalText[locale];
 const initials = person.fullName?.trim().split(/\s+/u).slice(0, 2).map(word => Array.from(word)[0]).join('').toLocaleUpperCase(locale);
 const { institutions, committees, editorialReview } = contentFor(locale);
 const portrait = person.portrait?.[locale];
+const showPortrait = portrait && visibleInstitutionalRecord(portrait, editorialReview) && publicHref(portrait.src);
 const fields = [
 	{ label: text.academicTitle, value: person.academicTitle?.[locale] },
 	{ label: locale === 'fr' ? 'Grade' : 'Academic rank', value: person.grade?.[locale] },
@@ -29,13 +30,15 @@ const fields = [
 ---
 
 <Card class="h-full">
-	<div class="grid items-start gap-4 grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[5rem_minmax(0,1fr)]">
-		{portrait && visibleInstitutionalRecord(portrait, editorialReview) && publicHref(portrait.src)
-			? <EditorialImage image={portrait} variant="portrait" {editorialReview} sizes="(min-width: 40rem) 5rem, 4rem" />
+	<div class:list={['grid items-start gap-4', showPortrait
+		? 'grid-cols-[6rem_minmax(0,1fr)] sm:grid-cols-[8rem_minmax(0,1fr)]'
+		: 'grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[5rem_minmax(0,1fr)]']}>
+		{showPortrait && portrait
+			? <EditorialImage image={{ ...portrait, caption: undefined }} variant="portrait" {editorialReview} sizes="(min-width: 40rem) 8rem, 6rem" />
 			: <span aria-hidden="true" class="grid aspect-[3/4] place-items-center rounded-[var(--radius-photo)] border [border-color:var(--border-photo)] bg-tint text-xl font-medium text-accent">{initials}</span>}
-		<div class="min-w-0">
-			<Heading class="text-card leading-tight font-semibold tracking-tight wrap-anywhere text-primary">{person.fullName || text.namePending}</Heading>
-			<dl class="mt-2 min-w-0 divide-y divide-divider text-sm">
+		<div class={showPortrait ? 'contents sm:block sm:min-w-0' : 'min-w-0'}>
+			<Heading class="self-center text-card leading-tight font-semibold tracking-tight wrap-anywhere text-primary">{person.fullName || text.namePending}</Heading>
+			<dl class:list={['min-w-0 divide-y divide-divider text-sm', showPortrait ? 'col-span-full sm:mt-2' : 'mt-2']}>
 				{fields.filter(field => field.value).map(({ label, value, href }) => (
 					<div class="py-1.5 first:pt-0 last:pb-0 wrap-anywhere">
 						<dt class="font-semibold text-primary">{label}</dt>
