@@ -52,15 +52,20 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 		<KeyFigures slot="figures" heading={text.figures} figures={getKeyFigures(locale)} />
 	</HeroSection>
 	<Section id="institutional-partners" aria-labelledby="institutional-partners-title" class="border-t border-divider bg-canvas">
-		<SectionHeading headingId="institutional-partners-title" heading={institutionalText[locale].institutions} />
-		<div class="partner-loop mt-block">
-			<label class="loop-control min-h-11 w-fit cursor-pointer items-center gap-2 text-sm">
-				<input type="checkbox" class="size-4 accent-accent" />
-				{institutionalText[locale].pausePartnerLogos}
-			</label>
-			<div class="loop-window">
+		<div class="partner-loop">
+			<div class="flex items-center justify-between gap-3">
+				<SectionHeading headingId="institutional-partners-title" heading={institutionalText[locale].institutions} />
+				<label class="loop-control size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-divider text-accent" title={institutionalText[locale].pausePartnerLogos}>
+					<input type="checkbox" class="sr-only" aria-label={institutionalText[locale].pausePartnerLogos} />
+					<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+						<path class="pause" d="M4 2h3v14H4zM11 2h3v14h-3z" />
+						<path class="play" d="M4 2l12 7-12 7z" />
+					</svg>
+				</label>
+			</div>
+			<div class="loop-window mt-block">
 			{[false, true].map(copy => (
-				<ul class="grid grid-cols-2 gap-4 lg:grid-cols-4" role="list" aria-hidden={copy || undefined}>
+				<ul class="grid grid-cols-2 gap-grid lg:grid-cols-4" role="list" aria-hidden={copy || undefined}>
 					{partnerLogos.map(({ key, href }) => (
 						<li class="min-w-0">
 							<InstitutionLogo institution={key} {locale} variant="partner" {href} {copy} />
@@ -119,18 +124,20 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 <style>
 	.loop-control, .loop-window ul[aria-hidden] { display: none; }
 	@media (prefers-reduced-motion: no-preference) {
-		.loop-control { display: flex; }
+		.loop-control { display: grid; }
+		.loop-control:focus-within { outline: 2px solid currentColor; }
+		.loop-control:has(:checked) .pause, .loop-control:not(:has(:checked)) .play { display: none; }
 		.partner-loop:not(:has(input:checked, a:focus-visible)) .loop-window {
 			display: flex;
 			overflow: clip;
-			padding-block: 0.5rem;
+			overflow-clip-margin: 0.75rem;
 		}
 		.partner-loop:not(:has(input:checked, a:focus-visible)) .loop-window ul {
 			display: grid;
-			flex: 0 0 max(100%, 44rem);
+			flex: 0 0 max(calc(100% + var(--spacing-grid)), 44rem);
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-			padding-inline: 0.5rem;
-			animation: partners-left 24s linear infinite;
+			padding-inline-end: var(--spacing-grid);
+			animation: partners-left 18s linear infinite;
 		}
 		@media (hover: hover) {
 			.partner-loop .loop-window:hover ul[role='list'] { animation-play-state: paused; }
