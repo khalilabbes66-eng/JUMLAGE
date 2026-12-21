@@ -3,7 +3,7 @@ import type { Institution } from '../../types/institutional';
 
 const france = { fr: 'France', en: 'France' };
 const schools: readonly Institution[] = [
-	{ id: 'enmv', key: 'enmv', acronym: 'ENMV', name: 'ENMV Sidi Thabet', country: { fr: 'Tunisie', en: 'Tunisia' }, website: 'https://uma.rnu.tn/fr/university-establishments', partnerSchool: true },
+	{ id: 'enmv', key: 'enmv', acronym: 'ENMV', name: 'ENMV Sidi Thabet', country: { fr: 'Tunisie', en: 'Tunisia' }, website: 'http://www.enmv.agrinet.tn/index.php/fr/', partnerSchool: true },
 	{ id: 'envt', key: 'envt', acronym: 'ENVT', name: 'ENVT Toulouse', country: france, website: 'https://envt.fr/', partnerSchool: true },
 	{ id: 'enva', key: 'enva', acronym: 'EnvA', name: 'EnvA', country: france, website: 'https://www.vet-alfort.fr/', partnerSchool: true },
 	{ id: 'oniris', key: 'oniris', acronym: 'Oniris', name: 'Oniris VetAgroBio Nantes', country: france, website: 'https://www.oniris-nantes.fr/', partnerSchool: true },

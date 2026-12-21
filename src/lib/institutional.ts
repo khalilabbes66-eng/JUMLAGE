@@ -15,6 +15,8 @@ export function isPublic(record: Publication): boolean {
 }
 
 export function publicHref(value: string): string | undefined {
+	// Only the ENMV homepage is allowed over HTTP.
+	if (value === 'http://www.enmv.agrinet.tn/index.php/fr/') return value;
 	if (value !== value.trim() || /[\x00-\x20\\]/.test(value)) return undefined;
 	if (value.startsWith('/') && !value.startsWith('//')) return value;
 
