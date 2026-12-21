@@ -43,6 +43,10 @@ const { pauseLabel, pauseOnHover = false, direction = 'left', speed = 30 } = Ast
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
+		.marquee-window {
+			mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+		}
+
 		.marquee-track {
 			display: grid;
 			grid-auto-flow: column;

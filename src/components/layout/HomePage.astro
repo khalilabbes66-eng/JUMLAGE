@@ -2,7 +2,7 @@
 import { contentFor } from '../../lib/site-content';
 import { getKeyFigures, homepageText, projectPeriod } from '../../i18n/homepage';
 import { institutionalText } from '../../i18n/institutional';
-import { institutionalPartners } from '../../content/shared/institutional-partners';
+import { partnerSchools } from '../../content/shared/institutional-partners';
 import {
 	home, localizedPath, newsAndEvents, project, projectName, resultsAndResources,
 	sections, workProgramme, type Locale,
@@ -27,7 +27,7 @@ interface Props {
 const { locale } = Astro.props;
 const text = homepageText[locale];
 const data = contentFor(locale);
-const partnerLogos = institutionalPartners(locale, data.institutions);
+const partnerLogos = partnerSchools(locale, data.institutions);
 const page = data.pages.get('home');
 const programme = data.programme;
 const description = page?.description ?? '';
@@ -65,7 +65,7 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 			</div>
 			<div class="loop-window mt-block">
 			{[false, true].map(copy => (
-				<ul class="grid grid-cols-2 gap-grid lg:grid-cols-4" role="list" aria-hidden={copy || undefined}>
+				<ul class="grid grid-cols-2 gap-grid lg:grid-cols-3" role="list" aria-hidden={copy || undefined}>
 					{partnerLogos.map(({ key, href }) => (
 						<li class="min-w-0">
 							<InstitutionLogo institution={key} {locale} variant="partner" {href} {copy} />
@@ -130,17 +130,15 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 		.partner-loop:not(:has(input:checked, a:focus-visible)) .loop-window {
 			display: flex;
 			overflow: clip;
-			overflow-clip-margin: 0.75rem;
+			padding-block: 0.75rem;
+			mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
 		}
 		.partner-loop:not(:has(input:checked, a:focus-visible)) .loop-window ul {
 			display: grid;
-			flex: 0 0 max(calc(100% + var(--spacing-grid)), 44rem);
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			flex: 0 0 max(calc(150% + 1.5 * var(--spacing-grid)), 66rem);
+			grid-template-columns: repeat(6, minmax(0, 1fr));
 			padding-inline-end: var(--spacing-grid);
-			animation: partners-left 18s linear infinite;
-		}
-		@media (hover: hover) {
-			.partner-loop .loop-window:hover ul[role='list'] { animation-play-state: paused; }
+			animation: partners-left 28s linear infinite;
 		}
 	}
 	@keyframes partners-left {

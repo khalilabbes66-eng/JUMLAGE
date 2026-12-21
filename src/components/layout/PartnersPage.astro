@@ -1,6 +1,6 @@
 ---
 import { contentFor } from '../../lib/site-content';
-import { institutionalPartners } from '../../content/shared/institutional-partners';
+import { partnerSchools } from '../../content/shared/institutional-partners';
 import { institutionalText } from '../../i18n/institutional';
 import { partners, type Locale } from '../../i18n/navigation';
 import type { Institution } from '../../types/institutional';
@@ -16,9 +16,8 @@ const { locale } = Astro.props;
 const text = institutionalText[locale];
 const { institutions, people, governance, committees: committeeList, programme, pages } = contentFor(locale);
 const schools = institutions.filter(item => item.partnerSchool);
-const partnersWithLogos = institutionalPartners(locale, institutions);
+const partnersWithLogos = partnerSchools(locale, institutions);
 const primaryPartners = partnersWithLogos
-	.filter(({ key }) => key !== 'omsa')
 	.map<Institution>(({ key, name, acronym, href }) => {
 		const institution = institutions.find(item => (item.key ?? item.id) === key);
 		if (institution) return { ...institution, website: institution.website ?? href };
@@ -58,7 +57,7 @@ const contents = [
 <InstitutionalPage {locale} title={partners[locale].label} description={text.partnersIntro} {contents}>
 	<EditorialPanel id="institutions" heading={text.institutions}>
 		{copy('institutions') && <div class="editorial-prose mb-4" set:html={copy('institutions')} />}
-		<Marquee speed={14} pauseOnHover pauseLabel={text.pausePartnerLogos}>
+		<Marquee speed={20} pauseLabel={text.pausePartnerLogos}>
 			{partnersWithLogos.map(({ key }) => (
 				<div class="w-28 shrink-0 sm:w-36"><InstitutionLogo institution={key} {locale} variant="marquee" alt="" /></div>
 			))}

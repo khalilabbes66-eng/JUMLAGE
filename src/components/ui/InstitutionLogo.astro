@@ -17,7 +17,8 @@ const { institution, locale, variant = 'inline', href, alt } = Astro.props;
 const logo = institutionLogo(institution);
 const destination = href && publicHref(href);
 const Tag = destination ? 'a' : 'span';
-const acronym = institution === 'omsa' && locale === 'en' ? 'WOAH' : institution.toUpperCase();
+const labels: Record<string, string> = { enva: 'EnvA', oniris: 'Oniris', 'vetagro-sup': 'VetAgro Sup' };
+const acronym = labels[institution] ?? (institution === 'omsa' && locale === 'en' ? 'WOAH' : institution.toUpperCase());
 const card = variant === 'partner';
 ---
 
