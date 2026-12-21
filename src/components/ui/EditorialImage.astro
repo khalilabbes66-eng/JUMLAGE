@@ -15,6 +15,8 @@ interface Props {
 
 const { image, variant = 'institutional', sizes = '(min-width: 48rem) 42vw, 90vw', priority = false, editorialReview, focalPoint } = Astro.props;
 const src = image && visibleInstitutionalRecord(image, editorialReview) ? publicHref(image.src) : undefined;
+// Preserve the small, already-optimized hero WebP without another lossy encode.
+const useOriginal = priority && variant === 'group' && image?.local?.format === 'webp' && image.local.width <= 960;
 const srcset = src && image?.sources?.flatMap((source) => {
 	const url = publicHref(source.src);
 	return url && Number.isInteger(source.width) && source.width > 0 ? [url + ' ' + source.width + 'w'] : [];
@@ -28,7 +30,7 @@ const coverPosition = variant === 'cover' && focalPoint && Number.isFinite(focal
 {image && src ? (
 	<figure class="min-w-0" data-photo-variant={variant}>
 		<div class="photo-frame" data-crop={coverPosition ? 'cover' : undefined} style={coverPosition ? { '--photo-position': coverPosition } : undefined}>
-			{image.local ? <Image src={image.local} alt={image.alt} {widths} {sizes} format="webp"
+			{image.local && !useOriginal ? <Image src={image.local} alt={image.alt} {widths} {sizes} format="webp"
 				loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" /> :
 				<img {src} srcset={srcset || undefined} sizes={srcset ? sizes : undefined} width={image.width} height={image.height} alt={image.alt}
 					loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />}
