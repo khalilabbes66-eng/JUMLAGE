@@ -64,7 +64,6 @@ const coverPosition = variant === 'cover' && focalPoint && Number.isFinite(focal
 	}
 
 	[data-photo-variant='portrait'] .photo-frame {
-		aspect-ratio: 3 / 4;
 		box-shadow: none;
 	}
 
@@ -72,7 +71,6 @@ const coverPosition = variant === 'cover' && focalPoint && Number.isFinite(focal
 		aspect-ratio: 16 / 9;
 	}
 
-	[data-photo-variant='portrait'] .photo-frame > :global(img),
 	[data-photo-variant='cover'] .photo-frame > :global(img) {
 		block-size: 100%;
 	}
