@@ -19,6 +19,15 @@ const linkClass = 'site-link site-link--inverse tap-target inline-flex items-cen
 ---
 
 <footer class="mt-block rounded-t-xl bg-primary text-surface">
+	<svg width="0" height="0" class="absolute" aria-hidden="true">
+		<filter id="footer-remove-white" color-interpolation-filters="sRGB">
+			<!-- Fade near-white pixels in the two opaque logo files. -->
+			<feColorMatrix values="1 0 0 0 0
+			                       0 1 0 0 0
+			                       0 0 1 0 0
+			                      -4 -4 -4 0 11.8" />
+		</filter>
+	</svg>
 	<Container class="py-block md:py-section">
 		<div class="grid gap-x-grid gap-y-7 md:grid-cols-3">
 			<div class="min-w-0">
