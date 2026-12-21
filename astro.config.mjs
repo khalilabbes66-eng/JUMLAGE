@@ -10,10 +10,12 @@ const useVercel = Boolean(env.VERCEL || env.JUMLAGE_ADAPTER === 'vercel');
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://jumlage.vercel.app',
 	output: 'static',
 	adapter: useVercel ? vercel() : node({ mode: 'standalone' }),
 	integrations: [editorialPreview({ requested: env.JUMLAGE_EDITORIAL_PREVIEW === '1', hosted: useVercel })],
 	vite: {
+		build: { assetsInlineLimit: 0 },
 		plugins: [tailwindcss()],
 		ssr: {
 			// Bundle the sanitizer and its dependencies so the function needs no runtime require(ESM).

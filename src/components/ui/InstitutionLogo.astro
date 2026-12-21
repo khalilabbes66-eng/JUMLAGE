@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { institutionLogo } from '../../content/shared/institutional-partners';
 import type { Locale } from '../../i18n/navigation';
 import { publicHref } from '../../lib/institutional';
@@ -28,7 +29,7 @@ const card = variant === 'partner';
 		card && 'soft-card', card && destination && 'soft-card-interactive',
 	]}>
 		<span class="logo-frame">
-			<img src={logo.image.src} width={logo.image.width} height={logo.image.height}
+			<Image src={logo.image} width={Math.min(480, logo.image.width)} format="webp" quality={88}
 				alt={alt ?? logo.name[locale]} loading={variant === 'header' ? 'eager' : 'lazy'} decoding="async"
 				data-institution-logo={institution} />
 		</span>

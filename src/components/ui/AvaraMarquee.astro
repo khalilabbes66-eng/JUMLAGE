@@ -40,10 +40,15 @@ const { locale, partnerLogos } = Astro.props;
 		padding-block: 1rem;
 	}
 	ul {
-		flex: 0 0 max(calc(150% + 1.5 * var(--spacing-grid)), 66rem);
+		flex: 0 0 max(calc(150% + 1.5 * var(--spacing-grid)), clamp(66rem, 310vw, 84rem));
 		grid-template-columns: repeat(6, minmax(0, 1fr));
 		padding-inline-end: var(--spacing-grid);
 	}
+	avara-marquee:not([data-running]) .loop-window {
+		scroll-snap-type: x proximity;
+		overscroll-behavior-inline: contain;
+	}
+	li { scroll-snap-align: start; }
 	[data-running] .loop-window:not(:has(a:focus-visible)) {
 		overflow: clip;
 		mask-image: linear-gradient(to right, transparent, #0002 3%, #0009 7%, black 13%, black 87%, #0009 93%, #0002 97%, transparent);
@@ -67,17 +72,22 @@ const { locale, partnerLogos } = Astro.props;
 <script>
 	for (const root of document.querySelectorAll('avara-marquee')) {
 		const pause = root.querySelector('input')!;
+		const autoplay = document.querySelector<HTMLInputElement>('[data-partner-motion]');
 		const viewport = root.querySelector<HTMLElement>('.loop-window')!;
 		let rate = 1;
 		let frame = 0;
 
-		pause.checked = false;
-		pause.addEventListener('change', () => {
+		function setRunning(running: boolean) {
+			pause.checked = !running;
+			if (autoplay) autoplay.checked = running;
 			cancelAnimationFrame(frame);
 			rate = 1;
 			viewport.scrollLeft = 0;
-			root.toggleAttribute('data-running', !pause.checked);
-		});
+			root.toggleAttribute('data-running', running);
+		}
+		setRunning(true);
+		pause.addEventListener('change', () => setRunning(!pause.checked));
+		autoplay?.addEventListener('change', () => setRunning(autoplay.checked));
 
 		// Ease both copies at the same rate without changing the loop position.
 		function easeTo(target: number) {

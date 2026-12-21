@@ -14,10 +14,6 @@ const { label, items } = Astro.props;
 		{label}
 		<EditorialIcon name="chevron-down" class="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" />
 	</summary>
-	<script is:inline>
-		// Collapse the mobile disclosure before its list is painted.
-		if (!matchMedia('(min-width: 64rem)').matches) document.currentScript.parentElement.open = false;
-	</script>
 	<nav aria-label={label} class="px-3 pb-3 lg:p-4">
 		<p aria-hidden="true" class="mb-3 hidden px-3 text-sm font-semibold text-primary lg:block">{label}</p>
 		<ul class="grid gap-1 sm:grid-cols-2 lg:grid-cols-1" role="list">
@@ -34,6 +30,9 @@ const { label, items } = Astro.props;
 </details>
 
 <style>
+	@media (width < 64rem) and (scripting: enabled) {
+		.page-contents:not([data-ready]) > nav { display: none; }
+	}
 	@media (min-width: 64rem) {
 		.page-contents > nav {
 			max-block-size: calc(100dvh - var(--header-offset, var(--spacing-sticky-offset)) - 1rem);
@@ -84,6 +83,7 @@ const { label, items } = Astro.props;
 		addEventListener('hashchange', scheduleUpdate);
 		addEventListener('load', scheduleUpdate, { once: true });
 		desktop.addEventListener('change', updateLayout);
-		updateCurrent();
+		updateLayout();
+		contents.dataset.ready = '';
 	}
 </script>

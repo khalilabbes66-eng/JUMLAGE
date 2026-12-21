@@ -57,6 +57,12 @@ const linkClass = 'site-link site-link--inverse tap-target inline-flex items-cen
 		<div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-surface/20 pt-3">
 			<p class="text-sm text-footer-muted">© {year} · {projectName[locale]}</p>
 			{legalLinks.map(item => <a class={linkClass} href={localizedPath(locale, item[locale].slug)}>{item[locale].label}</a>)}
+			{Astro.url.pathname === localizedPath(locale) && (
+				<label class="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-surface">
+					<input type="checkbox" data-partner-motion checked class="size-4 accent-accent" />
+					{locale === 'fr' ? 'Défilement automatique des partenaires' : 'Autoscroll partner logos'}
+				</label>
+			)}
 		</div>
 	</Container>
 </footer>

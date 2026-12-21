@@ -23,6 +23,9 @@ const routes = locales.flatMap(locale => ['', ...[project, partners, workProgram
 ].map(path => ({ locale, path: localizedPath(locale, path) })));
 
 test('the bilingual Vercel artefact works through a static server with no CMS', async t => {
+	const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+	const policy = config.headers.find(rule => rule.source === '/(fr|en)(/.*)?').headers
+		.find(header => header.key === 'Content-Security-Policy').value;
 	const server = createServer(async (request, response) => {
 		try {
 			const url = new URL(request.url, 'http://localhost');
@@ -30,6 +33,7 @@ test('the bilingual Vercel artefact works through a static server with no CMS', 
 			const file = resolve(root, '.' + name + (extname(name) ? '' : name.endsWith('/') ? 'index.html' : '/index.html'));
 			if (!file.startsWith(root + sep)) throw new Error('Outside test build');
 			const body = await readFile(file);
+			if (extname(file) === '.html') response.setHeader('Content-Security-Policy', policy);
 			response.writeHead(200, { 'Content-Type': mediaTypes[extname(file)] ?? 'application/octet-stream' }).end(body);
 		} catch {
 			if (!response.headersSent) response.writeHead(404).end();
@@ -46,14 +50,25 @@ test('the bilingual Vercel artefact works through a static server with no CMS', 
 	const errors = [];
 	page.on('request', request => requests.push(request.url()));
 	page.on('pageerror', error => errors.push(error.message));
+	page.on('console', message => {
+		if (message.type() === 'error' && /content security policy/i.test(message.text())) errors.push(message.text());
+	});
 	if (screenshots) await mkdir(screenshots, { recursive: true });
-	for (const width of [390, 768, 1024, 1440, 1920]) {
+	const alternates = new Map();
+	for (const width of [320, 390, 768, 1024, 1440, 1920]) {
 		await page.setViewportSize({ width, height: 920 });
 		for (const { locale, path } of routes) {
 			const response = await page.goto(base + path, { waitUntil: 'load' });
 			assert.equal(response.status(), 200, path);
 			assert.equal(await page.locator('html').getAttribute('lang'), locale);
 			assert.equal(await page.locator('h1').count(), 1, path);
+			if (width === 320) {
+				const canonical = 'https://jumlage.vercel.app' + path;
+				assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical);
+				assert.ok((await page.locator('meta[name=description]').getAttribute('content'))?.trim(), path);
+				assert.equal(await page.locator('link[hreflang=' + locale + ']').getAttribute('href'), canonical);
+				alternates.set(canonical, await page.locator('link[hreflang=' + (locale === 'fr' ? 'en' : 'fr') + ']').getAttribute('href'));
+			}
 			assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${path} at ${width}px`);
 			if (screenshots && [390, 1440].includes(width) && path === localizedPath(locale)) {
 				await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -61,15 +76,24 @@ test('the bilingual Vercel artefact works through a static server with no CMS', 
 			}
 		}
 	}
-	await page.setViewportSize({ width: 390, height: 920 });
+	for (const [url, alternate] of alternates) assert.equal(alternates.get(alternate), url);
+	await page.setViewportSize({ width: 740, height: 360 });
 	await page.goto(base + '/fr/');
+	const motion = page.locator('[data-partner-motion]');
+	await motion.uncheck();
+	assert.equal(await page.locator('avara-marquee[data-running]').count(), 0);
+	await motion.check();
+	assert.equal(await page.locator('avara-marquee[data-running]').count(), 1);
+	await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
 	const mobile = page.locator('header details[data-nav-disclosure="mobile"]');
 	await mobile.locator('summary').click();
+	assert.ok(await mobile.locator('nav').evaluate(nav => nav.getBoundingClientRect().bottom <= innerHeight));
+	await page.setViewportSize({ width: 390, height: 920 });
 	await mobile.locator('a[href="/fr/projet/"]').click();
 	await page.waitForURL(base + '/fr/projet/');
 	await page.locator('header a[hreflang="en"]').click();
 	await page.waitForURL(base + '/en/project/');
 	assert.deepEqual(errors, []);
 	assert.ok(requests.every(url => !/onrender\.com|supabase\.co|\/api\//iu.test(url)), 'Public requests stay independent of backend services');
-	t.diagnostic(`${routes.length} static routes at five widths, mobile navigation and language switching, zero backend requests`);
+	t.diagnostic(`${routes.length} static routes at six widths, metadata, mobile navigation and language switching, zero backend requests`);
 });

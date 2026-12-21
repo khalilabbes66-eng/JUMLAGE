@@ -15,5 +15,5 @@ const { locale } = Astro.props;
 		<span class="sr-only">{layoutText[locale].menu}</span>
 		<EditorialIcon name="menu" class="size-5" />
 	</summary>
-	<Navigation locale={locale} variant="mobile" class="absolute inset-x-0 top-full z-20 mt-3 max-h-[65dvh] overflow-y-auto rounded-lg border border-divider bg-surface p-3 shadow-lg" />
+	<Navigation locale={locale} variant="mobile" class="absolute inset-x-0 top-full z-20 mt-2 max-h-[min(70dvh,calc(100dvh-10rem))] overflow-y-auto overscroll-contain rounded-lg border border-divider bg-surface p-3 shadow-lg" />
 </details>

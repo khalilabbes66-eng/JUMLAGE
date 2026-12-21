@@ -24,13 +24,15 @@ const { heading, kicker, description, introduction, period, href, linkLabel, ima
 
 <Section as="header" class="home-hero paper-texture border-b border-divider bg-canvas" data-home-hero>
 	<div class="hero-layout">
-		<div class="hero-copy min-w-0">
+		<div class="hero-heading min-w-0">
 			<p class="editorial-label mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
 				{kicker && <span>{kicker}</span>}
 				{period && <span class="rounded-pill bg-sage px-3 py-1.5 text-accent">{period}</span>}
 			</p>
 			<SectionHeading as="h1" size="display" {heading} />
-			{description && <p class="mt-5 max-w-[49ch] text-body text-pretty text-ink lg:mt-7">{description}</p>}
+		</div>
+		<div class="hero-copy min-w-0">
+			{description && <p class="max-w-[49ch] text-body text-pretty text-ink">{description}</p>}
 			{introduction && <div class="editorial-prose mt-4 max-w-[55ch] text-pretty" set:html={introduction} />}
 			<Button {href} icon="arrow-right" class="mt-6 lg:mt-8">{linkLabel}</Button>
 		</div>
@@ -55,9 +57,9 @@ const { heading, kicker, description, introduction, period, href, linkLabel, ima
 		position: relative;
 		isolation: isolate;
 		display: grid;
-		grid-template-areas: "copy" "media" "figures";
+		grid-template-areas: "heading" "media" "copy" "figures";
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--spacing-block);
+		gap: clamp(1.25rem, 3vi, 2rem);
 	}
 
 	.hero-layout::before,
@@ -67,7 +69,6 @@ const { heading, kicker, description, introduction, period, href, linkLabel, ima
 		inline-size: clamp(13rem, 36vi, 34rem);
 		aspect-ratio: 1;
 		border-radius: var(--radius-pill);
-		filter: blur(100px);
 		pointer-events: none;
 		content: '';
 	}
@@ -75,16 +76,16 @@ const { heading, kicker, description, introduction, period, href, linkLabel, ima
 	.hero-layout::before {
 		inset-block-start: 5%;
 		inset-inline-end: -5%;
-		background: var(--color-sage);
-		opacity: 0.66;
+		background: radial-gradient(circle, var(--color-sage), transparent 70%);
 	}
 
 	.hero-layout::after {
 		inset-block-end: 0;
 		inset-inline-end: 16%;
-		background: var(--color-lavender);
-		opacity: 0.5;
+		background: radial-gradient(circle, var(--color-lavender), transparent 70%);
 	}
+
+	.hero-heading { grid-area: heading; }
 
 	.hero-copy {
 		grid-area: copy;
@@ -109,14 +110,20 @@ const { heading, kicker, description, introduction, period, href, linkLabel, ima
 		block-size: auto;
 	}
 
+	@media (width < 64rem) {
+		.home-hero { padding-block-start: clamp(1.25rem, 4vi, 2rem); }
+		.hero-media { justify-self: center; --radius-photo: var(--radius-lg); }
+		.hero-layout::before, .hero-layout::after { display: none; }
+	}
+
 	@media (min-width: 64rem) {
 		.hero-layout {
-			grid-template-areas: "copy media" "figures media";
+			grid-template-areas: "heading media" "copy media" "figures media";
 			grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
 			gap: var(--spacing-grid) clamp(2rem, 4vi, 4.5rem);
 		}
 
-		.hero-copy {
+		.hero-heading {
 			align-self: end;
 		}
 
