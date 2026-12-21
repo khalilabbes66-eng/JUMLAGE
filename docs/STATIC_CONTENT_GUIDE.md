@@ -6,11 +6,8 @@ The technical maintainer updates permanent institutional content in the reposito
 
 | Material | Source |
 | --- | --- |
-| Localized page headings, introductions and paragraphs | `src/content/fr/pages.ts` and `src/content/en/pages.ts` |
-| Partner institutions and links | `src/content/shared/institutions.ts` |
-| Work Package copy, activities and funding scope | `src/content/shared/programme.ts` |
-| People, committees, responsibilities and institutional representations | `src/content/shared/governance.ts` |
-| Permanent contact, media and resource entries | `src/content/institutional.ts` |
+| Bilingual V1.9 copy, institutions, Work Packages, profiles, contact details and photograph captions | `src/content/institutional-content.json` |
+| Cleared institutional photographs | `src/assets/institutional/` |
 | Translated navigation and interface labels | `src/i18n/` |
 
 1. Obtain public website approval for the exact text or file, each language, and the individual fields to be published. Obtain separate approval for distribution through the GitHub repository where required. Keep approval records and source originals in restricted storage.
@@ -21,15 +18,13 @@ The technical maintainer updates permanent institutional content in the reposito
 
 ## Private review
 
-The original Word and Excel documents, draft French and English material, and supplied photographs remain in the ignored `private-inputs/` directory. In this workspace, run `node private-inputs/prepare-institutional-review.mjs` to refresh the private `institutional-review.json` manifest and WebP derivatives from the supplied sources. The manifest contains source text, English review drafts, governance records and authorized-use flags. Keep the manifest, derivatives and private review captures out of Git and deployment inputs.
+The original Word and Excel documents, review material and original photographs remain in the ignored `private-inputs/` directory. In this workspace, run `node private-inputs/prepare-institutional-review.mjs` to refresh the private `institutional-review.json` manifest and WebP derivatives from the supplied sources. Keep the review manifest, original files and private review captures out of Git and deployment inputs.
 
-Run `npm run dev` and open `http://127.0.0.1:4321/fr/` or `http://127.0.0.1:4321/en/`. Use `npm run dev -- --port 4389` to choose another port, or `npm run review:institutional` for port 4388. The review banner identifies draft content. Use `npm run dev:public` to develop against the approved data set, which production builds and Vercel previews also use. Copy only cleared entries when preparing a public release. The two supplied images were JPEG originals and have local WebP derivatives for review.
+Run `npm run review:institutional` and open `http://127.0.0.1:4388/fr/` or `http://127.0.0.1:4388/en/`. Use `npm run review:institutional -- --port 4389` to choose another port. The review banner identifies draft content. `npm run dev` uses the same approved data as production builds and Vercel previews. Copy only cleared entries when preparing a public release. The two supplied images were JPEG originals and have local WebP derivatives for review.
 
-The source review reconciled all four workbook sheets, including 28 distinct profiles and 14 extended-committee representations. The roster fields and photos remain pending public release. Current public records provide the site structure, institutional identifiers and public links, and the three Work Package labels. The following release items remain open:
+To check public content parity, install the Playwright Chromium browser. Run `npm run dev` in one terminal and `npm run build` followed by `npm run preview -- --port 4322` in another. Then run `npm run test:content`. Set `JUMLAGE_DEV_URL` and `JUMLAGE_PREVIEW_URL` to override the default ports 4321 and 4322. Set `JUMLAGE_PRODUCTION_URL` to compare a deployed public URL from the same revision.
 
-- Institutional approval of the V1.9 page copy and English equivalents, legal notices, contact details, profile fields, committee roles, and the WP2 funding paragraph.
-- The verified contractual WP2 activity descriptions, cleared permanent resources, and permanent communication and gallery material.
-- Publication and repository clearance for the two supplied photos, 27 additional portraits, and four official logo files with clearance.
+The approved V1.9 dataset includes 28 distinct profiles, 14 extended-committee representations, the group photograph and one coordinator portrait. Profiles without a supplied portrait display the person's initials.
 
 ## Adding an article or event directly
 

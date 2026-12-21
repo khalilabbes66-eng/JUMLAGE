@@ -31,8 +31,8 @@ All commands are run from the root of the project, from a terminal:
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
 | `npm ci`                  | Installs the locked dependencies on Node 24      |
-| `npm run dev`             | Review the V1.9 institutional copy and photos at `http://127.0.0.1:4321/` |
-| `npm run dev:public`      | Preview public content in the development server |
+| `npm run dev`             | Preview approved public content at `http://localhost:4321/` |
+| `npm run review:institutional` | Review private V1.9 drafts and photos at `http://127.0.0.1:4388/` |
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run check`           | Check Astro and TypeScript files                  |

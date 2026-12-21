@@ -1,0 +1,1828 @@
+{
+  "copy": {
+    "fr": {
+      "pages": {
+        "home": {
+          "title": "Jumelage pour l’évolution de la formation vétérinaire",
+          "description": "Un partenariat entre l’École nationale de médecine vétérinaire de Sidi Thabet et les Écoles nationales vétérinaires françaises, avec le soutien de l’Organisation mondiale de la santé animale (OMSA).",
+          "body": "<p>Le projet accompagne l’évolution de la formation vétérinaire en Tunisie, à travers une approche par compétences, le développement des pratiques pédagogiques et la modernisation de l’enseignement clinique.</p>"
+        },
+        "project": {
+          "title": "Le projet",
+          "description": null,
+          "body": null
+        },
+        "project-overview": {
+          "title": "Présentation générale",
+          "description": null,
+          "body": "<p>Le projet de jumelage ENMV–ENVF, soutenu par l’OMSA, associe l’ENMV de Sidi Thabet aux quatre écoles nationales vétérinaires françaises, avec l’École nationale vétérinaire de Toulouse comme établissement tuteur. Il se déroule sur trois ans, de septembre 2025 à septembre 2028.</p>"
+        },
+        "project-cooperation": {
+          "title": "Contexte et coopération historique",
+          "description": null,
+          "body": "<p>Ce partenariat s’inscrit dans la continuité des liens historiques entre les établissements vétérinaires tunisiens et français. Depuis la création de l’ENMV en 1974, la coopération a contribué à la formation des premières promotions et des enseignants tunisiens. Le jumelage prolonge cette dynamique en répondant aux besoins contemporains de la formation vétérinaire.</p>"
+        },
+        "project-objectives": {
+          "title": "Objectifs",
+          "description": null,
+          "body": "<p>Le projet vise à accompagner l’évolution du cursus en cohérence avec les besoins du métier en Tunisie, à renforcer l’approche par compétences, à développer les méthodes pédagogiques et à améliorer les conditions d’apprentissage clinique.</p>"
+        },
+        "project-methodology": {
+          "title": "Approche et méthodologie",
+          "description": null,
+          "body": "<p>La démarche repose sur un travail collaboratif associant les équipes des établissements partenaires, l’analyse des besoins, l’état des lieux de la formation, la construction d’un référentiel de compétences, l’analyse curriculaire et l’élaboration progressive de propositions d’évolution. Les missions et les travaux intermissions favorisent la concertation et l’appropriation collective.</p>"
+        },
+        "project-impact": {
+          "title": "Ambition et impacts attendus",
+          "description": null,
+          "body": "<p>À l’échelle institutionnelle, le projet vise une amélioration durable de la qualité de la formation. À l’échelle nationale, il contribue à mieux préparer les futurs vétérinaires aux besoins des services vétérinaires et de la profession. À l’échelle régionale et internationale, il favorise les échanges d’expériences et le rapprochement avec les références internationales. Une éventuelle évaluation internationale constitue une perspective à long terme, et non un résultat acquis.</p>"
+        },
+        "partners-and-governance": {
+          "title": "Partenaires et gouvernance",
+          "description": "Les institutions partenaires et les instances de gouvernance du projet de jumelage OMSA–ENMV–ENVF.",
+          "body": null
+        },
+        "partners-institutions": {
+          "title": "Institutions partenaires",
+          "description": null,
+          "body": "<p>L’ENMV de Sidi Thabet est l’établissement bénéficiaire du jumelage. L’ENVT assure le rôle d’établissement tuteur, en collaboration avec les trois autres écoles nationales vétérinaires françaises : EnvA, Oniris VetAgroBio Nantes et VetAgro Sup Lyon.</p>"
+        },
+        "partners-support": {
+          "title": "Soutien de l’OMSA",
+          "description": null,
+          "body": "<p>L’Organisation mondiale de la santé animale soutient le projet de jumelage dans le cadre de son action en faveur du renforcement de la formation vétérinaire.</p>"
+        },
+        "partners-team": {
+          "title": "Équipe de jumelage",
+          "description": null,
+          "body": "<p>Les équipes des établissements partenaires contribuent aux activités du projet selon leurs domaines d’expertise.</p>\n<p>La composition de l’équipe du jumelage est appelée à évoluer au cours des trois années de mise en œuvre du projet, en fonction des activités programmées et de la mobilisation progressive des enseignants et experts des établissements partenaires.</p>"
+        },
+        "partners-restricted": {
+          "title": "Comité de pilotage restreint",
+          "description": null,
+          "body": "<p>Le comité de pilotage restreint assure le suivi régulier du projet, à un rythme semestriel.</p>"
+        },
+        "partners-extended": {
+          "title": "Comité de pilotage élargi",
+          "description": null,
+          "body": "<p>Le comité de pilotage élargi contribue au suivi institutionnel du projet et à l’examen de son avancement annuel.</p>"
+        },
+        "partners-coordination": {
+          "title": "Coordination",
+          "description": null,
+          "body": "<p>Coordination tunisienne : Pr Imène Ben Salem (ENMV). Coordination française : Pr Gilles Meyer (ENVT).</p>"
+        },
+        "partners-coordinators": {
+          "title": "Responsables des Work Packages",
+          "description": null,
+          "body": "<p>WP1 : Abdelmonem Ben Khalifa, Pedro Imazaki, Stéphane Bertagnoli.</p>\n<p>WP2 : Amel Founa El Goulli, Marie-Christine Cadièrgues, Gilles Meyer.</p>\n<p>WP3 : coordination transversale du projet.</p>"
+        },
+        "work-programme": {
+          "title": "Programme de travail",
+          "description": "Les trois volets et les activités du programme de travail du projet de jumelage OMSA–ENMV–ENVF.",
+          "body": null
+        },
+        "results-and-resources": {
+          "title": "Résultats et ressources",
+          "description": "Découvrez les principales productions et les résultats du projet, ainsi que les perspectives d’évolution de la formation vétérinaire. Les ressources sont mises à disposition progressivement, sous réserve des autorisations de diffusion.",
+          "body": null
+        },
+        "result-competencies": {
+          "title": "Référentiel de compétences",
+          "description": "Le référentiel s’organise en macro-compétences, sous-compétences et capacités.",
+          "body": "<p>Le référentiel de compétences de l’ENMV s’appuie sur les missions du vétérinaire en Tunisie, le référentiel métier de l’ENMV de 2020, les références de l’OMSA et le référentiel des ENVF. Il comprend sept macro-compétences, 33 sous-compétences et 136 capacités.</p>"
+        },
+        "result-competencies-macro": {
+          "title": "Macro-compétences",
+          "description": null,
+          "body": "<p>Assurer une pratique vétérinaire responsable, éthique et conforme aux exigences de sécurité professionnelle.</p>\n<p>Prévenir, diagnostiquer et prendre en charge les maladies animales.</p>\n<p>Conseiller les acteurs des systèmes de production animale.</p>\n<p>Garantir et promouvoir le bien-être animal à l’échelle individuelle et collective dans les différentes espèces.</p>\n<p>Agir pour la santé publique vétérinaire et la sécurité sanitaire des aliments.</p>\n<p>Communiquer, collaborer et s’intégrer professionnellement.</p>\n<p>Agir en scientifique et s’adapter aux évolutions du métier et de la profession.</p>"
+        },
+        "result-curriculum": {
+          "title": "Analyse curriculaire",
+          "description": "Une démarche d’analyse de la cohérence entre les enseignements et le référentiel de compétences.",
+          "body": "<p>L’analyse curriculaire vise à apprécier la contribution des enseignements du cursus, de la PV1 à l’internat, aux compétences du référentiel. Elle permet d’identifier des pistes d’évolution et prépare un diagnostic plus détaillé par les équipes d’enseignement.</p>\n<p>La contribution d’un enseignement à une compétence ne constitue pas une preuve de son acquisition effective par les étudiants, ni de son évaluation.</p>"
+        },
+        "result-programme": {
+          "title": "Évolution du cursus et de l’internat",
+          "description": "Vers une formation vétérinaire davantage structurée autour de l’approche par compétences.",
+          "body": null
+        },
+        "result-programme-curriculum": {
+          "title": "Évolution du cursus",
+          "description": null,
+          "body": "<p>Les travaux d’analyse curriculaire alimentent la réflexion sur l’évolution du cursus vétérinaire et le renforcement de la cohérence entre les enseignements et les compétences attendues.</p>"
+        },
+        "result-programme-internship": {
+          "title": "Évolution de l’internat",
+          "description": null,
+          "body": "<p>La réflexion sur l’internat vise à garantir un socle commun de compétences à l’ensemble des diplômés, tout en étudiant les modalités d’approfondissement. Plusieurs scénarios sont à l’étude ; aucun n’est présenté comme adopté.</p>"
+        },
+        "result-programme-perspectives": {
+          "title": "Perspectives et prochaines étapes",
+          "description": null,
+          "body": "<p>Les pistes d’évolution font l’objet d’une démarche de concertation et de construction progressive. Elles ne constituent pas des décisions de réforme adoptées.</p>"
+        },
+        "result-pedagogy": {
+          "title": "Innovation pédagogique",
+          "description": "Accompagner l’évolution des pratiques d’enseignement, d’apprentissage et d’évaluation des compétences vétérinaires.",
+          "body": "<h2>Faire évoluer les pratiques pédagogiques au service de l’acquisition des compétences</h2>\n<p>L’évolution du cursus vétérinaire vers une approche par compétences s’accompagne d’une réflexion sur les méthodes d’enseignement, d’apprentissage et d’évaluation.</p>\n<p>Le projet de jumelage vise à accompagner les enseignants de l’ENMV dans la découverte, l’appropriation et l’adaptation de nouvelles approches pédagogiques, en tenant compte des objectifs de formation, des ressources disponibles et du contexte institutionnel.</p>"
+        },
+        "result-pedagogy-approaches": {
+          "title": "Découvrir et partager de nouvelles approches pédagogiques",
+          "description": null,
+          "body": "<p>Les échanges entre les établissements partenaires permettent d’explorer différentes modalités d’apprentissage :</p>\n<ul>\n<li>L’apprentissage actif.</li>\n<li>L’apprentissage par simulation.</li>\n<li>Les études de cas et les mises en situation professionnelle.</li>\n<li>Les jeux sérieux (serious games).</li>\n<li>Les outils numériques au service de l’apprentissage.</li>\n<li>Les approches pédagogiques interdisciplinaires.</li>\n<li>Les modalités d’évaluation adaptées à l’approche par compétences.</li>\n</ul>\n<p>L’objectif n’est pas de reproduire systématiquement les dispositifs existant dans les établissements partenaires, mais d’identifier les approches susceptibles d’être adaptées aux besoins de formation de l’ENMV.</p>"
+        },
+        "result-pedagogy-kit": {
+          "title": "La conception d’une mallette pédagogique interdisciplinaire",
+          "description": null,
+          "body": "<p>La quatrième mission du jumelage, réalisée en octobre 2026, a permis d’engager les travaux de conception d’une mallette pédagogique interdisciplinaire consacrée à la tuberculose bovine.</p>\n<p>Cette thématique constitue un support pour développer une démarche pédagogique intégrative, mobilisant plusieurs disciplines autour de situations professionnelles et favorisant l’articulation des connaissances et des compétences.</p>\n<p>La conception de cette mallette repose notamment sur :</p>\n<ul>\n<li>L’identification des compétences et des objectifs pédagogiques visés.</li>\n<li>La construction d’un scénario pédagogique commun.</li>\n<li>L’articulation des contributions disciplinaires.</li>\n<li>La sélection et la conception des activités d’apprentissage.</li>\n<li>La définition des modalités d’évaluation.</li>\n</ul>\n<p>Cette première expérience a vocation à contribuer au développement d’une démarche méthodologique susceptible d’être adaptée à d’autres thématiques de la formation vétérinaire.</p>"
+        },
+        "result-pedagogy-staff": {
+          "title": "Accompagner les enseignants dans l’évolution de leurs pratiques",
+          "description": null,
+          "body": "<p>La transformation pédagogique repose sur l’implication des enseignants, le partage d’expériences, la mutualisation des ressources et le développement progressif de nouvelles compétences pédagogiques.</p>\n<p>Les activités du jumelage visent à favoriser l’émergence d’une dynamique collective d’innovation pédagogique au sein de l’ENMV.</p>"
+        },
+        "result-pedagogy-experimentation": {
+          "title": "Expérimenter, évaluer et améliorer",
+          "description": null,
+          "body": "<p>Les dispositifs pédagogiques développés ont vocation à être progressivement expérimentés, évalués et ajustés en fonction des objectifs d’apprentissage, des retours des étudiants et des enseignants ainsi que des conditions de leur mise en œuvre.</p>\n<p>Cette démarche s’inscrit dans une logique d’amélioration continue de la qualité de la formation vétérinaire.</p>"
+        },
+        "result-clinical": {
+          "title": "Modernisation de l’enseignement clinique",
+          "description": "Accompagner l’amélioration de l’environnement et des pratiques de formation clinique à l’ENMV.",
+          "body": "<h2>Renforcer la formation clinique des futurs médecins vétérinaires</h2>\n<p>La formation clinique constitue une composante essentielle de l’acquisition des compétences professionnelles des futurs médecins vétérinaires.</p>\n<p>Dans le cadre du projet de jumelage, les équipes de l’ENMV et des Écoles nationales vétérinaires françaises ont engagé une réflexion sur l’évolution des objectifs pédagogiques, des modalités d’apprentissage et de l’environnement de la formation clinique.</p>"
+        },
+        "result-clinical-organisation": {
+          "title": "Développer une formation clinique fondée sur les compétences",
+          "description": null,
+          "body": "<h3>Analyser le dispositif de formation clinique existant</h3>\n<p>Les premiers travaux portent sur l’analyse du fonctionnement des cliniques de l’ENMV, des conditions d’apprentissage des étudiants, des modalités d’encadrement et des ressources disponibles.</p>\n<p>Cette démarche vise à identifier les besoins et les leviers d’amélioration de la formation clinique, en cohérence avec le référentiel de compétences de l’ENMV.</p>\n<p>Les échanges d’expériences entre les établissements partenaires alimentent la réflexion sur plusieurs principes pédagogiques :</p>\n<ul>\n<li>L’exposition progressive aux situations professionnelles.</li>\n<li>La participation active des étudiants aux activités cliniques.</li>\n<li>La supervision et le retour pédagogique régulier (feedback).</li>\n<li>L’autonomisation progressive des étudiants.</li>\n<li>La traçabilité des apprentissages et la validation des compétences.</li>\n<li>La simulation et la diversification des situations d’apprentissage.</li>\n<li>Le travail en équipe et la collaboration pluriprofessionnelle.</li>\n</ul>\n<p>Ces principes constituent des pistes de travail dont les modalités d’adaptation au contexte de l’ENMV devront être étudiées.</p>"
+        },
+        "result-clinical-environment": {
+          "title": "Repenser l’environnement de l’apprentissage clinique",
+          "description": null,
+          "body": "<p>Le jumelage accompagne la réflexion sur l’organisation des activités cliniques, les équipements, les infrastructures et les conditions nécessaires à un apprentissage clinique de qualité.</p>\n<p>Les travaux visent à identifier les besoins, à élaborer des recommandations et à définir des perspectives d’évolution adaptées au contexte institutionnel de l’ENMV.</p>"
+        },
+        "result-clinical-emergencies": {
+          "title": "Développer l’enseignement des urgences vétérinaires",
+          "description": null,
+          "body": "<p>Une attention particulière est accordée au développement de l’enseignement des urgences chez les animaux de compagnie.</p>\n<p>Les travaux prévus dans ce domaine portent sur la conception d’un dispositif pédagogique adapté et sur la réflexion relative à l’organisation des activités d’urgence au sein de la clinique de l’ENMV.</p>"
+        },
+        "result-clinical-funding": {
+          "title": "Périmètre d’intervention du jumelage",
+          "description": null,
+          "body": "<p>Le projet de jumelage accompagne l’ENMV dans la réflexion, la conception et l’élaboration d’un plan d’action visant à moderniser son environnement de formation clinique, notamment ses infrastructures, ses équipements et son organisation. Le financement accordé par l’OMSA dans le cadre de ce projet de jumelage ne couvre ni la construction d’un nouvel hôpital vétérinaire ni les travaux de rénovation des infrastructures cliniques. La mise en œuvre des investissements qui pourraient être identifiés à l’issue de ce travail nécessitera la mobilisation de financements distincts, en dehors du cadre du présent jumelage.</p>"
+        },
+        "result-library": {
+          "title": "Bibliothèque documentaire",
+          "description": "Retrouvez les publications et les ressources du projet de jumelage OMSA–ENMV–ENVF autorisées à la diffusion publique.",
+          "body": "<h2>Partager les connaissances, les expériences et les résultats du jumelage</h2>\n<p>Le projet de jumelage ENMV–ENVF s’inscrit dans une démarche de capitalisation et de partage des connaissances et des expériences acquises au cours de sa mise en œuvre.</p>\n<p>Cet espace rassemble les ressources documentaires, les productions méthodologiques et pédagogiques ainsi que les contributions scientifiques issues des travaux du projet, dont la diffusion publique a été autorisée.</p>\n<h2>Rapports et bilans d’avancement</h2>\n<p>Cet espace permet de découvrir les principales étapes de réalisation du projet, les résultats obtenus et les perspectives de travail à travers des synthèses et des bilans d’avancement.</p>\n<h2>Productions méthodologiques et pédagogiques</h2>\n<p>Les travaux réalisés dans le cadre du jumelage donnent lieu à l’élaboration de référentiels, de documents méthodologiques, d’outils d’analyse curriculaire et de ressources pédagogiques.</p>\n<p>Le partage de ces productions vise à favoriser les échanges d’expériences et à contribuer à l’amélioration de la formation vétérinaire.</p>\n<h2>Publications et communications scientifiques</h2>\n<p>Les résultats du jumelage ont également vocation à être valorisés à travers des communications lors de congrès scientifiques, des publications et des contributions à des événements consacrés à l’enseignement vétérinaire.</p>\n<h2>Ressources internationales de référence</h2>\n<p>Cette rubrique propose également des liens vers les ressources institutionnelles et les recommandations internationales qui accompagnent la démarche de transformation de la formation vétérinaire.</p>\n<p>L’ensemble de cet espace documentaire sera progressivement enrichi au cours du projet, dans le respect des conditions et des autorisations de diffusion applicables à chaque ressource.</p>"
+        },
+        "contact": {
+          "title": "Contact",
+          "description": "Coordonnées du projet de jumelage OMSA–ENMV–ENVF et liens vers les sites officiels des institutions partenaires.",
+          "body": null
+        },
+        "contact-general": {
+          "title": "Contact général",
+          "description": null,
+          "body": "<p>Pour toute demande d’information concernant le projet de jumelage, ses activités, ses réalisations ou les perspectives de collaboration, vous pouvez contacter l’équipe de coordination à l’adresse suivante :</p>"
+        },
+        "legal-notice": {
+          "title": "Mentions légales",
+          "description": null,
+          "body": "<h2>Présentation du site</h2>\n<p>Ce site est dédié au projet de jumelage OMSA–ENMV–ENVF pour le renforcement de la formation vétérinaire en Tunisie, mis en œuvre sur la période 2025–2028 avec le soutien de l’Organisation mondiale de la santé animale (OMSA).</p>\n<p>Il a pour vocation de présenter le projet, ses activités, ses réalisations et ses productions, ainsi que de favoriser le partage d’expériences et la valorisation de la coopération entre les institutions partenaires.</p>\n<h2>Coordination éditoriale</h2>\n<p>Pr Gilles Meyer – École nationale vétérinaire de Toulouse, France.</p>\n<p>Pr Imène Ben Salem – École nationale de médecine vétérinaire de Sidi Thabet, Tunisie.</p>\n<p>Contact : jumelage.tn.fr@gmail.com</p>\n<h2>Propriété intellectuelle</h2>\n<p>Les textes, photographies, illustrations, logos et ressources diffusés sur ce site sont protégés par les dispositions applicables en matière de propriété intellectuelle.</p>\n<p>Les logos institutionnels demeurent la propriété de leurs institutions respectives.</p>\n<p>Toute reproduction ou réutilisation des contenus est soumise aux droits et aux conditions d’utilisation qui leur sont applicables.</p>\n<h2>Liens externes</h2>\n<p>Le site peut contenir des liens vers les sites internet des institutions partenaires et d’autres ressources externes. L’équipe du projet ne saurait être tenue responsable des contenus publiés sur ces sites tiers.</p>"
+        },
+        "privacy-policy": {
+          "title": "Politique de confidentialité",
+          "description": null,
+          "body": "<p>Le site du projet de jumelage OMSA–ENMV–ENVF a une vocation informative et institutionnelle.</p>\n<p>La consultation des contenus ne nécessite ni la création d’un compte utilisateur ni une inscription préalable.</p>\n<p>Les informations personnelles communiquées volontairement par courrier électronique sont utilisées pour répondre aux demandes adressées à l’équipe de coordination du projet.</p>\n<p>Pour toute question relative à la protection des données personnelles ou à la diffusion d’informations ou de photographies sur le site, il est possible de contacter l’équipe de coordination à l’adresse suivante :</p>\n<p>jumelage.tn.fr@gmail.com</p>"
+        },
+        "communication-and-media": {
+          "title": "Communication et médias",
+          "description": null,
+          "body": "<p>Les résultats du jumelage ont également vocation à être valorisés à travers des communications lors de congrès scientifiques, des publications et des contributions à des événements consacrés à l’enseignement vétérinaire.</p>"
+        }
+      },
+      "workPackages": {
+        "wp1": {
+          "position": 0,
+          "title": "Formation initiale",
+          "description": "Le WP1 accompagne l’évolution du cursus vétérinaire vers une approche par compétences, en s’appuyant sur les besoins professionnels et l’analyse de la formation existante.",
+          "funding_scope": null
+        },
+        "wp2": {
+          "position": 1,
+          "title": "Enseignement clinique",
+          "description": "Le WP2 vise à accompagner la réflexion sur les objectifs, les moyens et l’environnement de la formation clinique.",
+          "funding_scope": "Le projet de jumelage accompagne l’ENMV dans la réflexion, la conception et l’élaboration d’un plan d’action visant à moderniser son environnement de formation clinique, notamment ses infrastructures, ses équipements et son organisation. Le financement accordé par l’OMSA dans le cadre de ce projet de jumelage ne couvre ni la construction d’un nouvel hôpital vétérinaire ni les travaux de rénovation des infrastructures cliniques. La mise en œuvre des investissements qui pourraient être identifiés à l’issue de ce travail nécessitera la mobilisation de financements distincts, en dehors du cadre du présent jumelage."
+        },
+        "wp3": {
+          "position": 2,
+          "title": "Organisation et communication",
+          "description": "Le WP3 accompagne la coordination, le pilotage et la communication du projet. L’activité 3.1 concerne la restitution finale. Le site web constitue un outil de valorisation choisi par l’équipe.",
+          "funding_scope": null
+        }
+      },
+      "activities": {
+        "wp1-1": {
+          "wp": "wp1",
+          "position": 0,
+          "title": "Analyse des besoins"
+        },
+        "wp1-2": {
+          "wp": "wp1",
+          "position": 1,
+          "title": "État des lieux"
+        },
+        "wp1-3": {
+          "wp": "wp1",
+          "position": 2,
+          "title": "Réforme curriculaire",
+          "body": "<p>Élaborer le référentiel, analyser le cursus et réfléchir à son évolution, y compris aux ECTS.</p>"
+        },
+        "wp1-4": {
+          "wp": "wp1",
+          "position": 3,
+          "title": "Nouvelles méthodes pédagogiques"
+        },
+        "wp1-5": {
+          "wp": "wp1",
+          "position": 4,
+          "title": "Étudiants acteurs de leur formation"
+        },
+        "wp1-6": {
+          "wp": "wp1",
+          "position": 5,
+          "title": "Synthèse et restitution des travaux"
+        },
+        "wp3-1": {
+          "wp": "wp3",
+          "position": 0,
+          "title": "Restitution finale"
+        }
+      },
+      "contacts": {
+        "project": {
+          "title": "Contact général",
+          "email": "jumelage.tn.fr@gmail.com"
+        },
+        "enmv": {
+          "title": "École nationale de médecine vétérinaire de Sidi Thabet",
+          "description": "Pr Imène Ben Salem\nCoordinatrice du projet – Tunisie",
+          "email": "imen.bensalem@enmv.uma.tn",
+          "institution": "enmv",
+          "personId": "e136396d-f903-8c36-b0ff-e9f587032ad1"
+        },
+        "envt": {
+          "title": "École nationale vétérinaire de Toulouse",
+          "description": "Pr Gilles Meyer\nCoordinateur du projet – France",
+          "email": "gilles.meyer@envt.fr",
+          "institution": "envt",
+          "personId": "37ace536-3e9e-86bd-b3ee-96795d6f95d4"
+        }
+      }
+    },
+    "en": {
+      "pages": {
+        "home": {
+          "title": "Twinning to strengthen veterinary education",
+          "description": "A partnership between the National School of Veterinary Medicine in Sidi Thabet and the French National Veterinary Schools, with support from the World Organisation for Animal Health (WOAH).",
+          "body": "<p>The project supports the development of veterinary education in Tunisia through a competency-based approach, new teaching practices and modernisation of clinical teaching.</p>"
+        },
+        "project": {
+          "title": "About the Project"
+        },
+        "project-overview": {
+          "title": "Overview",
+          "body": "<p>The WOAH-supported ENMV–ENVF twinning project brings together ENMV Sidi Thabet and the four French National Veterinary Schools. The National Veterinary School of Toulouse serves as the lead partner. The project runs for three years, from September 2025 to September 2028.</p>"
+        },
+        "project-cooperation": {
+          "title": "Context and history of cooperation",
+          "body": "<p>The partnership builds on long-standing ties between Tunisian and French veterinary schools. Since ENMV was founded in 1974, this cooperation has helped train its first cohorts and Tunisian teaching staff. The twinning builds on that relationship to meet current veterinary education needs.</p>"
+        },
+        "project-objectives": {
+          "title": "Objectives",
+          "body": "<p>The project supports curriculum development in line with the needs of the profession in Tunisia, reinforces competency-based education, develops teaching methods and improves conditions for clinical learning.</p>"
+        },
+        "project-methodology": {
+          "title": "Approach and methods",
+          "body": "<p>The partners work together to assess needs, review existing training, develop a competency framework, analyse the curriculum and formulate proposals for change. Project missions and work between missions support consultation and help partners put the findings to use.</p>"
+        },
+        "project-impact": {
+          "title": "Ambition and expected impact",
+          "body": "<p>The project aims to improve training quality over the long term and better prepare graduates for the needs of veterinary services and the profession in Tunisia. Regionally and internationally, it supports sharing experience and alignment with international references. An international evaluation is a longer-term possibility.</p>"
+        },
+        "partners-and-governance": {
+          "title": "Partners and Governance",
+          "description": "The partner institutions and governance bodies of the WOAH–ENMV–ENVF twinning project."
+        },
+        "partners-institutions": {
+          "title": "Partner institutions",
+          "body": "<p>ENMV Sidi Thabet is the beneficiary institution and ENVT is the lead partner. The other French National Veterinary Schools contribute their expertise to the project.</p>"
+        },
+        "partners-support": {
+          "title": "WOAH support",
+          "body": "<p>The World Organisation for Animal Health supports the twinning as part of its work on veterinary education.</p>"
+        },
+        "partners-team": {
+          "title": "Project team",
+          "body": "<p>Teams from the partner institutions contribute to activities in their areas of expertise.</p>\n<p>The project team’s membership is expected to evolve over the three years of the project, depending on the activities scheduled and the gradual involvement of teachers and experts from the partner institutions.</p>"
+        },
+        "partners-restricted": {
+          "title": "Restricted steering committee",
+          "body": "<p>The restricted steering committee monitors the project every six months.</p>"
+        },
+        "partners-extended": {
+          "title": "Extended steering committee",
+          "body": "<p>The extended steering committee supports institutional oversight and reviews project progress.</p>"
+        },
+        "partners-coordination": {
+          "title": "Project coordination",
+          "body": "<p>Tunisian coordination: Professor Imène Ben Salem (ENMV). French coordination: Professor Gilles Meyer (ENVT).</p>"
+        },
+        "partners-coordinators": {
+          "title": "Work Package leads",
+          "body": "<p>WP1: Abdelmonem Ben Khalifa, Pedro Imazaki, Stéphane Bertagnoli.</p>\n<p>WP2: Amel Founa El Goulli, Marie-Christine Cadièrgues, Gilles Meyer.</p>\n<p>WP3: cross-project coordination.</p>"
+        },
+        "work-programme": {
+          "title": "Work Programme",
+          "description": "The three work packages and activities of the WOAH–ENMV–ENVF twinning project."
+        },
+        "results-and-resources": {
+          "title": "Results and Resources",
+          "description": "Explore the project’s main outputs, results and development priorities."
+        },
+        "result-competencies": {
+          "title": "Competency Framework",
+          "description": "The framework is organised into macro-competencies, sub-competencies and capacities.",
+          "body": "<p>The ENMV competency framework draws on the responsibilities of veterinarians in Tunisia and relevant reference frameworks.</p>"
+        },
+        "result-competencies-macro": {
+          "title": "Macro-competencies",
+          "body": "<p>Practise responsibly, ethically and in accordance with occupational safety requirements.</p>\n<p>Prevent, diagnose and manage animal diseases.</p>\n<p>Advise stakeholders in animal production systems.</p>\n<p>Safeguard and promote animal welfare for individuals and groups across species.</p>\n<p>Work in veterinary public health and food safety.</p>\n<p>Communicate, collaborate and participate in professional practice.</p>\n<p>Work scientifically and adapt to changes in the profession.</p>"
+        },
+        "result-curriculum": {
+          "title": "Curriculum Analysis",
+          "description": "An approach to reviewing how teaching aligns with the competency framework.",
+          "body": "<p>The curriculum analysis aims to assess how teaching throughout the programme, from the first veterinary year to the internship, contributes to the competencies in the framework. It helps identify areas for development and prepares the ground for a more detailed assessment by the teaching teams.</p>\n<p>A teaching unit’s contribution to a competency does not establish that students have actually acquired that competency or that it has been assessed.</p>"
+        },
+        "result-programme": {
+          "title": "Curriculum and Internship Development",
+          "description": "Towards veterinary education structured around competencies."
+        },
+        "result-programme-curriculum": {
+          "title": "Curriculum development",
+          "body": "<p>Curriculum analysis informs discussion about the development of the veterinary programme and stronger alignment with competencies.</p>"
+        },
+        "result-programme-internship": {
+          "title": "Internship development",
+          "body": "<p>Work on the internship seeks to establish a common foundation of competencies for all graduates.</p>"
+        },
+        "result-programme-perspectives": {
+          "title": "Perspectives and next steps",
+          "body": "<p>Proposed changes will be developed through consultation before decisions are adopted.</p>"
+        },
+        "result-pedagogy": {
+          "title": "Teaching Innovation",
+          "description": "Supporting changes in teaching, learning and veterinary competency assessment.",
+          "body": "<h2>Developing teaching practices to support competency acquisition</h2>\n<p>The move towards a competency-based veterinary curriculum goes hand in hand with a review of teaching, learning and assessment methods.</p>\n<p>The twinning project aims to support ENMV teachers in exploring, adopting and adapting new teaching approaches, taking account of learning objectives, available resources and the institutional context.</p>"
+        },
+        "result-pedagogy-approaches": {
+          "title": "Exploring and sharing teaching methods",
+          "body": "<p>Exchange between the partner institutions makes it possible to explore different ways of learning:</p>\n<ul>\n<li>Active learning.</li>\n<li>Simulation-based learning.</li>\n<li>Case studies and professional scenarios.</li>\n<li>Serious games.</li>\n<li>Digital learning tools.</li>\n<li>Interdisciplinary teaching approaches.</li>\n<li>Assessment methods suited to competency-based education.</li>\n</ul>\n<p>The aim is to identify approaches that can be adapted to ENMV’s training needs rather than to reproduce all the arrangements in use at partner institutions.</p>"
+        },
+        "result-pedagogy-kit": {
+          "title": "Designing an interdisciplinary teaching kit",
+          "body": "<p>The fourth twinning mission, held in October 2026, began work on an interdisciplinary teaching kit on bovine tuberculosis.</p>\n<p>The topic provides a basis for developing an integrated teaching approach that brings several disciplines together around professional scenarios and connects knowledge with competencies.</p>\n<p>The design of the kit involves:</p>\n<ul>\n<li>Identifying the target competencies and learning objectives.</li>\n<li>Developing a shared teaching scenario.</li>\n<li>Coordinating the contributions of the disciplines.</li>\n<li>Selecting and designing learning activities.</li>\n<li>Defining assessment methods.</li>\n</ul>\n<p>This first experience is intended to help develop a method that can be adapted to other topics in veterinary education.</p>"
+        },
+        "result-pedagogy-staff": {
+          "title": "Supporting teaching staff",
+          "body": "<p>Changes in teaching practice depend on teachers’ involvement, exchange of experience, shared resources and the gradual development of new teaching skills.</p>\n<p>The twinning activities aim to encourage teachers at ENMV to develop and share new teaching practices together.</p>"
+        },
+        "result-pedagogy-experimentation": {
+          "title": "Piloting, evaluating and improving",
+          "body": "<p>New teaching arrangements are intended to be piloted, evaluated and adjusted progressively in light of learning objectives, feedback from students and teachers, and the conditions in which they are used.</p>\n<p>This work forms part of the ongoing effort to improve the quality of veterinary education.</p>"
+        },
+        "result-clinical": {
+          "title": "Modernising Clinical Teaching",
+          "description": "Supporting improvements to the clinical learning environment and practices at ENMV.",
+          "body": "<h2>Strengthening clinical training for future veterinarians</h2>\n<p>Clinical training is essential to the development of future veterinarians’ professional competencies.</p>\n<p>Through the twinning project, teams from ENMV and the French national veterinary schools have begun to consider how clinical learning objectives, learning methods and the training environment could develop.</p>"
+        },
+        "result-clinical-organisation": {
+          "title": "Organising clinical teaching",
+          "body": "<h3>Reviewing existing clinical training arrangements</h3>\n<p>The initial work examines the operation of ENMV’s clinics, students’ learning conditions, supervision arrangements and available resources.</p>\n<p>The review aims to identify needs and opportunities to improve clinical training in line with the ENMV competency framework.</p>\n<p>Exchange between the partner institutions informs consideration of several teaching principles:</p>\n<ul>\n<li>Gradual exposure to professional situations.</li>\n<li>Active student participation in clinical activities.</li>\n<li>Supervision and regular feedback.</li>\n<li>Increasing student autonomy.</li>\n<li>Recording learning and validating competencies.</li>\n<li>Simulation and a wider range of learning situations.</li>\n<li>Teamwork and interprofessional collaboration.</li>\n</ul>\n<p>These principles are areas for exploration. How they could be adapted to ENMV’s context remains to be studied.</p>"
+        },
+        "result-clinical-environment": {
+          "title": "Clinical learning environment",
+          "body": "<p>The twinning project supports consideration of how clinical activities are organised and what equipment, infrastructure and conditions are needed for effective clinical learning.</p>\n<p>The work aims to identify needs, develop recommendations and define possible improvements suited to ENMV’s institutional context.</p>"
+        },
+        "result-clinical-emergencies": {
+          "title": "Teaching veterinary emergency care",
+          "body": "<p>Particular attention is given to developing teaching on emergencies in companion animals.</p>\n<p>The planned work includes designing suitable teaching arrangements and considering how emergency activities could be organised within the ENMV clinic.</p>"
+        },
+        "result-clinical-funding": {
+          "title": "Scope of the twinning project",
+          "body": "<p>The twinning supports ENMV in assessing needs, designing options and preparing an action plan to modernise its clinical education environment, including infrastructure, equipment and organisation. WOAH funding for this twinning does not cover construction of a new veterinary hospital or renovation of clinical infrastructure. Any investments identified through this work will need separate funding outside the twinning project.</p>"
+        },
+        "result-library": {
+          "title": "Document Library",
+          "description": "Find publications and resources authorised for dissemination by the WOAH–ENMV–ENVF twinning project.",
+          "body": "<h2>Sharing the knowledge, experience and results of the twinning project</h2>\n<p>The ENMV–ENVF twinning project seeks to capture and share the knowledge and experience gained during its implementation.</p>\n<p>The library brings together documentary resources, methodological and teaching materials, and scientific contributions produced by the project and authorised for public dissemination.</p>\n<h2>Reports and progress reviews</h2>\n<p>Summaries and progress reviews present the main stages of implementation, the results obtained and the areas of future work.</p>\n<h2>Methodological and teaching materials</h2>\n<p>The twinning work produces frameworks, methodological documents, curriculum analysis tools and teaching resources.</p>\n<p>Sharing these materials helps partners exchange experience and contributes to the improvement of veterinary education.</p>\n<h2>Scientific publications and communications</h2>\n<p>The project also intends to share its results through presentations at scientific conferences, publications and contributions to veterinary education events.</p>\n<h2>International reference resources</h2>\n<p>The library also provides links to institutional resources and international recommendations that support the development of veterinary education.</p>\n<p>The library will be expanded over the course of the project, subject to the dissemination conditions and permissions applicable to each resource.</p>"
+        },
+        "contact": {
+          "title": "Contact",
+          "description": "Project contact details and links to the official websites of partner institutions."
+        },
+        "contact-general": {
+          "title": "General enquiries",
+          "body": "<p>For information about the twinning project, its activities, results or resources, use the project contact address.</p>"
+        },
+        "legal-notice": {
+          "title": "Legal Notice",
+          "body": "<h2>About the website</h2>\n<p>This website is dedicated to the WOAH–ENMV–ENVF twinning project to strengthen veterinary education in Tunisia, implemented from 2025 to 2028 with the support of the World Organisation for Animal Health (WOAH).</p>\n<p>It presents the project, its activities, achievements and outputs, and supports the exchange of experience and the promotion of cooperation between partner institutions.</p>\n<h2>Editorial coordination</h2>\n<p>Professor Gilles Meyer – National Veterinary School of Toulouse, France.</p>\n<p>Professor Imène Ben Salem – National School of Veterinary Medicine of Sidi Thabet, Tunisia.</p>\n<p>Contact: jumelage.tn.fr@gmail.com</p>\n<h2>Intellectual property</h2>\n<p>Texts, photographs, illustrations, logos and resources disseminated through this site are protected by the applicable intellectual property provisions.</p>\n<p>Institutional logos remain the property of their respective institutions.</p>\n<p>Any reproduction or reuse of this content is subject to the rights and conditions that apply to it.</p>\n<h2>External links</h2>\n<p>This site may contain links to the partner institutions’ websites and other external resources. The project team is not responsible for content published on those third-party sites.</p>"
+        },
+        "privacy-policy": {
+          "title": "Privacy Policy",
+          "body": "<p>The website of the WOAH–ENMV–ENVF twinning project is an institutional information website.</p>\n<p>Viewing its content requires neither an account nor prior registration.</p>\n<p>Personal information provided voluntarily by email is used to respond to enquiries sent to the project coordination team.</p>\n<p>For questions about personal data protection or the dissemination of information or photographs on the website, contact the coordination team at jumelage.tn.fr@gmail.com.</p>"
+        },
+        "communication-and-media": {
+          "title": "Communication and Media",
+          "description": null,
+          "body": "<p>The results of the twinning project are also intended to be shared through presentations at scientific conferences, publications and contributions to events devoted to veterinary education.</p>"
+        }
+      },
+      "workPackages": {
+        "wp1": {
+          "position": 0,
+          "title": "Initial Veterinary Training",
+          "description": "WP1 supports the evolution of the veterinary curriculum towards a competency-based approach, drawing on professional needs and a review of existing training."
+        },
+        "wp2": {
+          "position": 1,
+          "title": "Clinical Teaching",
+          "description": "WP2 supports work on the objectives, resources and environment of clinical training.",
+          "funding_scope": "The twinning supports ENMV in assessing needs, designing options and preparing an action plan to modernise its clinical education environment, including infrastructure, equipment and organisation. WOAH funding for this twinning does not cover construction of a new veterinary hospital or renovation of clinical infrastructure. Any investments identified through this work will need separate funding outside the twinning project."
+        },
+        "wp3": {
+          "position": 2,
+          "title": "Organisation and Communication",
+          "description": "WP3 supports project coordination, oversight and communication. Activity 3.1 concerns the final presentation of findings. The project team chose the website to share its work."
+        }
+      },
+      "activities": {
+        "wp1-1": {
+          "position": 0,
+          "wp": "wp1",
+          "title": "Needs analysis"
+        },
+        "wp1-2": {
+          "position": 1,
+          "wp": "wp1",
+          "title": "Review of existing training"
+        },
+        "wp1-3": {
+          "position": 2,
+          "wp": "wp1",
+          "title": "Curriculum reform",
+          "body": "<p>Develop the competency framework, analyse the curriculum and consider how it could evolve, including the use of ECTS credits.</p>"
+        },
+        "wp1-4": {
+          "position": 3,
+          "wp": "wp1",
+          "title": "New teaching methods"
+        },
+        "wp1-5": {
+          "position": 4,
+          "wp": "wp1",
+          "title": "Students as active participants in their education"
+        },
+        "wp1-6": {
+          "position": 5,
+          "wp": "wp1",
+          "title": "Synthesis and presentation of findings"
+        },
+        "wp3-1": {
+          "position": 0,
+          "wp": "wp3",
+          "title": "Final presentation of findings"
+        }
+      },
+      "contacts": {
+        "project": {
+          "title": "General contact",
+          "email": "jumelage.tn.fr@gmail.com"
+        },
+        "enmv": {
+          "title": "National School of Veterinary Medicine of Sidi Thabet (ENMV)",
+          "description": "Professor Imène Ben Salem\nProject coordinator – Tunisia",
+          "email": "imen.bensalem@enmv.uma.tn",
+          "institution": "enmv",
+          "personId": "e136396d-f903-8c36-b0ff-e9f587032ad1"
+        },
+        "envt": {
+          "title": "National Veterinary School of Toulouse (ENVT)",
+          "description": "Professor Gilles Meyer\nProject coordinator – France",
+          "email": "gilles.meyer@envt.fr",
+          "institution": "envt",
+          "personId": "37ace536-3e9e-86bd-b3ee-96795d6f95d4"
+        }
+      }
+    }
+  },
+  "profiles": [
+    {
+      "id": "e136396d-f903-8c36-b0ff-e9f587032ad1",
+      "fullName": "Imène Ben Salem",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Pr Ag.",
+        "en": "Professor (agrégé)"
+      },
+      "expertise": {
+        "fr": "Zootechnie et économie rurale",
+        "en": "Animal science and rural economics"
+      },
+      "institutionalRole": {
+        "fr": "Coordinatrice Tunisie",
+        "en": "Project coordinator for Tunisia"
+      },
+      "professionalEmail": "imen.bensalem@enmv.uma.tn",
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Coordinatrice Tunisie",
+            "en": "Project coordinator for Tunisia"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Coordinatrice Tunisie",
+            "en": "Project coordinator for Tunisia"
+          }
+        },
+        {
+          "group": "extended",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Coordinatrice Tunisie",
+            "en": "Project coordinator for Tunisia"
+          }
+        },
+        {
+          "group": "coordination",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Coordinatrice Tunisie",
+            "en": "Project coordinator for Tunisia"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp1",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "9f220724-8296-8911-bb97-60cf8ea081db",
+      "fullName": "Abdelmonem Ben Khalifa",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Pr Ag.",
+        "en": "Professor (agrégé)"
+      },
+      "expertise": {
+        "fr": "Anatomie des animaux domestiques",
+        "en": "Domestic animal anatomy"
+      },
+      "institutionalRole": {
+        "fr": "Responsable WP1",
+        "en": "WP1 lead"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Responsable WP1",
+            "en": "WP1 lead"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Responsable WP1",
+            "en": "WP1 lead"
+          }
+        },
+        {
+          "group": "extended",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Responsable WP1",
+            "en": "WP1 lead"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp1",
+          "assignment": "coordinator"
+        }
+      ]
+    },
+    {
+      "id": "76f6eaff-a20b-80bb-bc1c-02fd114ae5c3",
+      "fullName": "Amel Founa El Goulli",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Sémiologie et pathologie médicale des équidés et des carnivores",
+        "en": "Clinical signs and medical pathology of equids and carnivores"
+      },
+      "institutionalRole": {
+        "fr": "Responsable WP2",
+        "en": "WP2 lead"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Responsable WP2",
+            "en": "WP2 lead"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Responsable WP2",
+            "en": "WP2 lead"
+          }
+        },
+        {
+          "group": "extended",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Responsable WP2",
+            "en": "WP2 lead"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "coordinator"
+        }
+      ]
+    },
+    {
+      "id": "fa2f8154-7b7a-8314-af4a-88676da95889",
+      "fullName": "Mohamed Habib Jemli",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Parasitologie – Maladies parasitaires",
+        "en": "Parasitology and parasitic diseases"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp1",
+          "assignment": "member"
+        },
+        {
+          "id": "wp2",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "71d74651-1c91-86b9-ba99-e41c40b475bd",
+      "fullName": "Rym Latrach",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Techniques et pathologie chirurgicales",
+        "en": "Surgical techniques and pathology"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "676e991b-07cd-8487-97ba-530a819114d6",
+      "fullName": "Sihem Hamdi",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Pr Ag.",
+        "en": "Professor (agrégé)"
+      },
+      "expertise": {
+        "fr": "Sémiologie et pathologie du bétail",
+        "en": "Clinical signs and pathology of livestock"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "eb5b2815-7c38-8a86-8869-6782e345c03a",
+      "fullName": "Khaled Kaboudi",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Aviculture et pathologie aviaire",
+        "en": "Poultry production and avian pathology"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "adcc6f54-7707-8a93-9cce-1e06d5c8b61b",
+      "fullName": "Afef Jeljeli",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Pr Ag.",
+        "en": "Professor (agrégé)"
+      },
+      "expertise": {
+        "fr": "Sciences et pathologie de la reproduction",
+        "en": "Reproductive sciences and pathology"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "7b055c4e-846a-8ca9-a677-b13bf469d56a",
+      "fullName": "Médiha Khamassi",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Pr Ag.",
+        "en": "Professor (agrégé)"
+      },
+      "expertise": {
+        "fr": "Maladies contagieuses – Zoonoses – Législation sanitaire",
+        "en": "Contagious diseases, zoonoses and animal health legislation"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "a8cdffc1-3f3c-87ce-ae30-e83a244c78c7",
+      "fullName": "Monia Daaloul",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Microbiologie – Immunologie",
+        "en": "Microbiology and immunology"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "0d974a9a-0eae-883b-8044-5004e6ea6d16",
+      "fullName": "Imen Ouertani",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Pr Ag.",
+        "en": "Professor (agrégé)"
+      },
+      "expertise": {
+        "fr": "Maladies contagieuses – Zoonoses – Législation sanitaire",
+        "en": "Contagious diseases, zoonoses and animal health legislation"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "abbc00cb-0373-837e-a676-ea7d0097efbe",
+      "fullName": "Atef Malek",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Alimentation et nutrition animale",
+        "en": "Animal feeding and nutrition"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp1",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "c5d6cd47-12dd-89e7-ad8c-dba28589316f",
+      "fullName": "Walid Oueslati",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Hygiène et industrie des denrées alimentaires d’origine animale",
+        "en": "Hygiene and processing of foods of animal origin"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp1",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "29f70646-d75e-837f-8b97-10a7f0a81f30",
+      "fullName": "Sihem Ismail-Hamdi",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Pr Ag.",
+        "en": "Professor (agrégé)"
+      },
+      "expertise": {
+        "fr": "Physique et chimie biologiques",
+        "en": "Biological physics and chemistry"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp1",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "dbfc64a3-8e14-82a6-bd52-d3f2d2bc81ec",
+      "fullName": "Faten Ben Chehida",
+      "institution": "enmv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Pr Ag.",
+        "en": "Professor (agrégé)"
+      },
+      "expertise": {
+        "fr": "Microbiologie – Immunologie",
+        "en": "Microbiology and immunology"
+      },
+      "institutionalRole": {
+        "fr": "Membre",
+        "en": "Member"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Membre",
+            "en": "Member"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp1",
+          "assignment": "member"
+        }
+      ]
+    },
+    {
+      "id": "37ace536-3e9e-86bd-b3ee-96795d6f95d4",
+      "fullName": "Gilles Meyer",
+      "institution": "envt",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Pathologie des ruminants",
+        "en": "Ruminant pathology"
+      },
+      "institutionalRole": {
+        "fr": "Coordinateur France ; responsable WP2 ; relations internationales",
+        "en": "Project coordinator for France, WP2 lead and international relations"
+      },
+      "professionalEmail": "gilles.meyer@envt.fr",
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Coordinateur France ; responsable WP2 ; relations internationales",
+            "en": "Project coordinator for France, WP2 lead and international relations"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Coordinateur France ; responsable WP2 ; relations internationales",
+            "en": "Project coordinator for France, WP2 lead and international relations"
+          }
+        },
+        {
+          "group": "extended",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Coordinateur France et responsable WP2",
+            "en": "Project coordinator for France and WP2 lead"
+          }
+        },
+        {
+          "group": "coordination",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Coordinateur France ; responsable WP2 ; relations internationales",
+            "en": "Project coordinator for France, WP2 lead and international relations"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "coordinator"
+        }
+      ]
+    },
+    {
+      "id": "2b7455ba-41bc-8350-ba15-df39bc250a99",
+      "fullName": "Stéphane Bertagnoli",
+      "institution": "envt",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Maladies contagieuses – Virologie",
+        "en": "Contagious diseases and virology"
+      },
+      "institutionalRole": {
+        "fr": "Responsable WP1",
+        "en": "WP1 lead"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Responsable WP1",
+            "en": "WP1 lead"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Responsable WP1",
+            "en": "WP1 lead"
+          }
+        },
+        {
+          "group": "extended",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Responsable WP1",
+            "en": "WP1 lead"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp1",
+          "assignment": "coordinator"
+        }
+      ]
+    },
+    {
+      "id": "484f3338-de78-83d0-b6ae-0668071daa10",
+      "fullName": "Pedro Imazaki",
+      "institution": "envt",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Dr",
+        "en": "Dr"
+      },
+      "expertise": {
+        "fr": "Hygiène et industrie des aliments (HIA)",
+        "en": "Food hygiene and processing (HIA)"
+      },
+      "institutionalRole": {
+        "fr": "Responsable WP1",
+        "en": "WP1 lead"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Responsable WP1",
+            "en": "WP1 lead"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Responsable WP1",
+            "en": "WP1 lead"
+          }
+        },
+        {
+          "group": "extended",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Responsable WP1",
+            "en": "WP1 lead"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp1",
+          "assignment": "coordinator"
+        }
+      ]
+    },
+    {
+      "id": "269c5613-d5be-8dea-b629-0908d6b9ad7f",
+      "fullName": "Marie-Christine Cadièrgues",
+      "institution": "envt",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "expertise": {
+        "fr": "Dermatologie des animaux de compagnie et de loisirs",
+        "en": "Dermatology of companion and recreational animals"
+      },
+      "institutionalRole": {
+        "fr": "Responsable WP2",
+        "en": "WP2 lead"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Responsable WP2",
+            "en": "WP2 lead"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Responsable WP2",
+            "en": "WP2 lead"
+          }
+        },
+        {
+          "group": "extended",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Responsable WP2",
+            "en": "WP2 lead"
+          }
+        }
+      ],
+      "workPackages": [
+        {
+          "id": "wp2",
+          "assignment": "coordinator"
+        }
+      ]
+    },
+    {
+      "id": "d828ef66-2ff7-88f3-873a-6582cab0c03c",
+      "fullName": "Cédric Colmar",
+      "institution": "vetagro-sup",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Dr vétérinaire – ISPV",
+        "en": "Veterinarian – ISPV"
+      },
+      "expertise": {
+        "fr": "Santé publique vétérinaire et coopération internationale",
+        "en": "Veterinary public health and international cooperation"
+      },
+      "institutionalRole": {
+        "fr": "Directeur des relations partenariales, internationales et européennes",
+        "en": "Director of Partnerships, International and European Relations"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "vetagro-sup",
+          "role": {
+            "fr": "Directeur des relations partenariales, internationales et européennes",
+            "en": "Director of Partnerships, International and European Relations"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "vetagro-sup",
+          "role": {
+            "fr": "Directeur des relations partenariales, internationales et européennes",
+            "en": "Director of Partnerships, International and European Relations"
+          }
+        }
+      ],
+      "workPackages": []
+    },
+    {
+      "id": "20b3bbc5-c647-8025-bf73-82415906b57a",
+      "fullName": "Jérémy Béguin",
+      "institution": "enva",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Maître de conférences",
+        "en": "Lecturer (maître de conférences)"
+      },
+      "expertise": {
+        "fr": "Médecine interne et oncologie des animaux de compagnie",
+        "en": "Companion animal internal medicine and oncology"
+      },
+      "institutionalRole": {
+        "fr": "Relations internationales",
+        "en": "International relations"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "enva",
+          "role": {
+            "fr": "Relations internationales",
+            "en": "International relations"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "enva",
+          "role": {
+            "fr": "Relations internationales",
+            "en": "International relations"
+          }
+        }
+      ],
+      "workPackages": []
+    },
+    {
+      "id": "01bb0704-ef69-8be9-a6eb-17c90dad7c53",
+      "fullName": "Jérôme Abadie",
+      "institution": "oniris",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "grade": {
+        "fr": "Maître de conférences",
+        "en": "Lecturer (maître de conférences)"
+      },
+      "expertise": {
+        "fr": "Histologie et anatomie pathologique",
+        "en": "Histology and anatomical pathology"
+      },
+      "institutionalRole": {
+        "fr": "Relations internationales",
+        "en": "International relations"
+      },
+      "memberships": [
+        {
+          "group": "team",
+          "institutionId": "oniris",
+          "role": {
+            "fr": "Relations internationales",
+            "en": "International relations"
+          }
+        },
+        {
+          "group": "restricted",
+          "institutionId": "oniris",
+          "role": {
+            "fr": "Relations internationales",
+            "en": "International relations"
+          }
+        }
+      ],
+      "workPackages": []
+    },
+    {
+      "id": "4cb79e85-2914-854f-86d8-b36e219af554",
+      "fullName": "Raouf Dhaouadi",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "academicTitle": {
+        "fr": "Pr",
+        "en": "Professor"
+      },
+      "memberships": [
+        {
+          "group": "extended",
+          "institutionId": "enmv",
+          "role": {
+            "fr": "Directeur",
+            "en": "Director"
+          }
+        },
+        {
+          "group": "extended",
+          "institutionId": "cnomvt",
+          "role": {
+            "fr": "Président",
+            "en": "President"
+          }
+        }
+      ],
+      "workPackages": []
+    },
+    {
+      "id": "237c1d7f-6e6d-852c-aa84-a540acaf04d6",
+      "fullName": "Pierre Sans",
+      "institution": "envt",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "memberships": [
+        {
+          "group": "extended",
+          "institutionId": "envt",
+          "role": {
+            "fr": "Directeur",
+            "en": "Director"
+          }
+        }
+      ],
+      "workPackages": []
+    },
+    {
+      "id": "1bba0910-8c7a-84a1-a1ea-b1ecbb42ea92",
+      "fullName": "Hajer Kilani",
+      "institution": "omsa",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "memberships": [
+        {
+          "group": "extended",
+          "institutionId": "omsa",
+          "role": {
+            "fr": "Délégation régionale",
+            "en": "Regional delegation"
+          }
+        }
+      ],
+      "workPackages": []
+    },
+    {
+      "id": "120dc93a-fdc1-8cdc-8764-bda6bd91ef55",
+      "fullName": "Wahib Mehri",
+      "institution": "dgsv",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "memberships": [
+        {
+          "group": "extended",
+          "institutionId": "dgsv",
+          "role": {
+            "fr": "Directeur",
+            "en": "Director"
+          }
+        }
+      ],
+      "workPackages": []
+    },
+    {
+      "id": "e7d3aa84-9181-886b-92cc-7f38a42e5a54",
+      "fullName": "Nabil Khaldoun Grissa",
+      "institution": "universite-de-la-manouba",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "memberships": [
+        {
+          "group": "extended",
+          "institutionId": "universite-de-la-manouba",
+          "role": {
+            "fr": "Vice-président",
+            "en": "Vice President"
+          }
+        }
+      ],
+      "workPackages": []
+    },
+    {
+      "id": "2140eeac-6938-8231-9c5e-432d87435a42",
+      "fullName": "Saloua Bornaz",
+      "institution": "iresa",
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "memberships": [
+        {
+          "group": "extended",
+          "institutionId": "iresa",
+          "role": {
+            "fr": "Directrice générale",
+            "en": "Director-General"
+          }
+        }
+      ],
+      "workPackages": []
+    }
+  ],
+  "institutions": [
+    {
+      "id": "enmv",
+      "key": "enmv",
+      "acronym": "ENMV",
+      "name": {
+        "fr": "ENMV – Sidi Thabet",
+        "en": "ENMV – Sidi Thabet"
+      },
+      "country": {
+        "fr": "Tunisie",
+        "en": "Tunisia"
+      },
+      "website": {
+        "fr": "http://www.enmv.agrinet.tn/index.php/fr/",
+        "en": "http://www.enmv.agrinet.tn/index.php/fr/"
+      },
+      "partnerSchool": true
+    },
+    {
+      "id": "envf",
+      "key": "envf",
+      "acronym": "ENVF",
+      "name": {
+        "fr": "Écoles nationales vétérinaires françaises (ENVF)",
+        "en": "French National Veterinary Schools (ENVF)"
+      },
+      "country": {
+        "fr": "France",
+        "en": "France"
+      },
+      "website": {
+        "fr": "https://envf.fr/",
+        "en": "https://envf.fr/"
+      },
+      "partnerSchool": false
+    },
+    {
+      "id": "envt",
+      "key": "envt",
+      "acronym": "ENVT",
+      "name": {
+        "fr": "École nationale vétérinaire de Toulouse (ENVT)",
+        "en": "National Veterinary School of Toulouse (ENVT)"
+      },
+      "country": {
+        "fr": "France",
+        "en": "France"
+      },
+      "website": {
+        "fr": "https://envt.fr/",
+        "en": "https://envt.fr/"
+      },
+      "partnerSchool": true
+    },
+    {
+      "id": "enva",
+      "key": "enva",
+      "acronym": "EnvA",
+      "name": {
+        "fr": "EnvA – Alfort",
+        "en": "EnvA – Alfort"
+      },
+      "country": {
+        "fr": "France",
+        "en": "France"
+      },
+      "website": {
+        "fr": "https://www.vet-alfort.fr/",
+        "en": "https://www.vet-alfort.fr/"
+      },
+      "partnerSchool": true
+    },
+    {
+      "id": "oniris",
+      "key": "oniris",
+      "acronym": "Oniris",
+      "name": {
+        "fr": "Oniris VetAgroBio – Nantes",
+        "en": "Oniris VetAgroBio – Nantes"
+      },
+      "country": {
+        "fr": "France",
+        "en": "France"
+      },
+      "website": {
+        "fr": "https://www.oniris-nantes.fr/",
+        "en": "https://www.oniris-nantes.fr/"
+      },
+      "partnerSchool": true
+    },
+    {
+      "id": "vetagro-sup",
+      "key": "vetagro-sup",
+      "acronym": "VetAgro Sup",
+      "name": {
+        "fr": "VetAgro Sup – Lyon",
+        "en": "VetAgro Sup – Lyon"
+      },
+      "country": {
+        "fr": "France",
+        "en": "France"
+      },
+      "website": {
+        "fr": "https://www.vetagro-sup.fr/",
+        "en": "https://www.vetagro-sup.fr/"
+      },
+      "partnerSchool": true
+    },
+    {
+      "id": "omsa",
+      "key": "omsa",
+      "acronym": "OMSA",
+      "name": {
+        "fr": "Organisation mondiale de la santé animale (OMSA)",
+        "en": "World Organisation for Animal Health (WOAH)"
+      },
+      "website": {
+        "fr": "https://www.woah.org/fr/accueil/",
+        "en": "https://www.woah.org/en/home/"
+      },
+      "partnerSchool": false
+    },
+    {
+      "id": "dgsv",
+      "key": "dgsv",
+      "acronym": "DGSV",
+      "name": {
+        "fr": "DGSV",
+        "en": "DGSV"
+      },
+      "partnerSchool": false
+    },
+    {
+      "id": "cnomvt",
+      "key": "cnomvt",
+      "acronym": "CNOMVT",
+      "name": {
+        "fr": "CNOMVT",
+        "en": "CNOMVT"
+      },
+      "partnerSchool": false
+    },
+    {
+      "id": "universite-de-la-manouba",
+      "key": "universite-de-la-manouba",
+      "acronym": "Université de la Manouba",
+      "name": {
+        "fr": "Université de la Manouba",
+        "en": "University of Manouba"
+      },
+      "partnerSchool": false
+    },
+    {
+      "id": "iresa",
+      "key": "iresa",
+      "acronym": "IRESA",
+      "name": {
+        "fr": "IRESA",
+        "en": "IRESA"
+      },
+      "partnerSchool": false
+    }
+  ],
+  "photographs": {
+    "homepage-group": {
+      "width": 754,
+      "height": 566,
+      "alt": {
+        "fr": "Des participants du jumelage posent ensemble dans un amphithéâtre.",
+        "en": "Twinning project participants pose together in a lecture theatre."
+      },
+      "caption": {
+        "fr": "Photographie de groupe proposée pour la page d’accueil.",
+        "en": "Proposed group photograph for the homepage."
+      }
+    },
+    "coordinator-portrait": {
+      "width": 1254,
+      "height": 1254,
+      "alt": {
+        "fr": "Portrait proposé pour la coordination tunisienne.",
+        "en": "Proposed portrait for the Tunisian project coordinator."
+      },
+      "caption": {
+        "fr": "Portrait fourni pour la relecture éditoriale.",
+        "en": "Portrait supplied for editorial review."
+      },
+      "personId": "e136396d-f903-8c36-b0ff-e9f587032ad1"
+    }
+  },
+  "competencies": {
+    "macroCompetencies": 7,
+    "subCompetencies": 33,
+    "capacities": 136
+  },
+  "footers": {
+    "fr": {
+      "title": "JUMELAGE OMSA–ENMV–ENVF",
+      "footer_text": "Projet de jumelage pour le renforcement de la formation vétérinaire en Tunisie.\nAvec le soutien de l’OMSA"
+    },
+    "en": {
+      "title": "WOAH–ENMV–ENVF Twinning Project",
+      "footer_text": "Twinning project to strengthen veterinary education in Tunisia.\nWith the support of WOAH"
+    }
+  }
+}

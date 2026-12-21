@@ -63,7 +63,7 @@ function previewServer(server, project) {
 	const readModel = () => {
 		const file = privateFile(project, manifest, 5_000_000);
 		if (!file) {
-			throw new Error(`Local review requires private-inputs/${manifest}. Prepare it with node private-inputs/prepare-institutional-review.mjs or run npm run dev:public.`);
+			throw new Error(`Local review requires private-inputs/${manifest}. Prepare it with node private-inputs/prepare-institutional-review.mjs or run npm run dev.`);
 		}
 		if (file.version !== version) {
 			try {
@@ -124,9 +124,12 @@ export function editorialPreview({ requested, hosted }) {
 	return {
 		name: 'jumlage-editorial-preview',
 		hooks: {
-			'astro:config:setup': ({ command, config, updateConfig }) => {
+			'astro:config:setup': ({ command, config, logger, updateConfig }) => {
 				const dev = command === 'dev';
 				const enabled = dev && requested && !hosted;
+				if (dev && !enabled && !hosted) {
+					logger.info('Serving public institutional content. For private V1.9 copy and photographs, run npm run review:institutional.');
+				}
 				const plugin = {
 					name: 'jumlage-editorial-preview',
 					resolveId(id) { if (id === virtualId) return resolvedId; },

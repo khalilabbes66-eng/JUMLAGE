@@ -26,7 +26,7 @@ const approved: Record<Locale, SiteContent> = { fr: staticContent('fr'), en: sta
 const reviewCache = new WeakMap<object, Partial<Record<Locale, SiteContent>>>();
 
 export function contentFor(locale: Locale): SiteContent {
-	if (!import.meta.env.DEV) return approved[locale];
+	// The virtual loader supplies drafts only inside a guarded localhost review request.
 	const raw = getEditorialPreview();
 	if (!raw || typeof raw !== 'object') return approved[locale];
 	const cached = reviewCache.get(raw) ?? {};

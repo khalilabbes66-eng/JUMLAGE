@@ -6,14 +6,15 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "node scripts/review-institutional.mjs",
-    "dev:public": "astro dev",
+    "dev": "astro dev",
+    "dev:public": "npm run dev --",
     "review:institutional": "node scripts/review-institutional.mjs",
     "build": "astro build",
     "check": "astro check && tsc --noEmit",
     "new:article": "node scripts/new-publication.mjs article",
     "new:event": "node scripts/new-publication.mjs event",
     "preview": "astro preview",
+    "test:content": "node --test tests/public-content-parity.test.mjs",
     "astro": "astro"
   },
   "dependencies": {

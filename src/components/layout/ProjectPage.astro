@@ -4,7 +4,6 @@ import { project, type Locale } from '../../i18n/navigation';
 import { projectText, projectSectionOrder } from '../../i18n/project';
 import InternalContentSection from '../sections/InternalContentSection.astro';
 import EditorialImage from '../ui/EditorialImage.astro';
-import EmptyState from '../ui/EmptyState.astro';
 import InstitutionalPage from './InstitutionalPage.astro';
 
 interface Props {
@@ -23,6 +22,9 @@ const sections = projectSectionOrder.flatMap(id => {
 	if (id === 'overview' && record?.image) return [{ id, heading: text.overview, paragraphs: [], bodyHtml: undefined, image: record.image }];
 	return [];
 });
+if (!data.editorialReview && !record?.bodyHtml && !sections.some(section => section.bodyHtml || section.paragraphs.length)) {
+	throw new Error(`Missing approved project content for ${locale}`);
+}
 ---
 
 <InstitutionalPage {locale} {title} description={record?.description ?? ''} contents={sections}>
@@ -32,5 +34,4 @@ const sections = projectSectionOrder.flatMap(id => {
 			{bodyHtml && <div class="editorial-prose" set:html={bodyHtml} />}
 		</InternalContentSection>
 	))}
-	{!sections.length && !record?.bodyHtml && <EmptyState message={text.pending} />}
 </InstitutionalPage>

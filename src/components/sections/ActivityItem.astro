@@ -18,7 +18,7 @@ const hasDetails = Boolean(activity.description || related.articles.length || re
 
 <li id={'activity-' + activity.id} tabindex="-1" class="min-w-0 scroll-mt-4">
 	{hasDetails ? (
-		<Accordion open={data.editorialReview}>
+		<Accordion open={Boolean(activity.description)}>
 			<Fragment slot="summary">
 				<span class="me-3 text-sm tabular-nums text-muted">{number}</span>
 				<span class="wrap-anywhere">{activity.title[locale]}</span>
