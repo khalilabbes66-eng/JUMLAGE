@@ -53,13 +53,23 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 	</HeroSection>
 	<Section id="institutional-partners" aria-labelledby="institutional-partners-title" class="border-t border-divider bg-canvas">
 		<SectionHeading headingId="institutional-partners-title" heading={institutionalText[locale].institutions} />
-		<ul class="mt-block grid grid-cols-2 gap-grid lg:grid-cols-4" role="list">
-			{partnerLogos.map(({ key, href }) => (
-				<li class="min-w-0">
-					<InstitutionLogo institution={key} {locale} variant="partner" {href} />
-				</li>
+		<div class="partner-loop mt-block">
+			<label class="loop-control min-h-11 w-fit cursor-pointer items-center gap-2 text-sm">
+				<input type="checkbox" class="size-4 accent-accent" />
+				{institutionalText[locale].pausePartnerLogos}
+			</label>
+			<div class="loop-window">
+			{[false, true].map(copy => (
+				<ul class="grid grid-cols-2 gap-4 lg:grid-cols-4" role="list" aria-hidden={copy || undefined}>
+					{partnerLogos.map(({ key, href }) => (
+						<li class="min-w-0">
+							<InstitutionLogo institution={key} {locale} variant="partner" {href} {copy} />
+						</li>
+					))}
+				</ul>
 			))}
-		</ul>
+			</div>
+		</div>
 	</Section>
 	{programme.length > 0 && <WorkPackagesSection
 		heading={text.workPackages}
@@ -105,3 +115,28 @@ const latestNews = publicArticles(locale, await listPublications(locale)).filter
 		</div>
 	</Section>
 </BaseLayout>
+
+<style>
+	.loop-control, .loop-window ul[aria-hidden] { display: none; }
+	@media (prefers-reduced-motion: no-preference) {
+		.loop-control { display: flex; }
+		.partner-loop:not(:has(input:checked, a:focus-visible)) .loop-window {
+			display: flex;
+			overflow: clip;
+			padding-block: 0.5rem;
+		}
+		.partner-loop:not(:has(input:checked, a:focus-visible)) .loop-window ul {
+			display: grid;
+			flex: 0 0 max(100%, 44rem);
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			padding-inline: 0.5rem;
+			animation: partners-left 24s linear infinite;
+		}
+		@media (hover: hover) {
+			.partner-loop .loop-window:hover ul[role='list'] { animation-play-state: paused; }
+		}
+	}
+	@keyframes partners-left {
+		to { transform: translateX(-100%); }
+	}
+</style>

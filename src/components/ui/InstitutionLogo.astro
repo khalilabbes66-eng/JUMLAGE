@@ -5,9 +5,10 @@ import { publicHref } from '../../lib/institutional';
 import EditorialIcon from './EditorialIcon.astro';
 
 interface Props {
+	copy?: boolean;
 	institution: string;
 	locale: Locale;
-	variant?: 'header' | 'partner' | 'footer' | 'inline';
+	variant?: 'header' | 'partner' | 'footer' | 'inline' | 'marquee';
 	href?: string;
 	alt?: string;
 }
@@ -21,7 +22,7 @@ const card = variant === 'partner';
 ---
 
 {logo && (
-	<Tag href={destination} data-logo-variant={variant} class:list={[
+	<Tag href={destination} tabindex={Astro.props.copy ? -1 : undefined} data-logo-variant={variant} class:list={[
 		'institution-logo', destination && 'site-link', variant === 'header' && 'tap-target',
 		card && 'soft-card', card && destination && 'soft-card-interactive',
 	]}>
@@ -136,6 +137,10 @@ const card = variant === 'partner';
 
 	[data-logo-variant='inline'] img {
 		max-inline-size: min(100%, 13rem);
+	}
+
+	[data-logo-variant='marquee'] {
+		--logo-height: 3rem;
 	}
 
 	@media (min-width: 40rem) {

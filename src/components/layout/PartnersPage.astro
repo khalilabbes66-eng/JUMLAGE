@@ -7,6 +7,8 @@ import type { Institution } from '../../types/institutional';
 import InstitutionLinks from '../sections/InstitutionLinks.astro';
 import TeamDirectory from '../sections/TeamDirectory.astro';
 import EditorialPanel from '../ui/EditorialPanel.astro';
+import InstitutionLogo from '../ui/InstitutionLogo.astro';
+import Marquee from '../ui/Marquee.astro';
 import InstitutionalPage from './InstitutionalPage.astro';
 
 interface Props { locale: Locale }
@@ -14,7 +16,8 @@ const { locale } = Astro.props;
 const text = institutionalText[locale];
 const { institutions, people, governance, committees: committeeList, programme, pages } = contentFor(locale);
 const schools = institutions.filter(item => item.partnerSchool);
-const primaryPartners = institutionalPartners(locale, institutions)
+const partnersWithLogos = institutionalPartners(locale, institutions);
+const primaryPartners = partnersWithLogos
 	.filter(({ key }) => key !== 'omsa')
 	.map<Institution>(({ key, name, acronym, href }) => {
 		const institution = institutions.find(item => (item.key ?? item.id) === key);
@@ -55,6 +58,11 @@ const contents = [
 <InstitutionalPage {locale} title={partners[locale].label} description={text.partnersIntro} {contents}>
 	<EditorialPanel id="institutions" heading={text.institutions}>
 		{copy('institutions') && <div class="editorial-prose mb-4" set:html={copy('institutions')} />}
+		<Marquee speed={14} pauseOnHover pauseLabel={text.pausePartnerLogos}>
+			{partnersWithLogos.map(({ key }) => (
+				<div class="w-28 shrink-0 sm:w-36"><InstitutionLogo institution={key} {locale} variant="marquee" alt="" /></div>
+			))}
+		</Marquee>
 		<InstitutionLinks {locale} items={partnerCards} showPartnerLogos />
 	</EditorialPanel>
 	<EditorialPanel id="support" heading={text.support}>

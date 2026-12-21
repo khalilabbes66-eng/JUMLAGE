@@ -1,0 +1,74 @@
+---
+interface Props {
+	pauseLabel: string;
+	pauseOnHover?: boolean;
+	direction?: 'left' | 'right';
+	speed?: number;
+}
+
+const { pauseLabel, pauseOnHover = false, direction = 'left', speed = 30 } = Astro.props;
+---
+
+<div class:list={['marquee mb-4', { 'pause-on-hover': pauseOnHover }]}
+	style={{ '--marquee-duration': `${speed}s`, '--marquee-direction': direction === 'right' ? 'reverse' : 'normal' }}>
+	<div class="marquee-window isolate overflow-hidden rounded-lg border border-divider py-4" aria-hidden="true" inert>
+		<div class="marquee-track">
+			<div class="marquee-group"><slot /></div>
+			<div class="marquee-group marquee-copy"><slot /></div>
+		</div>
+	</div>
+	<label class="marquee-control min-h-11 w-fit cursor-pointer items-center gap-2 text-sm text-muted">
+		<input class="size-4 accent-accent" type="checkbox" />
+		{pauseLabel}
+	</label>
+</div>
+
+<style>
+	.marquee-window {
+		background-color: color-mix(in srgb, var(--color-sage) 40%, var(--color-canvas));
+	}
+
+	.marquee-group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		padding-inline: 0.5rem;
+	}
+
+	.marquee-copy,
+	.marquee-control {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.marquee-track {
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: 1fr;
+			inline-size: max-content;
+			min-inline-size: 200%;
+			animation: marquee-scroll var(--marquee-duration) linear infinite var(--marquee-direction);
+		}
+
+		.marquee-group {
+			flex-wrap: nowrap;
+			justify-content: space-around;
+		}
+
+		.marquee-copy,
+		.marquee-control {
+			display: flex;
+		}
+
+		.pause-on-hover:hover .marquee-track,
+		.marquee:has(input:checked) .marquee-track {
+			animation-play-state: paused;
+		}
+	}
+
+	@keyframes marquee-scroll {
+		to { transform: translateX(-50%); }
+	}
+</style>
