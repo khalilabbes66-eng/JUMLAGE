@@ -92,7 +92,12 @@ async function verifyPhoto(scope, id, source, locale, responses, loading, privat
 	assert.equal(Number(await image.getAttribute('height')), source.height, `${id} intrinsic height`);
 	assert.equal(await image.getAttribute('loading'), loading, `${id} loading policy`);
 	const figure = image.locator('xpath=ancestor::figure[1]');
-	await assertCopy(figure.locator('figcaption'), source.caption[locale], `${id} caption`);
+	if (id === 'coordinator-portrait') {
+		assert.equal(await figure.getByText(source.caption[locale], { exact: true }).count(), 0,
+			'Member portraits must omit the editorial review note');
+	} else {
+		await assertCopy(figure.locator('figcaption'), source.caption[locale], `${id} caption`);
+	}
 	const decoded = await image.evaluate(element => element.decode().then(() => {
 		const bounds = element.getBoundingClientRect();
 		return { width: element.naturalWidth, height: element.naturalHeight, src: element.currentSrc,
