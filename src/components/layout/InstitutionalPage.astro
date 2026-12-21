@@ -32,16 +32,36 @@ const breadcrumbs = [{ label: home[locale].label, href: localizedPath(locale) },
 		<Breadcrumbs slot="breadcrumbs" label={text.breadcrumb} ancestors={breadcrumbs} current={title} />
 	</InternalPageHero>
 	<div class="bg-canvas">
-		<Container class:list={['py-block lg:pb-section', contents?.length && 'editorial-grid']}>
+		<Container class:list={['py-block lg:pb-section', contents?.length && 'contents-layout']}>
 			{contents?.length ? (
-				<div class="min-w-0 md:col-span-12 lg:sticky lg:top-sticky-offset lg:col-span-3 lg:self-start">
+				<div class="contents-sidebar min-w-0">
 					<PageContents label={text.contents} items={contents} />
 				</div>
 			) : null}
-			<div class:list={['min-w-0 space-y-block', contents?.length && 'md:col-span-12 lg:col-span-9']}>
+			<div class="min-w-0 space-y-block">
 				{page?.bodyHtml && <div class="editorial-prose" set:html={page.bodyHtml} />}
 				<slot />
 			</div>
 		</Container>
 	</div>
 </BaseLayout>
+
+<style>
+	.contents-layout {
+		display: grid;
+		gap: var(--spacing-block);
+	}
+
+	@media (min-width: 64rem) {
+		.contents-layout {
+			grid-template-columns: clamp(14rem, 20vi, 17rem) minmax(0, 1fr);
+			column-gap: var(--spacing-block);
+		}
+
+		.contents-sidebar {
+			position: sticky;
+			inset-block-start: var(--header-offset, var(--spacing-sticky-offset));
+			align-self: start;
+		}
+	}
+</style>
