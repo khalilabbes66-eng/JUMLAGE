@@ -78,6 +78,10 @@ const card = variant === 'partner';
 		border-radius: var(--radius-sm);
 	}
 
+	[data-logo-variant='header'] img:is([data-institution-logo='enmv'], [data-institution-logo='envf']) {
+		mix-blend-mode: multiply;
+	}
+
 	[data-logo-variant='header'] .logo-label {
 		color: var(--color-ink);
 		font-size: 0.75rem;
