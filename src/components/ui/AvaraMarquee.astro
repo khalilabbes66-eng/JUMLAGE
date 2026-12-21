@@ -12,18 +12,12 @@ interface Props {
 const { locale, partnerLogos } = Astro.props;
 ---
 
-<avara-marquee class="block">
-	<div class="flex items-center justify-between gap-3">
-		<SectionHeading headingId="institutional-partners-title" heading={institutionalText[locale].institutions} />
-		<button type="button" hidden class="size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-divider text-accent hover:bg-sage"
-			data-pause={institutionalText[locale].pausePartnerLogos}
-			data-play={locale === 'fr' ? 'Lancer le d\u00e9filement des logos' : 'Play the scrolling logos'}>
-			<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
-				<path class="pause" d="M4 2h3v14H4zM11 2h3v14h-3z" />
-				<path class="play" d="M4 2l12 7-12 7z" />
-			</svg>
-		</button>
-	</div>
+<avara-marquee class="block relative" data-running>
+	<SectionHeading headingId="institutional-partners-title" heading={institutionalText[locale].institutions} />
+	<label class="sr-only focus-within:not-sr-only">
+		<input type="checkbox" />
+		{institutionalText[locale].pausePartnerLogos}
+	</label>
 	<div class="loop-window mt-block">
 	{[false, true].map(copy => (
 		<ul class="grid gap-grid" role="list" aria-hidden={copy || undefined}>
@@ -38,9 +32,6 @@ const { locale, partnerLogos } = Astro.props;
 </avara-marquee>
 
 <style>
-	button:not([hidden]) { display: grid; }
-	avara-marquee[data-running] .play,
-	avara-marquee:not([data-running]) .pause,
 	ul[aria-hidden] { display: none; }
 
 	.loop-window {
@@ -61,6 +52,9 @@ const { locale, partnerLogos } = Astro.props;
 		display: grid;
 		animation: partners-left 22s linear infinite;
 	}
+	@media (prefers-reduced-motion: reduce) {
+		[data-running] .loop-window:not(:has(a:focus-visible)) ul { animation-duration: 48s; }
+	}
 	@keyframes partners-left {
 		to { transform: translate3d(-100%, 0, 0); }
 	}
@@ -72,37 +66,17 @@ const { locale, partnerLogos } = Astro.props;
 
 <script>
 	for (const root of document.querySelectorAll('avara-marquee')) {
-		const button = root.querySelector('button')!;
+		const pause = root.querySelector('input')!;
 		const viewport = root.querySelector<HTMLElement>('.loop-window')!;
-		const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-		const key = 'partner-autoplay';
 		let rate = 1;
 		let frame = 0;
 
-		function setRunning(running: boolean) {
+		pause.checked = false;
+		pause.addEventListener('change', () => {
 			cancelAnimationFrame(frame);
 			rate = 1;
 			viewport.scrollLeft = 0;
-			root.toggleAttribute('data-running', running);
-			button.title = (running ? button.dataset.pause : button.dataset.play)!;
-			button.setAttribute('aria-label', button.title);
-			button.hidden = false;
-		}
-
-		let autoplay = !reduced.matches;
-		try {
-			const saved = localStorage.getItem(key);
-			if (saved !== null) autoplay = saved === 'true';
-		} catch { /* Storage can be disabled. */ }
-		setRunning(autoplay);
-		button.addEventListener('click', () => {
-			const running = !root.hasAttribute('data-running');
-			setRunning(running);
-			try { localStorage.setItem(key, String(running)); } catch { /* Session only. */ }
-		});
-		reduced.addEventListener('change', () => {
-			try { localStorage.removeItem(key); } catch { /* Session only. */ }
-			setRunning(!reduced.matches);
+			root.toggleAttribute('data-running', !pause.checked);
 		});
 
 		// Ease both copies at the same rate without changing the loop position.
