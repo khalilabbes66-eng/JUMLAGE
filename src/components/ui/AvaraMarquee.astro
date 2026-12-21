@@ -1,0 +1,131 @@
+---
+import { institutionalText } from '../../i18n/institutional';
+import { partnerSchools } from '../../content/shared/institutional-partners';
+import InstitutionLogo from './InstitutionLogo.astro';
+import SectionHeading from './SectionHeading.astro';
+import type { Locale } from '../../i18n/navigation';
+
+interface Props {
+	locale: Locale;
+	partnerLogos: ReturnType<typeof partnerSchools>;
+}
+const { locale, partnerLogos } = Astro.props;
+---
+
+<avara-marquee class="block">
+	<div class="flex items-center justify-between gap-3">
+		<SectionHeading headingId="institutional-partners-title" heading={institutionalText[locale].institutions} />
+		<button type="button" hidden class="size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-divider text-accent hover:bg-sage"
+			data-pause={institutionalText[locale].pausePartnerLogos}
+			data-play={locale === 'fr' ? 'Lancer le d\u00e9filement des logos' : 'Play the scrolling logos'}>
+			<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+				<path class="pause" d="M4 2h3v14H4zM11 2h3v14h-3z" />
+				<path class="play" d="M4 2l12 7-12 7z" />
+			</svg>
+		</button>
+	</div>
+	<div class="loop-window mt-block">
+	{[false, true].map(copy => (
+		<ul class="grid gap-grid" role="list" aria-hidden={copy || undefined}>
+			{partnerLogos.map(({ key, href }) => (
+				<li class="min-w-0">
+					<InstitutionLogo institution={key} {locale} variant="partner" {href} {copy} />
+				</li>
+			))}
+		</ul>
+	))}
+	</div>
+</avara-marquee>
+
+<style>
+	button:not([hidden]) { display: grid; }
+	avara-marquee[data-running] .play,
+	avara-marquee:not([data-running]) .pause,
+	ul[aria-hidden] { display: none; }
+
+	.loop-window {
+		display: flex;
+		overflow-x: auto;
+		padding-block: 1rem;
+	}
+	ul {
+		flex: 0 0 max(calc(150% + 1.5 * var(--spacing-grid)), 66rem);
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		padding-inline-end: var(--spacing-grid);
+	}
+	[data-running] .loop-window:not(:has(a:focus-visible)) {
+		overflow: clip;
+		mask-image: linear-gradient(to right, transparent, #0002 3%, #0009 7%, black 13%, black 87%, #0009 93%, #0002 97%, transparent);
+	}
+	[data-running] .loop-window:not(:has(a:focus-visible)) ul {
+		display: grid;
+		animation: partners-left 22s linear infinite;
+	}
+	@keyframes partners-left {
+		to { transform: translate3d(-100%, 0, 0); }
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		li { transition: opacity 400ms, filter 400ms; }
+		.loop-window:has(li:hover) li:not(:hover) { opacity: .55; filter: blur(1px); }
+	}
+</style>
+
+<script>
+	for (const root of document.querySelectorAll('avara-marquee')) {
+		const button = root.querySelector('button')!;
+		const viewport = root.querySelector<HTMLElement>('.loop-window')!;
+		const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+		const key = 'partner-autoplay';
+		let rate = 1;
+		let frame = 0;
+
+		function setRunning(running: boolean) {
+			cancelAnimationFrame(frame);
+			rate = 1;
+			viewport.scrollLeft = 0;
+			root.toggleAttribute('data-running', running);
+			button.title = (running ? button.dataset.pause : button.dataset.play)!;
+			button.setAttribute('aria-label', button.title);
+			button.hidden = false;
+		}
+
+		let autoplay = !reduced.matches;
+		try {
+			const saved = localStorage.getItem(key);
+			if (saved !== null) autoplay = saved === 'true';
+		} catch { /* Storage can be disabled. */ }
+		setRunning(autoplay);
+		button.addEventListener('click', () => {
+			const running = !root.hasAttribute('data-running');
+			setRunning(running);
+			try { localStorage.setItem(key, String(running)); } catch { /* Session only. */ }
+		});
+		reduced.addEventListener('change', () => {
+			try { localStorage.removeItem(key); } catch { /* Session only. */ }
+			setRunning(!reduced.matches);
+		});
+
+		// Ease both copies at the same rate without changing the loop position.
+		function easeTo(target: number) {
+			cancelAnimationFrame(frame);
+			if (!root.hasAttribute('data-running')) return;
+			const tracks = [...viewport.querySelectorAll('ul')].flatMap(list => list.getAnimations());
+			let last = performance.now();
+			function step(now: number) {
+				rate += (target - rate) * (1 - Math.exp(-Math.max(0, now - last) / 200));
+				last = now;
+				if (Math.abs(target - rate) < 0.004) rate = target;
+				for (const track of tracks) track.playbackRate = rate;
+				if (rate !== target) frame = requestAnimationFrame(step);
+			}
+			frame = requestAnimationFrame(step);
+		}
+		viewport.addEventListener('pointerenter', event => {
+			if (event.pointerType === 'mouse') easeTo(0);
+		});
+		viewport.addEventListener('pointerleave', () => easeTo(1));
+		viewport.addEventListener('focusout', () => {
+			if (root.hasAttribute('data-running')) viewport.scrollLeft = 0;
+		});
+	}
+</script>
